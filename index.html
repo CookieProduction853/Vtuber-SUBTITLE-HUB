@@ -763,10 +763,6 @@
 
     function renderVoteGrid() {
       const groups = VOTE_ROSTER[activeVoteCompany] || [];
-      const countsMap = {};
-      for (const row of (VOTE_DATA.byCompany[activeVoteCompany] || [])) {
-        countsMap[row.memberKey] = row.votes;
-      }
       const mySet = new Set(
         (VOTE_DATA.myVotes || []).filter((v) => v.company === activeVoteCompany).map((v) => v.memberKey)
       );
@@ -774,8 +770,6 @@
       document.getElementById("voteCompanyHeading").textContent = activeVoteCompany;
       document.getElementById("voteRemainingBadge").textContent = `剩餘 ${remaining} / 5 票`;
 
-      const allMembers = groups.flatMap((g) => g.members);
-      const totalEffective = allMembers.reduce((acc, m) => acc + 1 + (countsMap[m.key] || 0), 0) || 1;
       const q = voteSearchQuery.trim().toLowerCase();
 
       const container = document.getElementById("memberVoteGroups");
@@ -786,18 +780,14 @@
           return `${g.group} ${m.name} ${m.key}`.toLowerCase().includes(q);
         });
         if (!filtered.length) continue;
-        const sorted = [...filtered].sort((a, b) => (countsMap[b.key] || 0) - (countsMap[a.key] || 0));
         html += `
           <div class="group-block">
             <div class="group-header">
               <div class="group-title">${esc(g.group)}</div>
-              <div class="group-count">${sorted.length} 位成員</div>
+              <div class="group-count">${filtered.length} 位成員</div>
             </div>
             <div class="vote-grid">
-              ${sorted.map((m) => {
-                const userVotes = countsMap[m.key] || 0;
-                const effVotes = 1 + userVotes;
-                const pct = ((effVotes / totalEffective) * 100).toFixed(1);
+              ${filtered.map((m) => {
                 const isVoted = mySet.has(m.key);
                 const av = m.avatar || "";
                 return `
@@ -809,11 +799,6 @@
                         <div class="member-handle">${esc(m.key)}</div>
                       </div>
                     </div>
-                    <div class="member-stats-row">
-                      <span>保底 1 ＋ 觀眾 ${userVotes}</span>
-                      <span class="member-votes">🔥 ${effVotes} 票 (${pct}%)</span>
-                    </div>
-                    <div class="pct-bar-wrap"><div class="pct-bar" style="width:${Math.min(100, Number(pct) * 4)}%"></div></div>
                     <button class="btn ${isVoted ? "btn-voted" : "btn-ghost"}" style="padding:8px 12px;font-size:13px" data-key="${esc(m.key)}" data-name="${esc(m.name)}" ${!isVoted && remaining === 0 ? "disabled" : ""}>
                       ${isVoted ? "✅ 已投（點此取消）" : "🗳️ 投她一票"}
                     </button>
