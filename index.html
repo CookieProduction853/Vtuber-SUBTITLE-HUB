@@ -23,6 +23,7 @@
   <meta name="twitter:title" content="烤肉派對 - 字幕共享平台｜YouTube VTuber 社群雙語字幕" />
   <meta name="twitter:description" content="免安裝獨立軟體、免登入，裝 Chrome 插件就能在 YouTube 自動掛載神椿、hololive、VSPO!、彩虹社社群雙語字幕！" />
   <meta name="twitter:image" content="https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/icon.jpg" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -381,6 +382,70 @@
     }
     .feat h3 { font-size: 16px; margin-bottom: 6px; }
     .feat p { font-size: 13px; color: var(--muted); }
+
+    /* Volunteer Upload & API Token Portal */
+    .portal-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px; margin-bottom: 24px;
+    }
+    .panel-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .panel-card h3 { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .panel-sub { font-size: 13px; color: var(--muted); }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-group label { font-size: 12.5px; font-weight: 700; color: #d1d5db; }
+    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .field-row-2 { grid-template-columns: 1fr; } }
+    .dropzone-web {
+      border: 2px dashed rgba(168, 85, 247, 0.45); border-radius: 12px;
+      padding: 26px 16px; text-align: center; cursor: pointer;
+      background: rgba(168, 85, 247, 0.05); color: #e9d5ff; font-size: 14px; font-weight: 600;
+      transition: all .15s ease;
+    }
+    .dropzone-web:hover, .dropzone-web.dragover {
+      border-color: var(--accent-2); background: rgba(236, 72, 153, 0.12);
+    }
+    .user-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; flex-wrap: wrap;
+    }
+    .user-chip-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .user-chip img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+    .token-reveal {
+      background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .token-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+      background: #0b0d14; color: #86efac; padding: 10px 12px; border-radius: 8px;
+      word-break: break-all; border: 1px solid rgba(255,255,255,0.1);
+    }
+    .token-meta-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--muted);
+    }
+    .my-sub-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; flex-wrap: wrap;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15); color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .status-banner {
+      font-size: 13px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); color: #bae6fd;
+    }
+    .status-banner.err {
+      background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5;
+    }
+    .status-banner.ok {
+      background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.4); color: #86efac;
+    }
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0 40px; text-align: center;
@@ -399,6 +464,7 @@
       <div class="nav-tabs">
         <button class="nav-btn active" data-view="catalog">📺 願望池 &amp; 找肉</button>
         <button class="nav-btn" data-view="vote">🗳️ 成員投票 (每社5票)</button>
+        <button class="nav-btn" data-view="upload">📤 志工上傳 / API Token</button>
         <button class="nav-btn" data-view="join">🤝 加入自動機翻字幕組</button>
       </div>
     </div>
@@ -416,6 +482,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/%E7%83%A4%E8%82%89%E6%B4%BE%E5%B0%8D-%E5%AD%97%E5%B9%95%E5%85%B1%E4%BA%AB%E5%B9%B3%E5%8F%B0/knfjdnkcbonohbiofomoekidbepdnldn" target="_blank" rel="noopener">🧩 Chrome 商店一鍵安裝插件</a>
           <button class="btn btn-ghost" onclick="switchView('vote')">🗳️ 成員投票</button>
+          <button class="btn btn-ghost" onclick="switchView('upload')">📤 志工上傳 / API Token</button>
           <button class="btn btn-ghost" onclick="switchView('join')">🤝 加入自動機翻字幕組</button>
         </div>
         <div style="font-size:12px;color:var(--muted);margin:-14px 0 22px;">支援 Chrome / Edge / Brave · 免安裝獨立軟體、免登入即用</div>
@@ -513,6 +580,125 @@
       </div>
     </div>
 
+    <!-- VIEW 3: VOLUNTEER UPLOAD & API TOKEN -->
+    <div id="view-upload" class="view">
+      <div class="section-title">
+        <h2>📤 志工上傳 SRT &amp; 領取個人 API Token</h2>
+      </div>
+
+      <div class="portal-grid">
+        <!-- Left Card: Google Login & Personal API Token -->
+        <section class="panel-card">
+          <h3>🔑 步驟 1：Google 登入領取個人 API Token</h3>
+          <p class="panel-sub">
+            為防止惡意洗版與垃圾字幕，上傳字幕（手動網頁上傳或自動烤肉機）皆使用綁定 Google 帳號的個人 <code>srt_...</code> API Token。Chrome 插件本身維持純觀看版、免登入零權限。
+          </p>
+
+          <div id="googleLoginWrap" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;">
+            <div id="googleSignInBtn"></div>
+            <div id="googleAuthHint" class="panel-sub">點擊上方按鈕使用 Google 帳號登入，即可免費領取專屬 API Token。</div>
+          </div>
+
+          <div id="loggedInWrap" style="display:none;flex-direction:column;gap:12px;">
+            <div class="user-chip">
+              <div class="user-chip-left">
+                <img id="authAvatar" src="" alt="" style="display:none;" />
+                <div style="min-width:0;">
+                  <div id="authUserName" style="font-weight:800;font-size:14px;"></div>
+                  <div id="authUserEmail" style="font-size:12px;color:var(--muted);"></div>
+                </div>
+              </div>
+              <button class="btn btn-ghost" id="btnWebLogout" type="button" style="padding:6px 12px;font-size:12px;">登出</button>
+            </div>
+
+            <div id="activeTokenInfo" class="token-meta-box">讀取 API Token 狀態中...</div>
+
+            <div id="newTokenBox" class="token-reveal" style="display:none;">
+              <div style="font-size:13px;font-weight:800;color:#86efac;">✅ 已產生你的專屬 API Token（僅顯示一次，請妥善保存！）</div>
+              <div class="token-code" id="newTokenValue"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btnCopyNewToken" type="button" style="padding:8px 14px;font-size:13px;">📋 一鍵複製 Token</button>
+                <button class="btn btn-ghost" id="btnFillTokenToForm" type="button" style="padding:8px 14px;font-size:13px;">⬇️ 帶入右側上傳表單</button>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btnIssueToken" type="button">🔑 產生／重設個人 API Token</button>
+              <button class="btn btn-danger" id="btnRevokeToken" type="button" style="display:none;">🚫 吊銷目前 Token</button>
+            </div>
+          </div>
+
+          <div class="api-box" style="margin-top:auto;">
+            🤖 <strong>自動烤肉機使用方法：</strong><br />
+            呼叫 <code>POST https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/subtitles</code> 時加上 Header：<br />
+            <code>Authorization: Bearer srt_你的Token</code>
+          </div>
+        </section>
+
+        <!-- Right Card: Manual SRT Upload Form -->
+        <section class="panel-card">
+          <h3>📤 步驟 2：手動上傳 `.srt` 字幕</h3>
+          <p class="panel-sub">
+            適合人工精校、修正時間軸或手動製作的熟肉 `.srt`。登入上方 Google 帳號可直接上傳，或直接貼上你已領取的 <code>srt_...</code> API Token。
+          </p>
+
+          <form id="manualUploadForm" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="field-group">
+              <label for="upVideoUrl">YouTube 影片連結或 11 碼影片 ID *</label>
+              <input class="input" id="upVideoUrl" type="text" required placeholder="例如：https://www.youtube.com/watch?v=dQw4w9WgXcQ" />
+            </div>
+
+            <div class="field-group">
+              <label>選擇或拖曳 `.srt` 字幕檔 *</label>
+              <input type="file" id="upSrtFile" accept=".srt,text/plain" style="display:none;" />
+              <div id="upDropzone" class="dropzone-web">📁 點擊選擇或將 `.srt` 檔案拖曳到此處（上限 2MB）</div>
+            </div>
+
+            <div class="field-group">
+              <label for="upTitle">字幕標題 / 版本說明 *</label>
+              <input class="input" id="upTitle" type="text" maxlength="80" required placeholder="例如：繁中人工精校雙語字幕 v1.0" />
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="upLang">語言標籤</label>
+                <select class="select" id="upLang">
+                  <option value="zh-TW">繁體中文 (zh-TW)</option>
+                  <option value="zh-CN">簡體中文 (zh-CN)</option>
+                  <option value="ja">日本語 (ja)</option>
+                  <option value="en">English (en)</option>
+                  <option value="ko">한국어 (ko)</option>
+                  <option value="other">其他 (other)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="upAuthor">顯示署名（選填）</label>
+                <input class="input" id="upAuthor" type="text" maxlength="40" placeholder="預設使用 Google 名稱" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="upApiToken">API Token（若已在左側 Google 登入可留空）</label>
+              <input class="input" id="upApiToken" type="password" autocomplete="off" placeholder="srt_xxxxxxxxxxxxxxxx..." />
+            </div>
+
+            <div id="upStatusMsg" class="status-banner" style="display:none;"></div>
+
+            <button class="btn btn-primary" id="btnManualUpload" type="submit">🚀 上傳字幕至烤肉派對</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- My Uploaded Subtitles Management -->
+      <section class="panel-card" id="mySubtitlesSection" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <h3>📋 我上傳過的字幕（最近 50 筆）</h3>
+          <button class="btn btn-ghost" id="btnRefreshMySubs" type="button" style="padding:6px 12px;font-size:12px;">🔄 重新整理</button>
+        </div>
+        <div id="mySubtitlesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </section>
+    </div>
+
     <!-- VIEW 4: JOIN VOLUNTEER AUTO-SUB TEAM -->
     <div id="view-join" class="view">
       <div class="section-title">
@@ -564,10 +750,11 @@
    - **100% 免費本地算力（本機 Whisper + 本地 Qwen 模型，0 線上 Token 消耗）**（推薦）
    - **混合模式**：自己透過 Agent 或 PowerShell 控制台手動新增的優先插隊影片用線上模型精翻，其餘願望池／主推池自動任務用本地免費 Qwen
    - **全線上模型／AI Agent**（如 Gemini / GPT / Claude / Muse 等，品質最高但會消耗自身 Token）
-4. **翻片模式與上傳署名**：
+4. **翻片模式、上傳署名與志工 API Token**：
    - **全隨機（預設）**：`60% 公眾願望池 ＋ 30% 全箱主推池（依官網投票 %、全員保底 1 票）＋ 10% 純隨機（全箱完全等機率抽人）`。
    - **我推優先**：若我選此項，請引導我前往 `https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/` 的 **「🗳️ 成員投票」** 頁面（有全體 158 位成員頭像與分期整理），點選我推的成員後按 **`📦 匯出我推設定檔`** 下載 `oshi_config.json` 並拖進對話框（或貼上內容）給你讀取；配額固定為 **`80% 我推 ＋ 10% 公眾願望池 ＋ 10% 其他全箱成員`**。
-   - 上傳署名預設為匿名烤肉志工，可於回覆時自訂（例如：`你的暱稱@烤肉派對志工`）。
+   - **志工 API Token（上傳必填）**：請引導我前往官網 **`📤 志工上傳 / API Token`** 分頁，使用 Google 登入一鍵產生個人專屬的 `srt_...` API Token 並貼給你存入本機設定檔（切勿公開或上傳至 GitHub）。
+   - 上傳署名預設為 Google 名稱或自訂烤肉志工暱稱（例如：`你的暱稱@烤肉派對志工`）。
 
 【第二步：依我的回答與本機硬體，自動安裝欠缺的工具與控制捷徑】
 - 自動檢查並安裝 `yt-dlp` 與 `ffmpeg`。
@@ -621,7 +808,7 @@
   - 第一行：自然流暢的「繁體中文」翻譯（單行不超過 22 個中文字，保留專有名詞、成員名、歌名與語氣）
   - 第二行：對應的「日文原文」
   - 標準時間格式 `00:00:01,000 --&gt; 00:00:04,500`，不可重疊；直播中唱歌／清唱與 Whisper 幻覺片段請跳過。
-- 透過 `POST /api/subtitles`（JSON）上傳：
+- 透過 `POST /api/subtitles`（JSON）上傳，**HTTP Header 必帶 `Authorization: Bearer <我的 srt_... API Token>`**：
   - `videoId`：11 碼 YouTube ID
   - `language`：`"zh-TW"`
   - `title`：`"【機翻】&lt;原影片標題&gt;"`（最長 80 字元）
@@ -682,6 +869,7 @@
       document.getElementById(`view-${name}`).classList.add("active");
       if (name === "vote") loadMemberVotes();
       if (name === "wishlist") loadWishlist();
+      if (name === "upload") initUploadPortal();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -1205,8 +1393,419 @@
       }
     });
 
+    // ===================== 4. VOLUNTEER UPLOAD & API TOKEN PORTAL =====================
+    const GOOGLE_CLIENT_ID = "314278796789-qq0pvrmnsu3rh4cjm7tbfk0gincqv9ng.apps.googleusercontent.com";
+    const SESSION_TOKEN_KEY = "srt_hub_session_token";
+    const SESSION_USER_KEY = "srt_hub_session_user";
+    let webSessionToken = localStorage.getItem(SESSION_TOKEN_KEY) || "";
+    let webSessionUser = null;
+    try { webSessionUser = JSON.parse(localStorage.getItem(SESSION_USER_KEY) || "null"); } catch { webSessionUser = null; }
+    let currentActiveTokenId = null;
+    let pendingUploadSrt = "";
+    let pendingUploadFileName = "";
+    let gisRendered = false;
+
+    function extractYtVideoId(raw) {
+      const s = String(raw || "").trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+      const m = s.match(/(?:v=|youtu\.be\/|live\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    function countSrtCues(text) {
+      const matches = String(text || "").match(/\d{1,2}:\d{2}:\d{2}[,.]\d{3}\s*-->\s*\d{1,2}:\d{2}:\d{2}[,.]\d{3}/g);
+      return matches ? matches.length : 0;
+    }
+
+    function setUploadBanner(msg, type = "") {
+      const box = document.getElementById("upStatusMsg");
+      if (!msg) {
+        box.style.display = "none";
+        box.textContent = "";
+        return;
+      }
+      box.style.display = "block";
+      box.className = `status-banner ${type}`;
+      box.textContent = msg;
+    }
+
+    function renderGoogleButton() {
+      const container = document.getElementById("googleSignInBtn");
+      if (!container || webSessionToken) return;
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        if (!gisRendered) {
+          window.google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleGoogleCredentialResponse
+          });
+          gisRendered = true;
+        }
+        container.innerHTML = "";
+        window.google.accounts.id.renderButton(container, {
+          theme: "filled_black",
+          size: "large",
+          shape: "pill",
+          text: "signin_with",
+          locale: "zh-TW"
+        });
+      } else {
+        setTimeout(renderGoogleButton, 400);
+      }
+    }
+
+    async function handleGoogleCredentialResponse(response) {
+      if (!response || !response.credential) {
+        showToast("⚠️ Google 登入未回傳憑證");
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/google`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ idToken: response.credential })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        webSessionToken = data.token;
+        webSessionUser = data.user;
+        localStorage.setItem(SESSION_TOKEN_KEY, webSessionToken);
+        localStorage.setItem(SESSION_USER_KEY, JSON.stringify(webSessionUser));
+        showToast(`✅ 歡迎回來，${webSessionUser.name}！`);
+        renderAuthPortalState();
+        await Promise.all([loadActiveTokenInfo(), loadMySubtitles()]);
+      } catch (err) {
+        showToast(`⚠️ Google 登入失敗：${err.message}`);
+      }
+    }
+
+    function clearWebSession() {
+      webSessionToken = "";
+      webSessionUser = null;
+      currentActiveTokenId = null;
+      localStorage.removeItem(SESSION_TOKEN_KEY);
+      localStorage.removeItem(SESSION_USER_KEY);
+      document.getElementById("newTokenBox").style.display = "none";
+      renderAuthPortalState();
+    }
+
+    function renderAuthPortalState() {
+      const loginWrap = document.getElementById("googleLoginWrap");
+      const loggedInWrap = document.getElementById("loggedInWrap");
+      const mySubSection = document.getElementById("mySubtitlesSection");
+      const tokenInput = document.getElementById("upApiToken");
+
+      if (webSessionToken && webSessionUser) {
+        loginWrap.style.display = "none";
+        loggedInWrap.style.display = "flex";
+        mySubSection.style.display = "flex";
+        document.getElementById("authUserName").textContent = webSessionUser.name || "Google 志工";
+        document.getElementById("authUserEmail").textContent = webSessionUser.email || "";
+        const av = document.getElementById("authAvatar");
+        if (webSessionUser.picture) {
+          av.src = webSessionUser.picture;
+          av.style.display = "block";
+        } else {
+          av.style.display = "none";
+        }
+        if (!document.getElementById("upAuthor").value.trim()) {
+          document.getElementById("upAuthor").value = webSessionUser.name || "";
+        }
+        tokenInput.placeholder = "已用左側 Google 登入（可留空直接上傳，或貼上其他 srt_... Token）";
+      } else {
+        loginWrap.style.display = "flex";
+        loggedInWrap.style.display = "none";
+        mySubSection.style.display = "none";
+        tokenInput.placeholder = "srt_xxxxxxxxxxxxxxxx...（請先在左側登入領取）";
+        renderGoogleButton();
+      }
+    }
+
+    async function loadActiveTokenInfo() {
+      if (!webSessionToken) return;
+      const box = document.getElementById("activeTokenInfo");
+      const revokeBtn = document.getElementById("btnRevokeToken");
+      try {
+        const res = await fetch(`${API_BASE}/api/tokens`, {
+          headers: { Authorization: `Bearer ${webSessionToken}` }
+        });
+        if (res.status === 401) {
+          clearWebSession();
+          return;
+        }
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        const t = data.activeToken;
+        if (t) {
+          currentActiveTokenId = t.id;
+          revokeBtn.style.display = "inline-flex";
+          box.innerHTML = `
+            <div>🔑 <strong>目前有效 Token：</strong><code>${esc(t.tokenPrefix)}••••••••••••</code></div>
+            <div style="margin-top:4px;font-size:12px;">建立於 ${fmtDate(t.createdAt)}${t.lastUsedAt ? ` · 最近使用：${fmtDate(t.lastUsedAt)}` : " · 尚未使用"}</div>
+            <div style="margin-top:4px;font-size:12px;color:#fbbf24;">（基於安全考量系統只存雜湊值；若忘記原 Token，按下方「產生／重設」即可換新）</div>
+          `;
+        } else {
+          currentActiveTokenId = null;
+          revokeBtn.style.display = "none";
+          box.innerHTML = `尚未產生個人 API Token，點擊下方按鈕即可立即產生一把 <code>srt_...</code> 專屬 Token！`;
+        }
+      } catch (err) {
+        box.textContent = `載入 Token 狀態失敗：${err.message}`;
+      }
+    }
+
+    async function loadMySubtitles() {
+      const token = webSessionToken || document.getElementById("upApiToken").value.trim();
+      const listEl = document.getElementById("mySubtitlesList");
+      if (!token) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/my-subtitles`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const subs = data.subtitles || [];
+        if (!subs.length) {
+          listEl.innerHTML = `<div class="panel-sub">你目前還沒有透過此帳號上傳過字幕。</div>`;
+          return;
+        }
+        listEl.innerHTML = subs.map((s) => `
+          <div class="my-sub-row">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;font-size:14px;">
+                <a href="https://www.youtube.com/watch?v=${esc(s.videoId)}" target="_blank" rel="noopener" style="color:#e9d5ff;">${esc(s.title)}</a>
+              </div>
+              <div style="font-size:12px;color:var(--muted);">
+                ${esc(s.videoId)} · ${esc(s.language)} · ${s.cueCount} 句 · 署名：${esc(s.authorName)} · ${fmtDate(s.updatedAt)}
+              </div>
+            </div>
+            <button class="btn btn-danger" type="button" style="padding:6px 12px;font-size:12px;" data-del-sub="${esc(s.id)}">🗑️ 刪除</button>
+          </div>
+        `).join("");
+
+        listEl.querySelectorAll("button[data-del-sub]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("確定要刪除這份字幕嗎？")) return;
+            const subId = btn.dataset.delSub;
+            const authTok = webSessionToken || document.getElementById("upApiToken").value.trim();
+            const r = await fetch(`${API_BASE}/api/subtitles/${encodeURIComponent(subId)}`, {
+              method: "DELETE",
+              headers: { Authorization: `Bearer ${authTok}` }
+            });
+            const d = await r.json().catch(() => ({}));
+            if (!r.ok) {
+              showToast(`⚠️ 刪除失敗：${d.error || r.status}`);
+              return;
+            }
+            showToast("🗑️ 已刪除字幕");
+            await Promise.all([loadMySubtitles(), loadCatalog()]);
+          });
+        });
+      } catch {}
+    }
+
+    function initUploadPortal() {
+      renderAuthPortalState();
+      if (webSessionToken) {
+        loadActiveTokenInfo();
+        loadMySubtitles();
+      }
+    }
+
+    document.getElementById("btnWebLogout").addEventListener("click", () => {
+      clearWebSession();
+      showToast("已登出 Google 帳號");
+    });
+
+    document.getElementById("btnIssueToken").addEventListener("click", async () => {
+      if (!webSessionToken) {
+        showToast("⚠️ 請先使用 Google 登入");
+        return;
+      }
+      if (currentActiveTokenId && !confirm("重新產生會讓舊的 API Token 立即失效，確定要換新嗎？")) {
+        return;
+      }
+      const btn = document.getElementById("btnIssueToken");
+      btn.disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/api/tokens`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${webSessionToken}`
+          },
+          body: JSON.stringify({ label: "volunteer" })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        document.getElementById("newTokenValue").textContent = data.token;
+        document.getElementById("newTokenBox").style.display = "flex";
+        showToast("🔑 已成功產生個人 API Token！");
+        await loadActiveTokenInfo();
+      } catch (err) {
+        showToast(`⚠️ 產生 Token 失敗：${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btnRevokeToken").addEventListener("click", async () => {
+      if (!webSessionToken || !currentActiveTokenId) return;
+      if (!confirm("確定要吊銷目前的 API Token 嗎？使用這把 Token 的烤肉機將會停止上傳。")) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/tokens/${encodeURIComponent(currentActiveTokenId)}`, {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${webSessionToken}` }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        document.getElementById("newTokenBox").style.display = "none";
+        showToast("🚫 已吊銷 API Token");
+        await loadActiveTokenInfo();
+      } catch (err) {
+        showToast(`⚠️ 吊銷失敗：${err.message}`);
+      }
+    });
+
+    document.getElementById("btnCopyNewToken").addEventListener("click", async () => {
+      const val = document.getElementById("newTokenValue").textContent.trim();
+      if (!val) return;
+      try {
+        await navigator.clipboard.writeText(val);
+        showToast("📋 已複製 API Token！");
+      } catch {
+        showToast("⚠️ 複製失敗，請手動選取複製");
+      }
+    });
+
+    document.getElementById("btnFillTokenToForm").addEventListener("click", () => {
+      const val = document.getElementById("newTokenValue").textContent.trim();
+      if (val) {
+        document.getElementById("upApiToken").value = val;
+        showToast("⬇️ 已帶入右側上傳表單！");
+      }
+    });
+
+    // Dropzone & file selection
+    const upDropzone = document.getElementById("upDropzone");
+    const upFileInput = document.getElementById("upSrtFile");
+
+    async function handleWebSrtFile(file) {
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        setUploadBanner("⚠️ 檔案超過 2MB 上限，請先精簡或檢查格式", "err");
+        return;
+      }
+      const text = await file.text();
+      const cues = countSrtCues(text);
+      if (cues === 0) {
+        setUploadBanner("⚠️ 無法辨識有效時間軸，請確認為標準 UTF-8 .srt 檔案", "err");
+        return;
+      }
+      pendingUploadSrt = text;
+      pendingUploadFileName = file.name;
+      upDropzone.textContent = `✅ 已選擇：${file.name}（約 ${cues} 句字幕）`;
+      if (!document.getElementById("upTitle").value.trim()) {
+        document.getElementById("upTitle").value = file.name.replace(/\.srt$/i, "").slice(0, 80);
+      }
+      setUploadBanner(`已讀取 ${file.name}（${cues} 句），填好 YouTube 連結即可上傳！`, "ok");
+    }
+
+    upDropzone.addEventListener("click", () => upFileInput.click());
+    upFileInput.addEventListener("change", () => handleWebSrtFile(upFileInput.files?.[0]));
+    upDropzone.addEventListener("dragover", (e) => { e.preventDefault(); upDropzone.classList.add("dragover"); });
+    upDropzone.addEventListener("dragleave", () => upDropzone.classList.remove("dragover"));
+    upDropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      upDropzone.classList.remove("dragover");
+      handleWebSrtFile(e.dataTransfer?.files?.[0]);
+    });
+
+    // Auto-fill video title from YouTube oEmbed when URL is pasted
+    document.getElementById("upVideoUrl").addEventListener("blur", async (e) => {
+      const vid = extractYtVideoId(e.target.value);
+      const titleInput = document.getElementById("upTitle");
+      if (!vid || titleInput.value.trim()) return;
+      try {
+        const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${encodeURIComponent(vid)}&format=json`);
+        if (res.ok) {
+          const meta = await res.json();
+          if (meta.title && !titleInput.value.trim()) {
+            titleInput.value = String(meta.title).slice(0, 80);
+          }
+        }
+      } catch {}
+    });
+
+    document.getElementById("manualUploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const videoId = extractYtVideoId(document.getElementById("upVideoUrl").value);
+      if (!videoId) {
+        setUploadBanner("⚠️ 請輸入有效的 YouTube 影片連結或 11 碼影片 ID", "err");
+        return;
+      }
+      if (!pendingUploadSrt) {
+        setUploadBanner("⚠️ 請先選擇一個 .srt 字幕檔案", "err");
+        return;
+      }
+      const title = document.getElementById("upTitle").value.trim();
+      if (!title) {
+        setUploadBanner("⚠️ 請填寫字幕標題或版本說明", "err");
+        return;
+      }
+      const pastedToken = document.getElementById("upApiToken").value.trim();
+      const authToken = pastedToken || webSessionToken;
+      if (!authToken) {
+        setUploadBanner("⚠️ 請先在左側使用 Google 登入，或在下方貼上有效的 srt_... API Token", "err");
+        return;
+      }
+
+      const btn = document.getElementById("btnManualUpload");
+      btn.disabled = true;
+      btn.textContent = "⏳ 上傳中...";
+      setUploadBanner("正在上傳字幕到 Cloudflare 平台...", "");
+
+      try {
+        const res = await fetch(`${API_BASE}/api/subtitles`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${authToken}`
+          },
+          body: JSON.stringify({
+            videoId,
+            language: document.getElementById("upLang").value,
+            title,
+            authorName: document.getElementById("upAuthor").value.trim() || undefined,
+            srtContent: pendingUploadSrt
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+        pendingUploadSrt = "";
+        pendingUploadFileName = "";
+        upFileInput.value = "";
+        upDropzone.textContent = "📁 點擊選擇或將 `.srt` 檔案拖曳到此處（上限 2MB）";
+        document.getElementById("upVideoUrl").value = "";
+        document.getElementById("upTitle").value = "";
+
+        setUploadBanner(`✅ 上傳成功！已發布「${data.subtitle?.title || title}」（${data.subtitle?.cueCount || 0} 句），觀眾現在打開 YouTube 就能立即看到！`, "ok");
+        showToast("🎉 字幕上傳成功！");
+        await Promise.all([loadCatalog(), loadMySubtitles()]);
+      } catch (err) {
+        setUploadBanner(`⚠️ 上傳失敗：${err.message}`, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 上傳字幕至烤肉派對";
+      }
+    });
+
+    document.getElementById("btnRefreshMySubs").addEventListener("click", loadMySubtitles);
+
     loadWishlist();
     loadCatalog();
+    if (location.hash === "#upload") switchView("upload");
+    else if (location.hash === "#vote") switchView("vote");
+    else if (location.hash === "#join") switchView("join");
   </script>
 </body>
 </html>
