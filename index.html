@@ -51,7 +51,9 @@
     .brand {
       display: flex; align-items: center; gap: 10px;
       font-weight: 800; font-size: 18px; letter-spacing: 0.4px;
+      cursor: pointer; transition: opacity .15s ease;
     }
+    .brand:hover { opacity: 0.85; }
     .brand-logo {
       width: 34px; height: 34px; border-radius: 9px; object-fit: cover;
       border: 1px solid rgba(255,255,255,0.18); background: #fff;
@@ -305,11 +307,11 @@
 <body>
   <header>
     <div class="container nav">
-      <div class="brand">
+      <a class="brand" href="#catalog" onclick="event.preventDefault(); switchView('catalog'); window.scrollTo({ top: 0, behavior: 'smooth' });" title="返回主頁">
         <img class="brand-logo" src="./icon.jpg" alt="烤肉派對" />
         <span>烤肉派對</span>
         <span class="brand-badge">SRT 共享平台</span>
-      </div>
+      </a>
       <div class="nav-tabs">
         <button class="nav-btn active" data-view="catalog">📺 願望池 &amp; 找肉</button>
         <button class="nav-btn" data-view="vote">🗳️ 成員投票 (每社5票)</button>
