@@ -573,7 +573,7 @@
 - 若選擇本地 Whisper / 本地翻譯：
   - Apple Silicon Mac：建立專用 Python venv，安裝 `mlx-whisper`（`mlx-community/whisper-large-v3-turbo`）與 `mlx-lm`（16GB RAM 用 `mlx-community/Qwen3.5-9B-MLX-4bit`；24GB+ RAM 可用 `mlx-community/Qwen3-14B-4bit`）。
   - Windows / Linux（NVIDIA GPU 或 CPU）：安裝 `faster-whisper`（`large-v3-turbo`）與 `Ollama`（自動拉取適合本機顯存／記憶體的 Qwen 模型，如 `qwen3:14b` 或 `qwen2.5:14b`）。
-- 務必使用檔案鎖確保 Whisper 與本地 LLM 順序執行、絕不同時搶佔 GPU/RAM。
+- 務必使用檔案鎖確保 Whisper 與本地 LLM 順序執行、絕不同時搶佔 GPU/RAM；**GPU 正在用本地 LLM 翻譯本條影片時，請在背景用純 CPU 預先掃描並下載下一條影片的 `.mp3`（Pipeline Prefetch，0 GPU 佔用）**，讓下一條片 0 秒等待直接進入 Whisper。
 - **低功耗靜音模式腳本支援（Windows 預設提供於控制台選單 `[7]` 隨時切換）**：
   - **低功耗靜音模式**：Windows 翻譯進程設為 `BelowNormal`、限制執行緒（`OMP_NUM_THREADS=4`、`OLLAMA_NUM_PARALLEL=1`）、每段翻譯後 `sleep(1.5~2 秒)` 降噪散熱並自動切換省電電源計畫（結束時還原）。
   - **正常功耗模式（預設）**：維持一般優先權與無停頓全速翻譯。
