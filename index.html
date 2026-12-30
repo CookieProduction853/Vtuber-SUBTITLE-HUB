@@ -806,7 +806,7 @@
    - **Windows PowerShell + 工作排程器（Task Scheduler，附桌面控制台與即時進度視窗）**（Windows 推薦）
    - **macOS launchd / Linux systemd 或 cron**
 4. **翻譯引擎選擇**：
-   - **100% 免費本地算力（本機 Whisper + 本地 Qwen 模型，0 線上 Token 消耗）**（推薦）
+   - **100% 免費本地算力（本機 Haas-ja-v1.5 日文辨識 / Whisper 備援 ＋ 本地 Qwen 模型，0 線上 Token 消耗）**（推薦）
    - **混合模式**：自己透過 Agent 或 PowerShell 控制台手動新增的優先插隊影片用線上模型精翻，其餘願望池／主推池自動任務用本地免費 Qwen
    - **全線上模型／AI Agent**（如 Gemini / GPT / Claude / Muse 等，品質最高但會消耗自身 Token）
 5. **翻片模式與上傳署名**：
@@ -816,10 +816,11 @@
 
 【第二步：依我的回答與本機硬體，自動安裝欠缺的工具與控制捷徑】
 - 自動檢查並安裝 `yt-dlp` 與 `ffmpeg`。
-- 若選擇本地 Whisper / 本地翻譯：
-  - Apple Silicon Mac：建立專用 Python venv，安裝 `mlx-whisper`（`mlx-community/whisper-large-v3-turbo`）與 `mlx-lm`（16GB RAM 用 `mlx-community/Qwen3.5-9B-MLX-4bit`；24GB+ RAM 可用 `mlx-community/Qwen3-14B-4bit`）。
-  - Windows / Linux（NVIDIA GPU 或 CPU）：安裝 `faster-whisper`（`large-v3-turbo`）與 `Ollama`（自動拉取適合本機顯存／記憶體的 Qwen 模型，如 `qwen3:14b` 或 `qwen2.5:14b`）。
-- 務必使用檔案鎖確保 Whisper 與本地 LLM 順序執行、絕不同時搶佔 GPU/RAM；**GPU 正在用本地 LLM 翻譯本條影片時，請在背景用純 CPU 預先掃描並下載下一條影片的 `.mp3`（Pipeline Prefetch，0 GPU 佔用）**，讓下一條片 0 秒等待直接進入 Whisper。
+- 若選擇本地語音辨識（ASR）與本地翻譯：
+  - **日文台優先採用 `Haas-ja-v1.5`（速度比 Whisper 快 2～3.7 倍、僅佔 ~0.9GB RAM、零開場幻覺、日文口語與生活詞彙更準）**：搭配 Silero VAD（`--max-speech-duration-s 18`）與輕量標點斷句整理（單段逾 30 字元時依 `。！？` 比例平滑切分時間軸）；英文／印尼文台（hololive EN, ID / 彩虹社 EN）與異常備援維持使用 Whisper。
+  - **Apple Silicon Mac**：安裝 `speech.cpp`（Metal 加速）＋ `Haas-ja-v1.5-GGUF (Q8_0)` 放在永久路徑（如 `~/haas_asr/`），並建立專用 Python venv 安裝 `mlx-whisper`（`mlx-community/whisper-large-v3-turbo`，供 EN/ID 與自動回退備援）及 `mlx-lm`（16GB RAM 用 `mlx-community/Qwen3.5-9B-MLX-4bit`；24GB+ RAM 可用 `mlx-community/Qwen3-14B-4bit`）。
+  - **Windows / Linux（NVIDIA GPU 或 CPU）**：優先安裝 `speech.cpp`（CUDA / Vulkan / CPU 加速）＋ `Haas-ja-v1.5-GGUF (Q8_0)` 處理日文台（若本機環境不便編譯 `speech.cpp`，可改用官方 `Haas-ASR` ONNX/PyTorch 或直接以 `faster-whisper` 作為日文備援）；同時安裝 `faster-whisper`（`large-v3-turbo`，供 EN/ID 與自動回退備援）與 `Ollama`（自動拉取適合本機顯存／記憶體的 Qwen 模型，如 `qwen3:14b` 或 `qwen2.5:14b`）。
+- 務必使用檔案鎖確保語音辨識（Haas-ja-v1.5 / Whisper）與本地 LLM 順序執行、絕不同時搶佔 GPU/RAM；**GPU 正在用本地 LLM 翻譯本條影片時，請在背景用純 CPU 預先掃描並下載下一條影片的 `.mp3`（Pipeline Prefetch，0 GPU 佔用）**，讓下一條片 0 秒等待直接進入辨識。
 - **低功耗靜音模式腳本支援（Windows 預設提供於控制台選單 `[7]` 隨時切換）**：
   - **低功耗靜音模式**：Windows 翻譯進程設為 `BelowNormal`、限制執行緒（`OMP_NUM_THREADS=4`、`OLLAMA_NUM_PARALLEL=1`）、每段翻譯後 `sleep(1.5~2 秒)` 降噪散熱並自動切換省電電源計畫（結束時還原）。
   - **正常功耗模式（預設）**：維持一般優先權與無停頓全速翻譯。
@@ -861,7 +862,7 @@
    - **上傳前二次檢查**：翻完準備上傳前再查一次平台，若期間已有其他志工搶先上傳則跳過上傳、保留本機備份即可。
 
 【第四步：統一字幕規範、高速對齊優化與自動上載】
-- 使用 `yt-dlp -x --audio-format mp3` 取得音訊 → 本機 Whisper 轉日文時間軸 `.ja.srt` → 分段翻譯避免截斷 → 合併為標準 UTF-8 `.srt`（檔案上限 2MB）。
+- 使用 `yt-dlp -x --audio-format mp3` 取得音訊 → 本機 ASR（日文台優先 `Haas-ja-v1.5`＋Silero VAD；EN/ID 與異常備援用 Whisper）轉日文時間軸 `.ja.srt` → 分段翻譯避免截斷 → 合併為標準 UTF-8 `.srt`（檔案上限 2MB）。
 - **⚡ 高速翻譯＋100% 雙語對齊架構（必用，速度提升 2.2～2.5 倍）**：
   - 翻譯時**不要叫模型重複抄寫時間軸與日文原文**！請由 Python 先將 `.ja.srt` 拆成 `編號|日文原文` 餵給 LLM，要求 LLM **只輸出 `編號|繁體中文翻譯`**（唱歌／幻覺句輸出 `編號|SKIP`），再由 Python 腳本原封不動貼回原始時間軸並自動組裝為「中上日下」雙語 SRT，大幅減少 60%+ 無效 Token 並 100% 杜絕時間軸錯位。
 - **嚴格「中上日下」雙語 SRT 格式**：
