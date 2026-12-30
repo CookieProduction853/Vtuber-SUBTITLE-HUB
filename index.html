@@ -433,7 +433,7 @@
         </div>
 
         <form class="toolbar" id="wishForm" style="margin-bottom:16px;">
-          <input class="input" id="wishUrl" type="text" required placeholder="貼上 YouTube 影片網址或 11 碼 ID（系統會自動抓取標題並分類至神椿／hololive／VSPO!／彩虹社／其他）" />
+          <input class="input" id="wishUrl" type="text" required placeholder="貼上單支 YouTube 影片網址或 11 碼 ID（不支援播放清單 Playlist；非 VTuber 影片將自動降低優先度）" />
           <button class="btn btn-primary" type="submit" id="wishSubmitBtn">🌠 送出許願</button>
         </form>
 
@@ -602,8 +602,8 @@
 1. **我推池（僅「我推優先」模式佔 80%）**：
    - 從我在問卷中勾選的「我推」成員中輪流／隨機挑選，掃描其 YouTube `/streams` 的公開純雜談（同下述防空轉與過濾規則）。
 2. **公眾願望池（全隨機佔 60% ／ 我推優先佔 10%）**：
-   - 呼叫 `GET /api/wishlist?status=pending`（已自動排除平台已有字幕的影片，依敲碗票數由高至低排列）。
-   - 為避免多台志工電腦同時撞到同一支片，從待翻願望的「前 5 名高票影片」中依票數加權隨機挑選 1 支；**若影片片長超過 5 小時（18,000 秒）則自動降低優先度，優先處理 ≤ 5 小時的願望影片**。
+   - 呼叫 `GET /api/wishlist?status=pending`（已自動排除平台已有字幕的影片，且已依「VTuber 優先 (`priorityTier: 1`) ＞ 非 VTuber 低優先 (`priorityTier: 2`)」及敲碗票數由高至低排列）。
+   - 為避免多台志工電腦同時撞到同一支片，優先從待翻願望的「`priorityTier === 1` 前 5 名高票影片」中依票數加權隨機挑選 1 支（僅在無 VTuber 願望時才處理 `priorityTier === 2`）；**若影片片長超過 5 小時（18,000 秒）則自動降低優先度，優先處理 ≤ 5 小時的願望影片**。
 3. **全箱主推池（全隨機佔 30%）／ 純隨機與其他成員池（全隨機佔 10% 等機率 ／ 我推優先佔 10%）**：
    - 讀取 `roster.json` 取得最新成員清單，並呼叫 `GET /api/member-votes` 取得各公司成員即時票數。
    - 計算每位成員權重：`effective_votes = 1 + votes`（全員保底 1 票，確保人人有份），再依 `effective_votes / 總票數` 的百分比機率加權隨機抽取目標成員。
@@ -893,7 +893,7 @@
           <a class="card" href="${esc(it.url)}" target="_blank" rel="noopener">
             <div class="thumb-wrap">
               <img src="${esc(it.thumbnail)}" alt="${esc(it.title)}" loading="lazy" />
-              <span class="pill ${pillCls}">${esc(it.company)}</span>
+              <span class="pill ${pillCls}">${esc(it.company)}${it.priorityTier === 2 ? " · 低優先" : ""}</span>
               <span class="lang-badge">${esc(it.language || "zh-TW")}${it.subtitleCount > 1 ? ` · ${it.subtitleCount}版` : ""}</span>
             </div>
             <div class="card-body">
@@ -1077,7 +1077,7 @@
           <div class="card">
             <a class="thumb-wrap" href="${esc(it.url)}" target="_blank" rel="noopener">
               <img src="${esc(it.thumbnail)}" alt="${esc(it.title)}" loading="lazy" />
-              <span class="pill ${pillCls}">${esc(it.company)}</span>
+              <span class="pill ${pillCls}">${esc(it.company)}${it.priorityTier === 2 ? " · 低優先" : ""}</span>
               ${it.isTranslated ? `<span class="done-badge">✅ 已熟肉</span>` : ""}
             </a>
             <div class="card-body">
@@ -1129,6 +1129,11 @@
 
     document.getElementById("wishForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const rawUrl = document.getElementById("wishUrl").value.trim();
+      if (/(?:\/playlist\b|[?&]list=)/i.test(rawUrl)) {
+        showToast("⚠️ 許願池只支援單支影片，不能貼播放清單（Playlist），以免塞住其他人喔！");
+        return;
+      }
       const btn = document.getElementById("wishSubmitBtn");
       btn.disabled = true;
       try {
@@ -1137,7 +1142,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             browserId: BROWSER_ID,
-            urlOrId: document.getElementById("wishUrl").value
+            urlOrId: rawUrl
           })
         });
         const data = await res.json();
