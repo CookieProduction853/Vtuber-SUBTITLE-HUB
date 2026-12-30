@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/sitemap.xml
