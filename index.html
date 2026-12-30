@@ -297,9 +297,8 @@
         <span class="brand-badge">SRT 共享平台</span>
       </div>
       <div class="nav-tabs">
-        <button class="nav-btn active" data-view="catalog">📺 即時找肉</button>
+        <button class="nav-btn active" data-view="catalog">📺 願望池 &amp; 找肉</button>
         <button class="nav-btn" data-view="vote">🗳️ 成員投票 (每社5票)</button>
-        <button class="nav-btn" data-view="wishlist">🌠 公眾願望池</button>
         <button class="nav-btn" data-view="join">🤝 加入自動機翻字幕組</button>
       </div>
     </div>
@@ -315,11 +314,29 @@
         </p>
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="switchView('vote')">🗳️ 投票決定下一個先翻誰</button>
-          <button class="btn btn-ghost" onclick="switchView('wishlist')">🌠 公眾願望池許願</button>
           <button class="btn btn-ghost" onclick="switchView('join')">🤝 加入自動機翻字幕組</button>
         </div>
         <div class="stats" id="stats"></div>
         <div class="updated-at" id="updatedAt"><span class="live-dot"></span>正在向 Cloudflare 即時同步...</div>
+      </section>
+
+      <section id="home-wishlist">
+        <div class="section-title">
+          <h2>🌠 公眾願望池（貼上 YouTube 連結即可許願，系統自動分類）</h2>
+          <div class="tabs" id="wishFilterTabs">
+            <button class="tab active" data-wfilter="pending">待翻譯</button>
+            <button class="tab" data-wfilter="all">全部（含已熟肉）</button>
+          </div>
+        </div>
+
+        <form class="toolbar" id="wishForm" style="margin-bottom:16px;">
+          <input class="input" id="wishUrl" type="text" required placeholder="貼上 YouTube 影片網址或 11 碼 ID（系統會自動抓取標題並分類至神椿／hololive／VSPO!／彩虹社／其他）" />
+          <button class="btn btn-primary" type="submit" id="wishSubmitBtn">🌠 送出許願</button>
+        </form>
+
+        <div class="grid" id="wishlistGrid">
+          <div class="empty" style="grid-column:1/-1">載入公眾願望池中...</div>
+        </div>
       </section>
 
       <section>
@@ -386,45 +403,6 @@
         🤖 <strong>給自動化烤肉機直接讀取的即時票數 API：</strong>
         <a href="https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/member-votes" target="_blank" rel="noopener">
           <code>GET https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/member-votes</code>
-        </a>
-      </div>
-    </div>
-
-    <!-- VIEW 3: PUBLIC WISHLIST -->
-    <div id="view-wishlist" class="view">
-      <div class="section-title">
-        <h2>🌠 公眾願望池（想看哪支直播？貼上來讓大家一起敲碗！）</h2>
-        <div class="tabs" id="wishFilterTabs">
-          <button class="tab active" data-wfilter="pending">待翻譯</button>
-          <button class="tab" data-wfilter="all">全部（含已熟肉）</button>
-        </div>
-      </div>
-
-      <form class="wish-form" id="wishForm">
-        <input class="input" id="wishUrl" type="text" required placeholder="貼上 YouTube 影片網址或 11 碼 ID（必填）" />
-        <select class="select" id="wishCompany">
-          <option value="神椿">神椿</option>
-          <option value="hololive">hololive</option>
-          <option value="VSPO!">VSPO!</option>
-          <option value="彩虹社">彩虹社</option>
-          <option value="其他">其他</option>
-        </select>
-        <input class="input" id="wishTitle" type="text" placeholder="影片標題／成員名（選填，方便大家辨識）" />
-        <input class="input" id="wishNote" type="text" placeholder="推薦理由或備註（選填）" />
-        <div class="full">
-          <button class="btn btn-primary" type="submit" id="wishSubmitBtn">🌠 送出許願</button>
-          <span style="font-size:12px;color:var(--muted)">若該影片已在願望池中，送出會自動幫它 +1 敲碗！已翻完的影片會自動亮「✅ 已熟肉」。</span>
-        </div>
-      </form>
-
-      <div class="grid" id="wishlistGrid">
-        <div class="empty" style="grid-column:1/-1">載入公眾願望池中...</div>
-      </div>
-
-      <div class="api-box">
-        🤖 <strong>給自動化烤肉機直接讀取的待翻願望佇列 API（依敲碗票數由高至低，自動排除已熟肉）：</strong>
-        <a href="https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/wishlist?status=pending" target="_blank" rel="noopener">
-          <code>GET https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/wishlist?status=pending</code>
         </a>
       </div>
     </div>
@@ -942,18 +920,13 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             browserId: BROWSER_ID,
-            urlOrId: document.getElementById("wishUrl").value,
-            company: document.getElementById("wishCompany").value,
-            title: document.getElementById("wishTitle").value,
-            note: document.getElementById("wishNote").value
+            urlOrId: document.getElementById("wishUrl").value
           })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         document.getElementById("wishUrl").value = "";
-        document.getElementById("wishTitle").value = "";
-        document.getElementById("wishNote").value = "";
-        showToast(data.created ? "🌠 許願成功！已排入公眾願望池" : `🔥 該片已在願望池中，已幫它 +1（目前 ${data.votesCount} 票）`);
+        showToast(data.created ? "🌠 許願成功！系統已自動抓取標題並歸類" : `🔥 該片已在願望池中，已幫它 +1（目前 ${data.votesCount} 票）`);
         await loadWishlist();
       } catch (err) {
         showToast(`⚠️ ${err.message}`);
@@ -972,6 +945,7 @@
       }
     });
 
+    loadWishlist();
     loadCatalog();
   </script>
 </body>
