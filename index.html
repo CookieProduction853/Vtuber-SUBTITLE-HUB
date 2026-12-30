@@ -486,21 +486,22 @@
   - Windows / Linux（NVIDIA GPU 或 CPU）：安裝 `faster-whisper`（`large-v3-turbo`）與 `Ollama`（自動拉取適合本機顯存／記憶體的 Qwen 模型，如 `qwen3:14b` 或 `qwen2.5:14b`）。
 - 務必使用檔案鎖確保 Whisper 與本地 LLM 順序執行、絕不同時搶佔 GPU/RAM。
 
-【第三步：自動對接平台 API（50% 願望池 ＋ 50% 主推池）】
-平台 API 基底網址：`https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev`
-（注意：呼叫 API 請帶自訂 `User-Agent` Header，勿用預設 Python-urllib）
+【第三步：自動對接平台 API（自動同步名單 ＋ 50% 願望池 ＋ 50% 主推池）】
+- 平台 API 基底網址：`https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev`
+- 最新全體成員名單：`https://cookieproduction853.github.io/kamitsubaki-srt-hub/roster.json`（每輪執行自動抓取，官網新增成員時本機免改程式即可自動同步）
+- （注意：呼叫 Cloudflare API 請帶自訂 `User-Agent` Header，勿用預設 Python-urllib）
 
 每輪執行時，請嚴格依 **50% 願望池 ＋ 50% 主推池** 輪流抽片（例如每 2 支裡 1 支來自願望池、1 支來自投票主推池；若其中一池暫無待翻片則自動補另一池）：
 1. **願望池（50%）**：
    - 呼叫 `GET /api/wishlist?status=pending`（已自動排除平台已有字幕的影片，依敲碗票數由高至低排列）。
-   - 取票數最高的待翻影片（若我指定了特定公司則優先篩選該公司）。
+   - 為避免多台志工電腦同時撞到同一支片，從待翻願望的「前 5 名高票影片」中依票數加權隨機挑選 1 支（若指定特定公司則先篩選該公司）。
 2. **主推池（50%，全員保底 1 票、依票數 % 加權）**：
-   - 呼叫 `GET /api/member-votes` 取得各公司成員即時票數。
-   - 計算每位成員權重：`effective_votes = 1 + votes`（全員保底 1 票，確保人人有份），再依 `effective_votes / 總票數` 的百分比機率加權抽取目標成員。
+   - 讀取 `roster.json` 取得最新成員清單，並呼叫 `GET /api/member-votes` 取得各公司成員即時票數。
+   - 計算每位成員權重：`effective_votes = 1 + votes`（全員保底 1 票，確保人人有份），再依 `effective_votes / 總票數` 的百分比機率加權隨機抽取目標成員。
    - 掃描該成員 YouTube `/streams` 的公開純雜談／廣播／棉花糖直播（**跳過歌回、唱歌段、會員限定，以及 YouTube `Gaming` 分類／遊戲實況**），以觀看數（view_count）由高到低挑選。
-3. **防重複檢查（開工前必做）**：
-   - 下載音訊前，務必呼叫 `GET /api/subtitles?videoId=&lt;videoId&gt;&amp;preferredLang=zh-TW`。
-   - 若回傳的 `subtitles` 已有 `zh-TW` 字幕，直接跳過並換下一支，絕不重複翻譯。
+3. **雙重防重複檢查（必做）**：
+   - **開工前檢查**：下載音訊前，務必呼叫 `GET /api/subtitles?videoId=&lt;videoId&gt;&amp;preferredLang=zh-TW`，若已有 `zh-TW` 字幕立刻跳過並記錄於本機 `state.json`。
+   - **上傳前二次檢查**：翻完準備上傳前再查一次平台，若期間已有其他志工搶先上傳則跳過上傳、保留本機備份即可。
 
 【第四步：統一字幕規範與自動上載】
 - 使用 `yt-dlp -x --audio-format mp3` 取得音訊 → 本機 Whisper 轉日文時間軸 `.ja.srt` → 分段翻譯避免截斷 → 合併為標準 UTF-8 `.srt`（檔案上限 512KB）。
