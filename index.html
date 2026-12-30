@@ -18,6 +18,7 @@
       --kamitsubaki: #f43f5e;
       --hololive: #38bdf8;
       --vspo: #a78bfa;
+      --nijisanji: #fbbf24;
       --other: #34d399;
       --radius: 14px;
     }
@@ -148,6 +149,7 @@
     .pill-神椿 { background: rgba(244, 63, 94, 0.9); }
     .pill-hololive { background: rgba(14, 165, 233, 0.9); }
     .pill-VSPO { background: rgba(139, 92, 246, 0.9); }
+    .pill-彩虹社 { background: rgba(245, 158, 11, 0.92); color: #111827; }
     .pill-其他 { background: rgba(16, 185, 129, 0.9); }
     .lang-badge {
       position: absolute; bottom: 8px; right: 8px;
@@ -313,6 +315,19 @@
         ]
       },
       {
+        company: "彩虹社",
+        keywords: [
+          "にじさんじ", "nijisanji", "彩虹社", "月ノ美兎", "委員長", "サロメ", "壱百満天原",
+          "葛葉", "叶", "クロノワ", "chronoir", "剣持刀也", "剣持", "不破湊", "ふわっち",
+          "加賀美ハヤト", "甲斐田晴", "rofm", "rof-mao", "リゼ", "ヘルエスタ", "アンジュ",
+          "戌亥とこ", "さんばか", "星川サラ", "笹木咲", "椎名唯華", "さくゆい",
+          "ローレン", "イブラヒム", "渡会雲雀", "壱百満天原サロメ", "社築", "花畑チャイカ",
+          "樋口楓", "静凛", "本間ひまわり", "リゼ・ヘルエスタ", "アンジュ・カトリーナ",
+          "アルス・アルマル", "天宮こころ", "健屋花那", "フレン", "イブ", "壱百満天原",
+          "石神のぞみ", "ソフィア", "鏑木ろこ", "小清水透", "五十嵐梨花", "獅子堂あかり", "倉持めると"
+        ]
+      },
+      {
         company: "神椿",
         keywords: [
           "神椿", "kamitsubaki", "v.w.p", "花譜", "理芽", "strangers", "strange girl",
@@ -334,7 +349,7 @@
     }
 
     let ALL_ITEMS = [];
-    let COMPANY_COUNTS = { "神椿": 0, "hololive": 0, "VSPO!": 0, "其他": 0 };
+    let COMPANY_COUNTS = { "神椿": 0, "hololive": 0, "VSPO!": 0, "彩虹社": 0, "其他": 0 };
     let activeCompany = "全部";
     let searchQuery = "";
     let sortMode = "updated";
@@ -357,13 +372,14 @@
         <div class="stat-card"><div class="stat-num" style="color:var(--kamitsubaki)">${COMPANY_COUNTS["神椿"] || 0}</div><div class="stat-label">神椿工作室</div></div>
         <div class="stat-card"><div class="stat-num" style="color:var(--hololive)">${COMPANY_COUNTS["hololive"] || 0}</div><div class="stat-label">hololive</div></div>
         <div class="stat-card"><div class="stat-num" style="color:var(--vspo)">${COMPANY_COUNTS["VSPO!"] || 0}</div><div class="stat-label">VSPO!</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--nijisanji)">${COMPANY_COUNTS["彩虹社"] || 0}</div><div class="stat-label">彩虹社</div></div>
       `;
       document.getElementById("updatedAt").innerHTML =
         `<span class="live-dot"></span>Cloudflare 即時資料 · 同步時間：${fmtDate(updatedAt)}`;
     }
 
     function renderTabs() {
-      const companies = ["全部", "神椿", "hololive", "VSPO!"];
+      const companies = ["全部", "神椿", "hololive", "VSPO!", "彩虹社"];
       if ((COMPANY_COUNTS["其他"] || 0) > 0) companies.push("其他");
       const tabsEl = document.getElementById("companyTabs");
       tabsEl.innerHTML = companies.map((c) => {
@@ -429,7 +445,7 @@
         const res = await fetch(API_URL, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        COMPANY_COUNTS = { "神椿": 0, "hololive": 0, "VSPO!": 0, "其他": 0 };
+        COMPANY_COUNTS = { "神椿": 0, "hololive": 0, "VSPO!": 0, "彩虹社": 0, "其他": 0 };
         ALL_ITEMS = (data.items || []).map((it) => {
           const company = detectCompany(it);
           COMPANY_COUNTS[company] = (COMPANY_COUNTS[company] || 0) + 1;
