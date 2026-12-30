@@ -220,6 +220,15 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all;
     }
 
+    .prompt-box {
+      background: #0d111b; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; line-height: 1.65; color: #e5e7eb; white-space: pre-wrap;
+      overflow-x: auto; max-height: 460px; overflow-y: auto;
+    }
+    .pct-bar-wrap { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .pct-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; }
+
     .toast {
       position: fixed; bottom: 22px; right: 22px; z-index: 60;
       background: #1f2937; color: #fff; padding: 12px 18px; border-radius: 12px;
@@ -261,6 +270,7 @@
         <button class="nav-btn active" data-view="catalog">📺 即時找肉</button>
         <button class="nav-btn" data-view="vote">🗳️ 成員投票 (每社5票)</button>
         <button class="nav-btn" data-view="wishlist">🌠 公眾願望池</button>
+        <button class="nav-btn" data-view="join">🤝 加入自動機翻字幕組</button>
       </div>
     </div>
   </header>
@@ -275,7 +285,8 @@
         </p>
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="switchView('vote')">🗳️ 投票決定下一個先翻誰</button>
-          <button class="btn btn-ghost" onclick="switchView('wishlist')">🌠 去公眾願望池許願影片</button>
+          <button class="btn btn-ghost" onclick="switchView('wishlist')">🌠 公眾願望池許願</button>
+          <button class="btn btn-ghost" onclick="switchView('join')">🤝 加入自動機翻字幕組</button>
         </div>
         <div class="stats" id="stats"></div>
         <div class="updated-at" id="updatedAt"><span class="live-dot"></span>正在向 Cloudflare 即時同步...</div>
@@ -328,7 +339,7 @@
 
       <div class="quota-banner">
         <div>
-          <strong id="voteCompanyHeading">神椿</strong>：每個瀏覽器在每間公司皆擁有 <strong>5 票</strong>（可隨時點擊已投成員取消並改投）
+          <strong id="voteCompanyHeading">神椿</strong>：全員<strong>保底 1 票</strong>（保證人人有份）；每個瀏覽器每公司擁有 <strong>5 票</strong>，自動化將按 <strong>50% 願望池 ＋ 50% 主推池（依下列得票 % 加權）</strong> 分配翻譯！
         </div>
         <div id="voteRemainingBadge" style="font-weight:800;color:#c4b5fd;">剩餘 5 / 5 票</div>
       </div>
@@ -382,6 +393,84 @@
           <code>GET https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/wishlist?status=pending</code>
         </a>
       </div>
+    </div>
+
+    <!-- VIEW 4: JOIN VOLUNTEER AUTO-SUB TEAM -->
+    <div id="view-join" class="view">
+      <div class="section-title">
+        <h2>🤝 加入「烤肉派對」自動機翻字幕組</h2>
+        <button class="btn btn-primary" id="copyJoinPromptBtn" type="button">📋 一鍵複製 AI Agent 自動部署 Prompt</button>
+      </div>
+
+      <div class="features" style="margin: 16px 0 22px;">
+        <div class="feat">
+          <h3>⚖️ 50% 願望池 ＋ 50% 主推池</h3>
+          <p>系統會自動平衡：一半額度優先消化公眾願望池高票影片，一半依成員投票頁的得票 <code>%</code>（全員保底 1 票）加權抽選雜談直播。</p>
+        </div>
+        <div class="feat">
+          <h3>🤖 丟進 AI Agent 全自動安裝</h3>
+          <p>支援 Antigravity / Claude Code / Codex / Cursor 等 AI Agent。貼上後會先詢問你的算力時段、排程方式與翻譯引擎（本地免費 Qwen 或線上模型）。</p>
+        </div>
+        <div class="feat">
+          <h3>🛡️ 全球志工防撞片機制</h3>
+          <p>每支片開工前都會先問 Cloudflare 平台 API，只要已有繁中字幕立刻跳過；翻完一上傳就即時出現在官網，願望池也會自動標成「✅ 已熟肉」。</p>
+        </div>
+      </div>
+
+      <pre class="prompt-box" id="joinPromptText">請幫我加入「烤肉派對 - VTuber 社群自動機翻字幕組」，並在這台電腦自動部署一套完整的自動翻譯與上傳系統。
+
+【第一步：開始安裝前，請先詢問我以下 4 個設定選項】
+1. 預計貢獻的執行時段：
+   - 24/7 本地閒置算力全天候執行？
+   - 還是只在特定時段（例如凌晨 23:00–06:00，或自訂 XX:XX–XX:XX）？
+2. 偏好的排程方式：
+   - AI Agent Automations（內建排程）？
+   - Windows PowerShell + 工作排程器（Task Scheduler）？
+   - macOS launchd / Linux systemd 或 cron？
+3. 翻譯引擎選擇：
+   - 100% 免費本地算力（本機 Whisper + 本地 Qwen 模型，0 線上 Token 消耗）？
+   - 還是使用線上模型／AI Agent（如 Gemini / GPT / Claude / Muse 等，翻譯品質更高但會消耗自身 Token）？
+   - 或是混合模式（高票／願望池用線上模型，其餘用本地 Qwen）？
+4. 我的上傳署名（例如：你的暱稱@烤肉派對志工）以及想負責的公司範圍（全部：神椿 / hololive / VSPO! / 彩虹社，或只選特定公司）。
+
+【第二步：依我的回答與本機硬體，自動安裝欠缺的工具】
+- 自動檢查並安裝 `yt-dlp` 與 `ffmpeg`。
+- 若選擇本地 Whisper / 本地翻譯：
+  - Apple Silicon Mac：建立專用 Python venv，安裝 `mlx-whisper`（`mlx-community/whisper-large-v3-turbo`）與 `mlx-lm`（16GB RAM 用 `mlx-community/Qwen3.5-9B-MLX-4bit`；24GB+ RAM 可用 `mlx-community/Qwen3-14B-4bit`）。
+  - Windows / Linux（NVIDIA GPU 或 CPU）：安裝 `faster-whisper`（`large-v3-turbo`）與 `Ollama`（自動拉取適合本機顯存／記憶體的 Qwen 模型，如 `qwen3:14b` 或 `qwen2.5:14b`）。
+- 務必使用檔案鎖確保 Whisper 與本地 LLM 順序執行、絕不同時搶佔 GPU/RAM。
+
+【第三步：自動對接平台 API（50% 願望池 ＋ 50% 主推池）】
+平台 API 基底網址：`https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev`
+（注意：呼叫 API 請帶自訂 `User-Agent` Header，勿用預設 Python-urllib）
+
+每輪執行時，請嚴格依 **50% 願望池 ＋ 50% 主推池** 輪流抽片（例如每 2 支裡 1 支來自願望池、1 支來自投票主推池；若其中一池暫無待翻片則自動補另一池）：
+1. **願望池（50%）**：
+   - 呼叫 `GET /api/wishlist?status=pending`（已自動排除平台已有字幕的影片，依敲碗票數由高至低排列）。
+   - 取票數最高的待翻影片（若我指定了特定公司則優先篩選該公司）。
+2. **主推池（50%，全員保底 1 票、依票數 % 加權）**：
+   - 呼叫 `GET /api/member-votes` 取得各公司成員即時票數。
+   - 計算每位成員權重：`effective_votes = 1 + votes`（全員保底 1 票，確保人人有份），再依 `effective_votes / 總票數` 的百分比機率加權抽取目標成員。
+   - 掃描該成員 YouTube `/streams` 的公開純雜談／廣播／棉花糖直播（**跳過歌回、唱歌段、會員限定，以及 YouTube `Gaming` 分類／遊戲實況**），以觀看數（view_count）由高到低挑選。
+3. **防重複檢查（開工前必做）**：
+   - 下載音訊前，務必呼叫 `GET /api/subtitles?videoId=&lt;videoId&gt;&amp;preferredLang=zh-TW`。
+   - 若回傳的 `subtitles` 已有 `zh-TW` 字幕，直接跳過並換下一支，絕不重複翻譯。
+
+【第四步：統一字幕規範與自動上載】
+- 使用 `yt-dlp -x --audio-format mp3` 取得音訊 → 本機 Whisper 轉日文時間軸 `.ja.srt` → 分段翻譯避免截斷 → 合併為標準 UTF-8 `.srt`（檔案上限 512KB）。
+- **嚴格「中上日下」雙語 SRT 格式**：
+  - 第一行：自然流暢的「繁體中文」翻譯（單行不超過 22 個中文字，保留專有名詞、成員名、歌名與語氣）
+  - 第二行：校對後的「日文原文」
+  - 標準時間格式 `00:00:01,000 --&gt; 00:00:04,500`，不可重疊；直播中唱歌／清唱與 Whisper 幻覺片段請跳過。
+- 透過 `POST /api/subtitles`（JSON）上傳：
+  - `videoId`：11 碼 YouTube ID
+  - `language`：`"zh-TW"`
+  - `title`：`"【機翻】&lt;原影片標題&gt;"`（最長 80 字元）
+  - `authorName`：我指定的署名
+  - `srtContent`：完整雙語 SRT 內容
+- 上傳完成後自動清理暫存音訊與分段檔，並記錄本機 `state.json`。
+
+請現在先問我第一步的那 4 個問題，等我回覆後就幫我全自動建置、實測 1 支影片並啟動排程！</pre>
     </div>
   </main>
 
@@ -688,17 +777,21 @@
       document.getElementById("voteRemainingBadge").textContent = `剩餘 ${remaining} / 5 票`;
 
       const sorted = [...roster].sort((a, b) => (countsMap[b.key] || 0) - (countsMap[a.key] || 0));
+      const totalEffective = sorted.reduce((acc, m) => acc + 1 + (countsMap[m.key] || 0), 0) || 1;
       const grid = document.getElementById("memberVoteGrid");
       grid.innerHTML = sorted.map((m) => {
-        const votes = countsMap[m.key] || 0;
+        const userVotes = countsMap[m.key] || 0;
+        const effVotes = 1 + userVotes;
+        const pct = ((effVotes / totalEffective) * 100).toFixed(1);
         const isVoted = mySet.has(m.key);
         return `
           <div class="member-card ${isVoted ? "voted" : ""}">
             <div class="member-top">
               <div class="member-name">${esc(m.name)}</div>
-              <div class="member-votes">🔥 ${votes} 票</div>
+              <div class="member-votes">🔥 ${effVotes} 票 (${pct}%)</div>
             </div>
-            <div style="font-size:12px;color:var(--muted)">${esc(m.key)}</div>
+            <div style="font-size:12px;color:var(--muted)">${esc(m.key)} · 保底 1 ＋ 觀眾 ${userVotes}</div>
+            <div class="pct-bar-wrap"><div class="pct-bar" style="width:${Math.min(100, Number(pct) * 2.5)}%"></div></div>
             <button class="btn ${isVoted ? "btn-voted" : "btn-ghost"}" data-key="${esc(m.key)}" data-name="${esc(m.name)}" ${!isVoted && remaining === 0 ? "disabled" : ""}>
               ${isVoted ? "✅ 已投（點此取消）" : "🗳️ 投她一票"}
             </button>
@@ -840,6 +933,16 @@
         showToast(`⚠️ ${err.message}`);
       } finally {
         btn.disabled = false;
+      }
+    });
+
+    document.getElementById("copyJoinPromptBtn").addEventListener("click", async () => {
+      const txt = document.getElementById("joinPromptText").textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("📋 已複製 AI Agent 自動部署 Prompt！直接貼進任何 AI Agent 即可開始");
+      } catch {
+        showToast("⚠️ 複製失敗，請手動全選下方文字複製");
       }
     });
 
