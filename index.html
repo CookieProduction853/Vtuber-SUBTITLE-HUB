@@ -819,7 +819,7 @@
 【第二步：依我的回答與本機硬體，自動安裝欠缺的工具與控制捷徑】
 - 自動檢查並安裝 `yt-dlp` 與 `ffmpeg`。
 - 若選擇本地語音辨識（ASR）與本地翻譯：
-  - **日文台優先採用 `Haas-ja-v1.5`（速度比 Whisper 快 2～3.7 倍、僅佔 ~0.9GB RAM、零開場幻覺、日文口語與生活詞彙更準）**：搭配 Silero VAD（`--max-speech-duration-s 18`）與輕量標點斷句整理（單段逾 30 字元時依 `。！？` 比例平滑切分時間軸）；英文／印尼文台（hololive EN, ID / 彩虹社 EN）與異常備援維持使用 Whisper。
+  - **日文台優先採用 `Haas-ja-v1.5`（速度比 Whisper 快 2～3.7 倍、僅佔 ~0.9GB RAM、零開場幻覺、日文口語與生活詞彙更準）**：搭配 Silero VAD（`--max-speech-duration-s 18`）與防碎片斷句整理（單段逾 **30 字元** 優先依 `。！？` 按字元比例切分時間軸，逾 **55 字元** 才退回逗號 `、` 切分，大幅減少無謂的半句碎片）；英文／印尼文台（hololive EN, ID / 彩虹社 EN）與異常備援維持使用 Whisper。
   - **Apple Silicon Mac**：安裝 `speech.cpp`（Metal 加速）＋ `Haas-ja-v1.5-GGUF (Q8_0)` 放在永久路徑（如 `~/haas_asr/`），並建立專用 Python venv 安裝 `mlx-whisper`（`mlx-community/whisper-large-v3-turbo`，供 EN/ID 與自動回退備援）及 `mlx-lm`（16GB RAM 用 `mlx-community/Qwen3.5-9B-MLX-4bit`；24GB+ RAM 可用 `mlx-community/Qwen3-14B-4bit`）。
   - **Windows / Linux（NVIDIA GPU 或 CPU，免安裝獨立版）**：
     - **日文語音辨識**：優先下載獨立版 `speech.cpp`（CUDA / Vulkan / CPU 加速）＋ `Haas-ja-v1.5-GGUF (Q8_0)` 放專案資料夾內（若不便使用可自動 fallback 至 `faster-whisper`）；英文／印尼文台（EN/ID）與異常備援維持 `faster-whisper`（`large-v3-turbo`）。
@@ -867,8 +867,11 @@
 
 【第四步：統一字幕規範、高速對齊優化與自動上載】
 - 使用 `yt-dlp -x --audio-format mp3` 取得音訊 → 本機 ASR（日文台優先 `Haas-ja-v1.5`＋Silero VAD；EN/ID 與異常備援用 Whisper）轉日文時間軸 `.ja.srt` → 分段翻譯避免截斷 → 合併為標準 UTF-8 `.srt`（檔案上限 2MB）。
-- **⚡ 高速翻譯＋100% 雙語對齊架構（必用，速度提升 2.2～2.5 倍）**：
-  - 翻譯時**不要叫模型重複抄寫時間軸與日文原文**！請由 Python 先將 `.ja.srt` 拆成 `編號|日文原文` 餵給 LLM，要求 LLM **只輸出 `編號|繁體中文翻譯`**（唱歌／幻覺句輸出 `編號|SKIP`），再由 Python 腳本原封不動貼回原始時間軸並自動組裝為「中上日下」雙語 SRT，大幅減少 60%+ 無效 Token 並 100% 杜絕時間軸錯位。
+- **⚡ 高速翻譯＋100% 嚴格 1 對 1 防錯位雙語對齊架構（必用，杜絕 Haas 短句合併導致的字幕不同步）**：
+  - 翻譯時**不要叫模型重複抄寫時間軸與日文原文**，且**禁止一次丟 30+ 行純文字**（避免模型自動把相鄰兩句日文半句合併成一句翻譯，導致後續編號整體往前錯位）。
+  - **縮小批次為每批 15 行（附 2 行唯讀前文參考維持語意連貫）**，明令**禁止合併相鄰編號**（即使某編號日文只有半句也只忠實翻譯該編號本身；唱歌／幻覺句輸出 `"SKIP"`）。
+  - **嚴格 JSON 鍵集合約束**：Windows `llama.cpp`（`llama-server`）使用原生 `response_format: json_schema` 強制回傳與輸入完全相同編號鍵集合的 JSON 物件（`{"104": "翻譯", ...}`）；Mac `mlx-lm` 同樣要求輸出嚴格 JSON 編號物件。
+  - **缺鍵自動二分拆批重試（`translate_batch_safe`）**：若任何批次解析失敗或回傳鍵集合與輸入不完全一致，自動將該批對半拆開重翻（直到單行對齊為止），再由 Python 原封不動貼回原始時間軸並自動組裝為「中上日下」雙語 SRT，100% 杜絕時間軸與翻譯錯位。
 - **嚴格「中上日下」雙語 SRT 格式**：
   - 第一行：自然流暢的「繁體中文」翻譯（單行不超過 22 個中文字，保留專有名詞、成員名、歌名與語氣）
   - 第二行：對應的「日文原文」
