@@ -1,0 +1,700 @@
+{
+  "神椿": [
+    {
+      "group": "V.W.P（虛擬魔女現象）",
+      "members": [
+        {
+          "key": "@virtual_kaf",
+          "name": "花譜 (KAF)",
+          "avatar": "https://yt3.googleusercontent.com/78Fnb6YkudgD4OPMHJ5oYFv8zFPP81omr-xwJu3ri6XRTaTASDelk04a48Sb3vwwSOqVW2bUMb8=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@RIM_virtual",
+          "name": "理芽 (RIM)",
+          "avatar": "https://yt3.googleusercontent.com/Uag3v3v-JrBCgyjqiZ_wGywqmmKlyFetPGQKB60TZwHZSM_5JI6R0jea7gHBGwNQDr0Z3U9KcQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@harusaruhi",
+          "name": "春猿火 (Harusaruhi)",
+          "avatar": "https://yt3.googleusercontent.com/zkrlAuKVQ8Sa4MvOjzmsP8tUuZ2bl2K4GDC86_YqmlDQxmBrTrQBswzPLvFTPdlW4HkV1ni0aJI=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@isekaijoucho",
+          "name": "ヰ世界情緒 (Isekaijoucho)",
+          "avatar": "https://yt3.googleusercontent.com/2j1Cr_bmqOzCXFJU8UE4CM5Jxg6PVG70PDAWEC74uQuZasdEDxKgsBgZf1Dk6v6VXcBAkF3QOg=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@KOKO__virtual",
+          "name": "幸祜 (KOKO)",
+          "avatar": "https://yt3.googleusercontent.com/_Haw656GMKazhN0WaWPQW0WcoHjRwV-c5AQNLcykiSFr1dvPV7RYwUE6W19PCIwdYrqeYSztbg=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "SINSEKAI / 神椿個人勢",
+      "members": [
+        {
+          "key": "@ASU_virtual",
+          "name": "明透 (ASU)",
+          "avatar": "https://yt3.googleusercontent.com/9ZnqCjD_uxY7HoUblghpGtZfScGRBr7lSuND2Vb7gKpjU3C7P-DINZJ5CAOhsppOyOklN6fRRA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@CIEL_VanillaSky",
+          "name": "CIEL",
+          "avatar": "https://yt3.googleusercontent.com/ogUetbMmo218OvDPM-N0t6vZyHp2G8WYUycEM73mqS2fvp3wClGfLrSEKCxrmKc0ZBQiQt47VQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@virtual_BEMA",
+          "name": "琶舞 (BEMA)",
+          "avatar": "https://yt3.googleusercontent.com/2jsXgHrgK1jDfbitaG3H6DqnypssysgNFrM5QtUJ0gdxm2OHdc3CUHaKDBAs5eliccS9w28k0A=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "少女革命計画 — 心世紀",
+      "members": [
+        {
+          "key": "@kakyoin_grp",
+          "name": "佳鏡院 (KAKYOIN)",
+          "avatar": "https://yt3.googleusercontent.com/fKyw32PGjYdztLZqyXXYh4kWO4vTbx_vuXPE7_M9Dg-6iVS1_cjsJVSvd9JhgAaUErCYbA_smBM=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@orihime_grp",
+          "name": "御莉姫 (ORIHIME)",
+          "avatar": "https://yt3.googleusercontent.com/mcBp52SJ7PAfZEBKgOnLWT_-7mOzQtoesJGpgXNuAYwnaKxTa5rQxHI6ku10I-ubeXb6i51Mxg=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@garasumiya_grp",
+          "name": "硝子宮 (GARASUMIYA)",
+          "avatar": "https://yt3.googleusercontent.com/3g0IIdFo-HSk4kW3SgkMPONQxXNg_bJf9r9vn3KZVQ2xT9f5ldpzu_imBPAk1ei5yNKvkHxkfg=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "少女革命計画 — 罪十罰",
+      "members": [
+        {
+          "key": "@mikoto_grp",
+          "name": "美古途 (MIKOTO)",
+          "avatar": "https://yt3.googleusercontent.com/rwc-I8OqUJwToGzpHDGT5VlVVYWlCW-G8YMUZcMjPV3KiFtkq2vTKcMxHBuDVsKzXWsxOys5Utc=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@yunagi_grp",
+          "name": "夕凪機 (YUNAGI)",
+          "avatar": "https://yt3.googleusercontent.com/YSFeit8U0FpaKx9cTXHcYNfHz1i3zOnNpu068xJBtiDYHhuZIKBlOHhYPsMaPC_ZaeKXLXsbBA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@hinageshi_grp",
+          "name": "氷夏至 (HINAGESHI)",
+          "avatar": "https://yt3.googleusercontent.com/yg9KSL_qA6RttHPhzCRiL59IqDgNnHis1Bh9pfZmQuqV3C3e82uzHN2zUOoorf14ewCe-g92Lw=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    }
+  ],
+  "hololive": [
+    {
+      "group": "0期生",
+      "members": [
+        {
+          "key": "@TokinoSora",
+          "name": "ときのそら",
+          "avatar": "https://yt3.googleusercontent.com/QptILcxFIY8S6gku6TUj7koTTOsWRhqEudcdXASpfzOJwHcxxxCyRbizQ7xt4DtALFqDa5Kh=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@Robocosan",
+          "name": "ロボ子さん",
+          "avatar": "https://yt3.googleusercontent.com/H8pRHxQm4-FjRl9XUFn9UQbJhVcj5PIvwDW6o7ZlBTRj2bgVP5xonQEl36H-O6NHaWmbP1zaxg=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@AZKi",
+          "name": "AZKi",
+          "avatar": "https://yt3.googleusercontent.com/tRZGMhn8vSvYE0_15SjaE_3dTH5JTZzjdnb5gs1StecT1tKn1gQ2tVkRfi_n42Q5fYz13ewdayo=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@SakuraMiko",
+          "name": "さくらみこ",
+          "avatar": "https://yt3.googleusercontent.com/b8EKl_i-e2dinoparyhUJEaRhInlSWwm-dZX0oIq-x1mUvQga530G_PIdutlSNkGKEAyX9aaBQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@HoshimachiSuisei",
+          "name": "星街すいせい",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kLDBK5ksSvk5-XJ6S8e0kWfjy7mVl3jyUkgDeMQ7rlCpU=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "1期生",
+      "members": [
+        {
+          "key": "@AkiRosenthal",
+          "name": "アキ・ローゼンタール",
+          "avatar": "https://yt3.googleusercontent.com/0Nx9jWdjiUrkizCVCDZg_MasdF6b85DAsQATmAkNC2A8b3Y89vXlnSDZ_v1fM_X4w3088sJnmA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@AkaiHaato",
+          "name": "赤井はあと",
+          "avatar": "https://yt3.googleusercontent.com/jxI6FmNKDpYKXB0puyLhB5gq4JgWFvRT9Rr2C_d3hFT1q0SSOHh3QIUfvSxfTHupTXFnleqI=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@ShirakamiFubuki",
+          "name": "白上フブキ",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mGXEeXXCCPh-sl2jKYbYpLBuCsjEGDgJaL5RQziYhyugQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@NatsuiroMatsuri",
+          "name": "夏色まつり",
+          "avatar": "https://yt3.googleusercontent.com/LZBvU0s_S-xi7fHmeab_iA8ztfGimxzisUBMODGKaIEx3r3R-tIDReiX3SlmbH2showigElJ=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "2期生",
+      "members": [
+        {
+          "key": "@NakiriAyame",
+          "name": "百鬼あやめ",
+          "avatar": "https://yt3.googleusercontent.com/3CeLWGYb6cLUywTJzNt-UpITviNxeGNvtjhIqbV-AIybCqCoFw9onWtg91bjwpqvfEP9mfqIR4Q=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@YuzukiChoco",
+          "name": "癒月ちょこ",
+          "avatar": "https://yt3.googleusercontent.com/gv-5tmPSiFipkP01atgnCS6WwdxzUxfermmqGw_UhuDNtRFmbdb2NALcL6rR0LxaM5JX9JhE9g=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@OozoraSubaru",
+          "name": "大空スバル",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_k5mjdt1wcbaYCXKwmDpVXmSGtOc-LH3WjIyUHVC4soP28=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "ゲーマーズ",
+      "members": [
+        {
+          "key": "@OokamiMio",
+          "name": "大神ミオ",
+          "avatar": "https://yt3.googleusercontent.com/JV8VdQFA7eZk5H1cRxHyIdLKQ5wD6EBywjxLzrne2EpY9LSiVgtapvh0iQA6plVNxdIKNxK0NRU=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@NekomataOkayu",
+          "name": "猫又おかゆ",
+          "avatar": "https://yt3.googleusercontent.com/oD8ISaA35737mg-lt5mYSfOIXmjCeHYcSFFpTQn4AVMkqiyzrMle_THvX6NdfSxbjUO6fQ6_wg=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@InugamiKorone",
+          "name": "戌神ころね",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nrS6tFctvjyWv1mKzKBIetHJBfpqwHOpvRFc3KU2P_5yc=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "3期生",
+      "members": [
+        {
+          "key": "@usadapekora",
+          "name": "兎田ぺこら",
+          "avatar": "https://yt3.googleusercontent.com/B-5Iau5CJVDiUOeCvCzHiwdkUijqoi2n0tNwfgIv_yDAvMbLHS4vq1IvK2RxL8y69BxTwmPhow=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@ShiranuiFlare",
+          "name": "不知火フレア",
+          "avatar": "https://yt3.googleusercontent.com/XGJE8dQHKGyKma2oLZM-oZxF2c5OnQsjQx68tTowiPfh7gI2cHhP8REzXC7exvw2ri5QxFxEA-4=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@ShiroganeNoel",
+          "name": "白銀ノエル",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kIKJPVEqJLs9FNMgdti5WWHtc1t0MwihOlW-ZK90nGUdk=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@HoushouMarine",
+          "name": "宝鐘マリン",
+          "avatar": "https://yt3.googleusercontent.com/RnFYoR_VkEZZ4OGRJz2cPXem1iRqMNzcGVp5LIxTRqhDu4vqckc83DBrVi2uwxiCPWEmmH6vSJk=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "4期生",
+      "members": [
+        {
+          "key": "@AmaneKanata",
+          "name": "天音かなた",
+          "avatar": "https://yt3.googleusercontent.com/KjtzUgvj7v4socyPBkwZVlRJC9YU7Seka_a2lYf-LuBgc_YXXknzaR--5rbtYR46Q-JAWcR-=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@tsunomakiwatame",
+          "name": "角巻わため",
+          "avatar": "https://yt3.googleusercontent.com/XJYar8ZAQ59ce0nFlf-Dl6V16Dwznu5xfh3XnMW_JE-nCVLHLiRTS-x1gB_eR4_CJY3KDfKxsVo=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@tokoyamitowa",
+          "name": "常闇トワ",
+          "avatar": "https://yt3.googleusercontent.com/kF39-I4IfZJOWuGiciawwB-v4M_X9u6_-jxCvAiYSHSRuUS-LdpeWWRHO7c4Pk8sXROBaPl9iMQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@HimemoriLuna",
+          "name": "姫森ルーナ",
+          "avatar": "https://yt3.googleusercontent.com/05zupy7ai3DW0mEmY3tSgkb4CGjHadAXG0bs_PSzg09l0_5MInPrG4Bh-ZRlAWcPncOe9cnQkQ=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "5期生",
+      "members": [
+        {
+          "key": "@YukihanaLamy",
+          "name": "雪花ラミィ",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nHPsjV8KMncrIzZh7NPGaG8xzAgzN8Vf9YAj12dRN7sCc=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@MomosuzuNene",
+          "name": "桃鈴ねね",
+          "avatar": "https://yt3.googleusercontent.com/yQDRxiMIkbHsn7e4s6BCIBCNb3WmiV1myrpo6Lq2-dfCmAn1N47y12mhZg0NOfQMWQMYW4Qm=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@ShishiroBotan",
+          "name": "獅白ぼたん",
+          "avatar": "https://yt3.googleusercontent.com/WSOgf5zOOFKQN8pQB8VL8R6OSO0j81oGQSSzN22m8mts4VWZSPHDou7II8Lk4JA3OlQL-Iuu=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@OmaruPolka",
+          "name": "尾丸ポルカ",
+          "avatar": "https://yt3.googleusercontent.com/42QEdu1EEbblI1N1nLIghEHb38jSbUCLBbSKBcjRf9_uPwN77Md5_iTXsCDkFU480_QEfTHJnQ=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "秘密結社holoX（6期生）",
+      "members": [
+        {
+          "key": "@LaplusDarknesss",
+          "name": "ラプラス・ダークネス",
+          "avatar": "https://yt3.googleusercontent.com/6Y5lj4DhikLBo0UqIZ1dT3-D3aYXVPbxUgNTyYiyE_Se8AVxkGAn05D3oc1y3whpzDu-CzEQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@TakaneLui",
+          "name": "鷹嶺ルイ",
+          "avatar": "https://yt3.googleusercontent.com/hoR2TgfGwUZ4mbNY07Ygu88wPLY0JcArmFKZDTwaPOtJmK78gdIg3dmp87NZM8SRBCpxlv02hg=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@HakuiKoyori",
+          "name": "博衣こより",
+          "avatar": "https://yt3.googleusercontent.com/2PoZqbHNPXXxjPRgtAuDGY_p6use0QRNk2rN0oXPeE9NtrQGuTuD1psw6sCFDGy8fO_3JwjQPxw=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@kazamairoha",
+          "name": "風真いろは",
+          "avatar": "https://yt3.googleusercontent.com/gq-oA6rRB25b8hLDHhsLqcU1ZSmuuEtIDQabDoaZV1NS-rwAzOit4RdQHz5Afh3mN4FwYnPIPg=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "DEV_IS — ReGLOSS",
+      "members": [
+        {
+          "key": "@OtonoseKanade",
+          "name": "音乃瀬奏",
+          "avatar": "https://yt3.googleusercontent.com/F6JBwH9DTYVbtij80QQ7sisiFWLOBv1MdNopYjU2CrcVSnjXU0ZDLU0XiP6G3LwSyX-B_PZ1-5o=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@IchijouRirika",
+          "name": "一条莉々華",
+          "avatar": "https://yt3.googleusercontent.com/guBD_mriQQ0zggwNTlJw9CwIXomW701w6q_8QsJ_Y3HvfI95AGiv-zcrQeyAdad6eKH9HoiN3Q=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@JuufuuteiRaden",
+          "name": "儒烏風亭らでん",
+          "avatar": "https://yt3.googleusercontent.com/6aFGCylqMMh3ouhXoi_qkWJDO10HoWqpA-2wy6a3g0MWGepsRToWn0q-OvCbmkVX7lDWV3zt=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@TodorokiHajime",
+          "name": "轟はじめ",
+          "avatar": "https://yt3.googleusercontent.com/IwEr_84NWbwSIRj6ZG3pt0yBieCqPcUwG978KkMw1HiVtorKvHhX3ZaLqOndMAfSU8S9aJw=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "DEV_IS — FLOW GLOW",
+      "members": [
+        {
+          "key": "@IsakiRiona",
+          "name": "響咲リオナ",
+          "avatar": "https://yt3.googleusercontent.com/4eNoZ3izogRHDyK8Bsoaz8rQwOGqCn6oumnmOr9GJ5RW4aD_lD03FSAnm7XNdmDFbuqM9mje=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@KoganeiNiko",
+          "name": "虎金妃笑虎",
+          "avatar": "https://yt3.googleusercontent.com/YuUoz9D6C6cKCujiVYy_sWYYfLGPl52L4KKnq00SsKVzeBjAmN-NzHZFMx8niLhe_31qV5E9=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@MizumiyaSu",
+          "name": "水宮枢",
+          "avatar": "https://yt3.googleusercontent.com/dJtIwdARWIYw-6PVluASVT4Ugn1XvK-C8FTbWBU_niWacqOAtdfB4uvSiqmme-vJ65TO9KbeHA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@RindoChihaya",
+          "name": "輪堂千速",
+          "avatar": "https://yt3.googleusercontent.com/Stp3Ku6cyXyfOfhe-_QQQItPbBTKSUDm0ySR-VsbzbMxqJtGoyrIlI-O_rjqFB0F391WMBFA7A=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@KikiraraVivi",
+          "name": "綺々羅々ヴィヴィ",
+          "avatar": "https://yt3.googleusercontent.com/GoNhfGdAjTpVy0Ej1lHd1Sg42DZgyfwMD-E0Kt2QcjWV9RrKVEO9cxPFqOmxjGvB_pUAPugOSg=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    }
+  ],
+  "VSPO!": [
+    {
+      "group": "Lupinus Virtual Games (LVG)",
+      "members": [
+        {
+          "key": "@KagaSumire",
+          "name": "花芽すみれ",
+          "avatar": "https://yt3.googleusercontent.com/62gVOJZDVb-9pPCbljnoRlwqEuvcGk0pNl32GNi_GA_KQS3N7X6-B660Pk3crHh3zi1XSzHMNQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@nazunakaga",
+          "name": "花芽なずな",
+          "avatar": "https://yt3.googleusercontent.com/AiM0dD6-tajxuBeozH1YberZhKAANawzH_WDwLo9zLaqlGaen_nxW6q1RQt7k79FXEeQLXPFOIM=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@totokogara",
+          "name": "小雀とと",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lEifEusAxSkqQg12z_wUO1bGfGIqo9Vv4OYz6X5BhCIg=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@uruhaichinose",
+          "name": "一ノ瀬うるは",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_myySkwnJbRZM78Ct6Zqok5H0oegoEjLOtg6sdq117VRAM=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "Iris Black Games (IBG)",
+      "members": [
+        {
+          "key": "@963Noah",
+          "name": "胡桃のあ",
+          "avatar": "https://yt3.googleusercontent.com/P0TCuLWSv_bK-G6p7j-wY2XM6w78G8Z-vtZ-XxkuIXfjFuScBCL3_LLCl1W6dgdMe3GcikiskQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@tosakimimi3369",
+          "name": "兎咲ミミ",
+          "avatar": "https://yt3.googleusercontent.com/K9PxUTVenGuS1SWX8Cl8X1yydaYozxlCfIpRWcVNTIi0qTFnTFjEAH50XWUUZTxcGZ01_2GhRg=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@hinanotachiba7",
+          "name": "橘ひなの",
+          "avatar": "https://yt3.googleusercontent.com/qBHwrzfOske0YrfKhyd-tCBGcsoka2h1tHdX09EOdx7uAmAYpYeIEldA-aYYhBROPvADi9_4FA=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "Cattleya Regina Games (CRG)",
+      "members": [
+        {
+          "key": "@asumi_sena",
+          "name": "空澄セナ",
+          "avatar": "https://yt3.googleusercontent.com/lBR2WoXWscLmYRBvwkwJBQR8-hkPl3aWzEZWzIlRLLG2hJMY-JZxwQ7Cc_EGqcyxqbzfMEzi=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@lisahanabusa",
+          "name": "英リサ",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nDEKrUIjF9DlTu-bEc-DenqIj-md5YkUqhGhqwyBLBgQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@ren_kisaragi__",
+          "name": "如月れん",
+          "avatar": "https://yt3.googleusercontent.com/l2mkMKBJ9OKCEKuY2HhDx_i0oKYWvjXQontI0pi3_AZwisv6FOQArd13bNpU4ko_rMhfdR-v7zU=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "2021–2022 加入組",
+      "members": [
+        {
+          "key": "@KaminariQpi",
+          "name": "神成きゅぴ",
+          "avatar": "https://yt3.googleusercontent.com/5IgSXAOfwIFU60tdD88_gdEDZBvJs-3u-ogu3VWWSpWepyN1H9n6Gdyvlgya5PuR0ARtfNl9=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@八雲べに",
+          "name": "八雲べに",
+          "avatar": "https://yt3.googleusercontent.com/3DKslDQ-fYLyIA5WNS3cl3Hesu6QRWD74C1kU1MYgoLtzenCSdkz1H4mOmFJ3HT_3ZlhNfFR=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@AizawaEma",
+          "name": "藍沢エマ",
+          "avatar": "https://yt3.googleusercontent.com/wuec9EJq49vLP5Urd_Jtr-2-UcRnKA_Z0VffwgIV5OCkrdiYqKURoN8q431M6MxCnGzMGDtlLw=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@shinomiyaruna",
+          "name": "紫宮るな",
+          "avatar": "https://yt3.googleusercontent.com/Rgt9lslf7OZntxcW8A9mMFWDdXTG1IxqCq4tZ14Rd7rB1rm4gxQZPTc5kM9LdGTPmXGWkfyzWw=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@tsuna_nekota",
+          "name": "猫汰つな",
+          "avatar": "https://yt3.googleusercontent.com/t8oKW3u3BqieOUZ4j3d_qxV2fBEypIpVkq3vY2SYlOD2gblH-4fSjBOGW9O5eiOagOhhuUzA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@shiranamiramune",
+          "name": "白波らむね",
+          "avatar": "https://yt3.googleusercontent.com/zkGtVL-NEnjNR53Bf02AeO5AlzwxXOcrTBbaY62YY9wQoQh7S13ASJdMGMsPXyw2U2zxNFUysg=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "2023–2025 加入組",
+      "members": [
+        {
+          "key": "@Met_Komori",
+          "name": "小森めと",
+          "avatar": "https://yt3.googleusercontent.com/8km4MzJjHfYgZ7gbACC42-p2iwGFjmRFL-mppdpn4y35mIWhDTg2qVxmrGV1WQCqrjV7ZB9_Bw=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@akarindao",
+          "name": "夢野あかり",
+          "avatar": "https://yt3.googleusercontent.com/hW-Z9l93zqxXn56bdRyo4OgVHn9XIMq7T991dsmnwJ-LTWACf306bVYRb8GSbWEATM3UNhqklw=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@YanoKuromu",
+          "name": "夜乃くろむ",
+          "avatar": "https://yt3.googleusercontent.com/1akMwH-5NFyiA_cSCHjkOi-h0ZygMVcxMdRHYmCgBtjfha__trYziilH92BCAYgYZQBGOWynsg=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@Kokage_Tsumugi",
+          "name": "紡木こかげ",
+          "avatar": "https://yt3.googleusercontent.com/k5cVF6C4_wfjYaf3iNU9ZfqTUZp6nwk_f4_Jid3VPIMJcjQj4Zll31sdE0J3yP1HEJoNtl0gyho=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@SendoYuuhi",
+          "name": "千燈ゆうひ",
+          "avatar": "https://yt3.googleusercontent.com/LwrClvbMurf6c81aevjCuKoy8CKwQbuChZlNExzHHeWfaeQQ1kQpbMZPjqBu24TmVeg0RBH7Cg=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@HanabiChoya",
+          "name": "蝶屋はなび",
+          "avatar": "https://yt3.googleusercontent.com/N7qEUQMbq8z1lQdp4WBUz3vQ83gYiYmPt-alI5K1xMYnOh4uAxuQlUVPneZQKetzACogh6E_qA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@Moka_Amayui",
+          "name": "甘結もか",
+          "avatar": "https://yt3.googleusercontent.com/e_Vc-qiRBWmj9PaysPGhh9b2bn5YDLs-FhmqDwZTiog6umosQzQEa7phbJwz4eaZsGwzfFze=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    }
+  ],
+  "彩虹社": [
+    {
+      "group": "1期生 / 2期生",
+      "members": [
+        {
+          "key": "@TsukinoMito",
+          "name": "月ノ美兎",
+          "avatar": "https://yt3.googleusercontent.com/hxux-a8Xfr0O0_Age9LPgRfnVwsXD1SRT-zmNIyr_0ked6CWIKPKxvKzyOfH0tLKPUEPpL-MvA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@HiguchiKaede",
+          "name": "樋口楓",
+          "avatar": "https://yt3.googleusercontent.com/8IvNB1yT48uO5JrmJ5aKP5DO3oAydtZ2PSyFq7Z-HLpgkAUvsf9O552DbSfkgD_q0CbHvMjeSA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@ShizukaRin",
+          "name": "静凛",
+          "avatar": "https://yt3.googleusercontent.com/TttoT1GkmoY21ZIkJRUs0-1r1BWL_y9J7KjCIFqSxydtG8YlFeltU0KyCHC6bYhsnNOoeho7gw=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@KenmochiToya",
+          "name": "剣持刀也",
+          "avatar": "https://yt3.googleusercontent.com/SYp2K7WUSmClwK-zWThT1dPtSY0o0Y_CqP4dtgs8scezlXXzP0HjEo9aoLtdIyXuWFq-rk1B-g=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@FushimiGaku",
+          "name": "伏見ガク",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kkT3jDljNPbm4xkVN6CEdPkO-nvWoAoDehkcJvdLcql8I=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@YuhiRiri",
+          "name": "夕陽リリ",
+          "avatar": "https://yt3.googleusercontent.com/-9GgFw-GtDoCu0DpaGtgzFCP0_sgQpUqhmKpqO0gV6wDglSUb44maPEiffyf07aezt-c83d5Jw=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "ゲーマーズ / ChroNoiR / さくゆい",
+      "members": [
+        {
+          "key": "@Kanae",
+          "name": "叶",
+          "avatar": "https://yt3.googleusercontent.com/jqa21VQlm5H8S7h0S7flUT18lGt30ynTZPW2JUnF-ET5Wi8idRjOn6orVhsYnvIOUIzafUYa6w=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@Kuzuha",
+          "name": "葛葉",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kOiA-_aFW-Qz7jxl0wCPDRAKIYL7wDIgs9-iKo7NjztcA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@SasakiSaku",
+          "name": "笹木咲",
+          "avatar": "https://yt3.googleusercontent.com/lGjrbB1xxZO6b8T7fqVzYJ5PZueT4pGemitpRzuK-q3afjmS_7lDnVGXpV00UK3hyUIqywkcCg=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@ShiinaYuika",
+          "name": "椎名唯華",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_lSKtnq1fRJH-om5Pbg4ob1avtD83-LWmF5RdFSucDVy1Q=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@HonmaHimawari",
+          "name": "本間ひまわり",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mETUlueeX-rqcRw4ToWyzoYoYuAZVL0FGOR_hd2Bsz4Q=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@MakainoRirimu",
+          "name": "魔界ノりりむ",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_m2c36OHhLH-aa5JcDxz2Sp34CvFAMl4i_nLTR1sQYXUYU=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "さんばか / SMC組 / 2019 組",
+      "members": [
+        {
+          "key": "@InuiToko",
+          "name": "戌亥とこ",
+          "avatar": "https://yt3.googleusercontent.com/mAVvYycYugOwsRena2BMCbGTYN7Saf3gv5Q9t38eqv_abA7djd-0WEPfRlqrzl8T4QWduoWtgA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@AngeKatrina",
+          "name": "アンジュ・カトリーナ",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_liDbr1ofzknDCW8S3ChEFTci-PGATj8zCJ1pRWlomUCWo=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@LizeHelesta",
+          "name": "リゼ・ヘルエスタ",
+          "avatar": "https://yt3.googleusercontent.com/4l4itq_UUNzlOrU1ZYvi9HtvgGooUD4ez9G_HV9dVo-igpzXjv0RqZIFEIRbFY8s9uq4CAIY=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@KagamiHayato",
+          "name": "加賀美ハヤト",
+          "avatar": "https://yt3.googleusercontent.com/4uQBqk-Qalhhr1k-oLOWoJyyTRDpCMw1FG1gVBY4LaEXL6UTFm5Txf8sm-mbqpLoPxddVKL80g=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@HakaseFuyuki",
+          "name": "葉加瀬冬雪",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mBtaZj_2mhvSw3m8It2vul3zxBDhTNe31PkSPU8UNWWA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@YorumiRena",
+          "name": "夜見れな",
+          "avatar": "https://yt3.googleusercontent.com/87cGpoLYzGJJWveiEfqBOX99uLoceI5H2aYIPrjSo5BAcgM7w4rAT4pCFni0_ZiU9ShvyVmAoQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@ArsAlmal",
+          "name": "アルス・アルマル",
+          "avatar": "https://yt3.googleusercontent.com/xXPoojHtlJiAwVLth6LzV6Yc6qkOrMURwGTp2izbMrrY19KR4gvMcx6I4Dp4hJUKrlMguubfQA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@AmamiyaKokoro",
+          "name": "天宮こころ",
+          "avatar": "https://yt3.googleusercontent.com/TBUgaVyLPLbues92Hj5HoxOVfKoFM8R_2Izmc6QsybDLJm8j9FjBvucA3xVF1Agq-oDLzsPGtA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@HoshikawaSara",
+          "name": "星川サラ",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mWoZ_onsr56ZbnQQ21cnkYPfKTMJNHN3UOc1lmr44mTuc=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@FuwaMinato",
+          "name": "不破湊",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_k17CVzPDI7wtJ4a74xH2zXKK7pGwbmvf_GSRMqjYsmo_U=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "ROF-MAO / エデン組 / 2020–2021 組",
+      "members": [
+        {
+          "key": "@KaidaHaru",
+          "name": "甲斐田晴",
+          "avatar": "https://yt3.googleusercontent.com/XSW6DhbQaMcBBO8oU5p5FH55Yqp3M_wrjGTbJYVT68jlf4MjoZaISXqdeyXtEFheWiyfxPVTQw=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@Ibrahim",
+          "name": "イブラヒム",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mC1q8AaP5W2ghB1jLd0q0y3T8TUxvpIyE3vFmOtuF-1E4=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@FurenELustario",
+          "name": "フレン・E・ルスタリオ",
+          "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kY5Q-Wbbkj21heUheTG1mBKz7h0lqbXa2zxFau7dkFwA=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@LaurenIroas",
+          "name": "ローレン・イロアス",
+          "avatar": "https://yt3.googleusercontent.com/Qquqkmt5fFj3F-dtO2J9uR7IykqlfU00Ujv0vVm5qkQdpoupnuS14FIAJP4Zkxf46SyLPJic=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@LainPaterson",
+          "name": "レイン・パターソン",
+          "avatar": "https://yt3.googleusercontent.com/1fYjvgJs9JX0cTvlhOSOyW4TSRLnUb-5qgz9kKKIyNRgZ16Kxw75gV_u1fJZafUSpq3caTjuSw=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@OliverEvans",
+          "name": "オリバー・エバンス",
+          "avatar": "https://yt3.googleusercontent.com/pwYpjeLgDelm7RdI-mOTv1sWbOalyDvdz-fQYRMiWVUOb81nDV38Bg0ave8Rnk80XZMMsD5xARI=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "group": "サロメ / VOLTACTION / Idios / 3SKM / あやかき",
+      "members": [
+        {
+          "key": "@HyakumantenbaraSalome",
+          "name": "壱百満天原サロメ",
+          "avatar": "https://yt3.googleusercontent.com/NyYcHZHhIn7uOI6F3ej5GSp2C2pTGVZCvAP9PMTcJ21Mv9oCnX57luY33HQhtWvwjp9bWSicyQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@WataraiHibari",
+          "name": "渡会雲雀",
+          "avatar": "https://yt3.googleusercontent.com/aWEFJyI7Z6HdwGNwm1GRfWv-srsmeAsROYq-hDeXa_yQlGPJ-3bhCQRWb-DtXziW65li0E4-=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@FuraKanato",
+          "name": "風楽奏斗",
+          "avatar": "https://yt3.googleusercontent.com/oZ33Q5iMwNyfcqODF2zw65lDve4sZOK6L0Co0rPUb96qZbyVqPF5a8scUNC7-FIvChDSO1EdUNY=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@IshigamiNozomi",
+          "name": "石神のぞみ",
+          "avatar": "https://yt3.googleusercontent.com/XxOEKuwoRXgwJI7TlGK2EiKxTiMsj0KVXxTzpQevz4ljZd8Bfr8m9gc-KKCzy0fdmnT4hcuUoFw=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@KoshimizuToru",
+          "name": "小清水透",
+          "avatar": "https://yt3.googleusercontent.com/_NbxY0LXXt_9V71OMoUPaAOSWa9vrdXhxGlLewxfHh8sHTVN84me6ZKDql1CewrQR-vM1-WngEo=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@KuramochiMeruto",
+          "name": "倉持めると",
+          "avatar": "https://yt3.googleusercontent.com/TsnQIzAes9ibl0R2ZgRxxlwvtEe8w748U3JKXQDt8fjLIFJQpWiYCW10euMJp9tYNwl3kRhFiXE=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@IgarashiRika",
+          "name": "五十嵐梨花",
+          "avatar": "https://yt3.googleusercontent.com/eEQ47Y7htFzPBeN0ijDNg-u0fCVYkFYKC7Ji4oYKcC725_aVx4jW8w9YKLtJrBJQTviOOivjEg=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@ShishidoAkari",
+          "name": "獅子堂あかり",
+          "avatar": "https://yt3.googleusercontent.com/OX3eFBO94jsfw-Y-lpWF63n375JEQgrvT_f1pwo0sKEIHI-Ktgn_dxMmVV8jpcDkt-uVoCgwcQ=s240-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "key": "@Lunlun_nijisanji",
+          "name": "ルンルン",
+          "avatar": "https://yt3.googleusercontent.com/L9FU9DSo-1kAkkDrVU2IvftjWPRrED8H35Yl63NcMaDCo5TVBG_ngeaV1_3-O4swEim3GisoPl8=s240-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    }
+  ]
+}
