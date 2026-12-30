@@ -429,8 +429,8 @@
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3>回答 Agent 的簡單設定問題</h3>
-          <p>Agent 會依你的系統（Mac / Windows）只問必要選項：<strong>執行時段</strong>、<strong>排程方式</strong>、<strong>翻譯引擎</strong>、<strong>署名</strong>（Windows 會額外詢問<strong>低功耗靜音模式</strong>）。</p>
+          <h3>回答 Agent 的 4 個簡單問題</h3>
+          <p>Agent 會依你的系統（Mac / Windows）只問 4 題：<strong>預計算力貢獻時段</strong>、<strong>排程方式</strong>、<strong>翻譯引擎</strong>與<strong>翻片模式（全隨機／我推優先）</strong>。</p>
         </div>
         <div class="step-card">
           <div class="step-num">4</div>
@@ -446,11 +446,11 @@
 
       <pre class="prompt-box" id="joinPromptText">請幫我加入「烤肉派對 - VTuber 社群自動機翻字幕組」，並在這台電腦自動部署一套完整的自動翻譯與上傳系統。
 
-【第一步：開始安裝前，請先偵測本機系統（Mac / Windows / Linux），並詢問我以下設定選項】
-1. **預計算力貢獻時段**（請依系統自動標註推薦項目）：
-   - **凌晨時段（例如 03:00–07:00）**（Mac 推薦）
-   - **凌晨時段（例如 03:00–07:00）＋ 上班／上學外出時段（例如 09:00–18:00）**（Mac 推薦）
-   - **上班／上學外出時段（例如 09:00–18:00）**（Windows 推薦）
+【第一步：開始安裝前，請先偵測本機系統（Mac / Windows / Linux），並詢問我以下 4 個設定選項】
+1. **預計算力貢獻時段**（請依系統自動標註推薦與提示）：
+   - **上班／上學外出時段（例如 09:00–16:30）**（Windows 推薦）
+   - **凌晨時段（例如 03:00–07:00）**（Mac 推薦；若為 Windows 請標註：**不推薦，因 GPU 風扇會較大聲**）
+   - **凌晨時段（例如 03:00–07:00）＋ 上班／上學外出時段（例如 09:00–16:30）**（Mac 推薦）
    - **24/7 本地閒置算力全天候執行**
    - **自訂時段（XX:XX–XX:XX）**
 2. 偏好的排程方式（請依系統自動標註推薦項目）：
@@ -465,9 +465,6 @@
    - **全隨機（預設）**：`60% 公眾願望池 ＋ 30% 全箱主推池（依官網投票 %、全員保底 1 票）＋ 10% 純隨機（全箱完全等機率抽人）`。
    - **我推優先**：若我選此項，請引導我前往 `https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/` 的 **「🗳️ 成員投票」** 頁面（有全體 158 位成員頭像與分期整理），點選我推的成員後按 **`📦 匯出我推設定檔`** 下載 `oshi_config.json` 並拖進對話框（或貼上內容）給你讀取；配額固定為 **`80% 我推 ＋ 10% 公眾願望池 ＋ 10% 其他全箱成員`**。
    - 上傳署名預設為匿名烤肉志工，可於回覆時自訂（例如：`你的暱稱@烤肉派對志工`）。
-5. **（僅限本機為 Windows 時才詢問此題，Mac 免問）** 翻譯時的電腦功耗模式：
-   - **電腦低功耗模式（降低風扇聲音和翻譯效率）（推薦）**
-   - **正常功耗模式（全速翻譯）**
 
 【第二步：依我的回答與本機硬體，自動安裝欠缺的工具與控制捷徑】
 - 自動檢查並安裝 `yt-dlp` 與 `ffmpeg`。
@@ -475,11 +472,9 @@
   - Apple Silicon Mac：建立專用 Python venv，安裝 `mlx-whisper`（`mlx-community/whisper-large-v3-turbo`）與 `mlx-lm`（16GB RAM 用 `mlx-community/Qwen3.5-9B-MLX-4bit`；24GB+ RAM 可用 `mlx-community/Qwen3-14B-4bit`）。
   - Windows / Linux（NVIDIA GPU 或 CPU）：安裝 `faster-whisper`（`large-v3-turbo`）與 `Ollama`（自動拉取適合本機顯存／記憶體的 Qwen 模型，如 `qwen3:14b` 或 `qwen2.5:14b`）。
 - 務必使用檔案鎖確保 Whisper 與本地 LLM 順序執行、絕不同時搶佔 GPU/RAM。
-- **低功耗靜音模式腳本支援（依第 5 題選擇自動套用，並寫入設定檔方便隨時切換）**：
-  - 若選擇 **電腦低功耗模式（推薦）**：
-    - **Windows**：翻譯進程自動設為 `BelowNormal` 優先權、限制 CPU 執行緒（`OMP_NUM_THREADS=4`、`OLLAMA_NUM_PARALLEL=1`）、每完成一個翻譯分段（chunk）自動 `sleep(1.5~2 秒)` 散熱降噪，並於開始烤肉時自動切換至 Windows「省電」電源計畫（`powercfg /setactive a1841308-3541-4fab-bc81-f71556f20b4a`，結束時自動切回原本電源計畫），大幅降低風扇噪音與發熱。
-    - **macOS / Linux**：以 `nice -n 15` 降優先權執行，並在每段翻譯間自動 `sleep(1.5 秒)` 降溫靜音。
-  - 若選擇 **正常功耗模式**：維持一般優先權與無停頓全速翻譯。
+- **低功耗靜音模式腳本支援（Windows 預設提供於控制台選單 `[7]` 隨時切換）**：
+  - **低功耗靜音模式**：Windows 翻譯進程設為 `BelowNormal`、限制執行緒（`OMP_NUM_THREADS=4`、`OLLAMA_NUM_PARALLEL=1`）、每段翻譯後 `sleep(1.5~2 秒)` 降噪散熱並自動切換省電電源計畫（結束時還原）。
+  - **正常功耗模式（預設）**：維持一般優先權與無停頓全速翻譯。
 - **若我選擇 Windows PowerShell + 工作排程器（Task Scheduler）**：
   - **單一進度視窗＋關窗即急停**：自動排程或立即開始時，請開啟**唯一一個**可見的 PowerShell 進度視窗（所有 Python 子行程如 `yt-dlp`、`ffmpeg`、`ollama` 務必加上 `creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)`，絕不彈出多個黑框閃退）。進度視窗需即時印出：**正在翻譯的影片標題／頻道、目前階段（下載音訊 / Whisper 辨識 / Qwen 分段翻譯 `第 X/N 段 (XX%)` / 上傳平台）**；且只要我按右上角 **`X` 關掉該視窗**，就立即連帶結束該輪翻譯進程並**馬上釋放 GPU/CPU 性能佔用**，直到下一次排程時間才自動重新啟動！
   - 請在我的桌面自動建立 **`烤肉派對控制台.bat`**（**防閃退規範**：`.bat` 本身必須為純 ASCII、無 BOM、CRLF 換行，只負責呼叫 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<專案路徑>\control_panel.ps1"` 並在最後加 `pause`；所有中文互動選單都寫在 **UTF-8 with BOM** 編碼的 `control_panel.ps1` 裡，確保絕對不會閃退亂碼），開啟後提供選單：
