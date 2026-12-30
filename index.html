@@ -267,6 +267,21 @@
       background: rgba(34, 197, 94, 0.92); color: #052e16;
       font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
     }
+    .progress-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.95), rgba(234, 88, 12, 0.95));
+      color: #fffbeb;
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
+    }
+    .claim-banner {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 6px; padding: 4px 9px; border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #fde68a; font-size: 11.5px; font-weight: 700;
+      width: fit-content; max-width: 100%;
+    }
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title {
       font-size: 15px; font-weight: 700; line-height: 1.45;
@@ -832,15 +847,17 @@
 1. **我推池（僅「我推優先」模式佔 80%）**：
    - 從我在問卷中勾選的「我推」成員中輪流／隨機挑選，掃描其 YouTube `/streams` 的公開純雜談（同下述防空轉與過濾規則）。
 2. **公眾願望池（全隨機佔 60% ／ 我推優先佔 10%）**：
-   - 呼叫 `GET /api/wishlist?status=pending`（已自動排除平台已有字幕的影片，且已依「VTuber 優先 (`priorityTier: 1`) ＞ 非 VTuber 低優先 (`priorityTier: 2`)」及敲碗票數由高至低排列）。
+   - 呼叫 `GET /api/wishlist?status=pending&amp;excludeClaimed=1`（已自動排除平台已有字幕及目前已有其他志工正在翻譯中的影片，且已依「VTuber 優先 (`priorityTier: 1`) ＞ 非 VTuber 低優先 (`priorityTier: 2`)」及敲碗票數由高至低排列）。
    - 為避免多台志工電腦同時撞到同一支片，優先從待翻願望的「`priorityTier === 1` 前 5 名高票影片」中依票數加權隨機挑選 1 支（僅在無 VTuber 願望時才處理 `priorityTier === 2`）；**若影片片長超過 5 小時（18,000 秒）則自動降低優先度，優先處理 ≤ 5 小時的願望影片**。
 3. **全箱主推池（全隨機佔 30%）／ 純隨機與其他成員池（全隨機佔 10% 等機率 ／ 我推優先佔 10%）**：
    - 讀取 `roster.json` 取得最新成員清單，並呼叫 `GET /api/member-votes` 取得各公司成員即時票數。
    - 計算每位成員權重：`effective_votes = 1 + votes`（全員保底 1 票，確保人人有份），再依 `effective_votes / 總票數` 的百分比機率加權隨機抽取目標成員。
    - 掃描該成員 YouTube `/streams`（`--flat-playlist --playlist-end 50` 以跨過連續遊戲台）的公開純雜談／廣播／棉花糖直播（**跳過歌回、唱歌段、會員限定，以及 YouTube `Gaming` 分類／遊戲實況**），優先挑選 **≤ 5 小時** 且觀看數（view_count）最高的影片（超過 5 小時的耐久台自動排在較低優先度）。
    - **防空轉優化**：主推池抽人時請用「不放回加權抽樣」＋ `ThreadPoolExecutor(max_workers=6)` 並行掃描，若某成員目前無可翻雜談則加入 6 小時冷卻快取避免重複白掃，確保快速找到目標不會空轉。
-4. **雙重防重複檢查（必做）**：
-   - **開工前檢查**：下載音訊前，務必呼叫 `GET /api/subtitles?videoId=&lt;videoId&gt;&amp;preferredLang=zh-TW`，若已有 `zh-TW` 字幕立刻跳過並記錄於本機 `state.json`。
+4. **影片認領鎖與雙重防重複檢查（必做，防多機撞片）**：
+   - **開工前檢查＋搶鎖認領**：下載音訊前，先呼叫 `GET /api/subtitles?videoId=&lt;videoId&gt;&amp;preferredLang=zh-TW` 確認尚無 `zh-TW` 字幕，接著立刻呼叫 **`POST /api/claims`**（帶 `Authorization: Bearer &lt;我的 srt_... API Token&gt;` 與 JSON `{"videoId": "&lt;videoId&gt;", "claimerName": "&lt;署名&gt;", "stage": "downloading"}`）佔領該影片 ID（租約預設 2 小時，單帳號最多同時認領 4 支；官網願望池會即時對所有人顯示「🔥 烤肉進行中」）。
+   - 若 `POST /api/claims` 回傳 `HTTP 409`（`already_translated` 或 `already_claimed` 代表已有熟肉或其他志工正在翻譯），請立刻跳過該影片改抽下一支！
+   - **續約與釋放**：翻譯長片時每 30～45 分鐘重送一次 `POST /api/claims` 自動延長租約（Heartbeat）；若中途失敗或放棄請呼叫 `DELETE /api/claims/&lt;videoId&gt;` 主動釋放鎖（`POST /api/subtitles` 上傳成功時後端會自動解鎖）。
    - **上傳前二次檢查**：翻完準備上傳前再查一次平台，若期間已有其他志工搶先上傳則跳過上傳、保留本機備份即可。
 
 【第四步：統一字幕規範、高速對齊優化與自動上載】
@@ -1309,10 +1326,11 @@
             <a class="thumb-wrap" href="${esc(it.url)}" target="_blank" rel="noopener">
               <img src="${esc(it.thumbnail)}" alt="${esc(it.title)}" loading="lazy" />
               <span class="pill ${pillCls}">${esc(it.company)}${it.priorityTier === 2 ? " · 低優先" : ""}</span>
-              ${it.isTranslated ? `<span class="done-badge">✅ 已熟肉</span>` : ""}
+              ${it.isTranslated ? `<span class="done-badge">✅ 已熟肉</span>` : (it.inProgress ? `<span class="progress-badge">🔥 烤肉進行中</span>` : "")}
             </a>
             <div class="card-body">
               <a class="card-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+              ${!it.isTranslated && it.inProgress ? `<div class="claim-banner">🔥 烤肉進行中 · by ${esc(it.claimedBy || "烤肉志工")}</div>` : ""}
               ${it.note ? `<div class="card-note">💬 ${esc(it.note)}</div>` : ""}
               <div class="card-meta">
                 <span>${fmtDate(it.updatedAt)}</span>
