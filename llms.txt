@@ -1,0 +1,21 @@
+# 烤肉派對 - 字幕共享平台 (VTuber Subtitle Hub / 字幕共有パーティー)
+
+> 專為 YouTube 打造的免費社群雙語字幕共享平台與即時 VTuber 找肉目錄。安裝 Chrome 擴充功能後，打開 YouTube 影片即可免登入自動掛載社群與自動烤肉機上傳的「中上日下」繁體中文／日文雙語 SRT 字幕。
+
+## 官網與下載
+- 官方網站：https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/
+- Chrome 擴充功能測試版 (v1.1.0 ZIP)：https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/downloads/kamitsubaki-srt-hub-v1.1.0.zip （Chrome Web Store 審核中，過審後將提供商店一鍵安裝）
+- 隱私權政策：https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/privacy
+
+## 核心功能
+1. **YouTube 自動掛載社群雙語字幕**：支援一般、劇院、全螢幕模式，並提供字幕樣式與時間軸微調。
+2. **即時找肉目錄**：與 Cloudflare Workers & D1 資料庫即時同步，依社團分類（神椿、hololive、VSPO!、彩虹社、其他）搜尋已上架的繁體中文熟肉。
+3. **公眾願望池**：觀眾貼上任一 YouTube 連結即可許願，系統自動抓取標題並歸類，供自動烤肉機優先翻譯。
+4. **成員翻譯優先權投票**：收錄超過 150 位 VTuber（神椿、hololive JP/DEV_IS/EN/ID、VSPO!、彩虹社 JP/EN），每個瀏覽器每社團擁有 5 票，並支援匯出 `oshi_config.json` 給 AI Agent 啟用「我推優先」模式。
+5. **加入自動機翻字幕組**：提供一鍵複製的 AI Agent 自動部署 Prompt（支援 macOS Apple Silicon MLX 與 Windows NVIDIA CUDA），3 分鐘即可利用閒置算力參與自動翻譯並回傳字幕。
+
+## 公開即時 API（供自動化腳本與工具讀取）
+- 已上架字幕目錄：`GET https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/catalog`
+- 成員投票統計：`GET https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/member-votes`
+- 公眾願望池（待翻譯）：`GET https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/wishlist?status=pending`
+- 完整成員名單（含頭像）：https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/roster.json
