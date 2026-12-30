@@ -457,12 +457,18 @@
    - 或是混合模式（高票／願望池用線上模型，其餘用本地 Qwen）？
 4. 我的上傳署名（例如：你的暱稱@烤肉派對志工）以及想負責的公司範圍（全部：神椿 / hololive / VSPO! / 彩虹社，或只選特定公司）。
 
-【第二步：依我的回答與本機硬體，自動安裝欠缺的工具】
+【第二步：依我的回答與本機硬體，自動安裝欠缺的工具與控制捷徑】
 - 自動檢查並安裝 `yt-dlp` 與 `ffmpeg`。
 - 若選擇本地 Whisper / 本地翻譯：
   - Apple Silicon Mac：建立專用 Python venv，安裝 `mlx-whisper`（`mlx-community/whisper-large-v3-turbo`）與 `mlx-lm`（16GB RAM 用 `mlx-community/Qwen3.5-9B-MLX-4bit`；24GB+ RAM 可用 `mlx-community/Qwen3-14B-4bit`）。
   - Windows / Linux（NVIDIA GPU 或 CPU）：安裝 `faster-whisper`（`large-v3-turbo`）與 `Ollama`（自動拉取適合本機顯存／記憶體的 Qwen 模型，如 `qwen3:14b` 或 `qwen2.5:14b`）。
 - 務必使用檔案鎖確保 Whisper 與本地 LLM 順序執行、絕不同時搶佔 GPU/RAM。
+- **若我選擇 Windows PowerShell + 工作排程器（Task Scheduler）**：
+  - 請在我的桌面自動建立一個 **`烤肉派對控制台.bat`**（UTF-8 / `chcp 65001`），開啟後提供互動選單：
+    - `[1] 開關自動排程`（一鍵切換 Enable / Disable 該 Windows Scheduled Task）
+    - `[2] 立即開始`（馬上觸發執行一輪翻譯）
+    - `[3] 今日暫停（Skip Today）`（寫入今天日期至 `skip_today.txt`，排程腳本啟動時若偵測到今天日期符合就自動跳過，明天自動恢復）
+    - `[4] 查看排程狀態與最新執行日誌`
 
 【第三步：自動對接平台 API（自動同步名單 ＋ 50% 願望池 ＋ 50% 主推池）】
 - 平台 API 基底網址：`https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev`
