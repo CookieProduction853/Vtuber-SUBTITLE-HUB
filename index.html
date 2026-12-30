@@ -426,8 +426,8 @@
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3>回答 Agent 的 5 個設定問題</h3>
-          <p>Agent 會先問你：<strong>執行時段</strong>、<strong>排程方式</strong>、<strong>翻譯引擎</strong>（本地免費 Qwen 或線上 Token 模型）、<strong>署名</strong>與 <strong>功耗模式（低功耗靜音／正常）</strong>。</p>
+          <h3>回答 Agent 的簡單設定問題</h3>
+          <p>Agent 會依你的系統（Mac / Windows）只問必要選項：<strong>執行時段</strong>、<strong>排程方式</strong>、<strong>翻譯引擎</strong>、<strong>署名</strong>（Windows 會額外詢問<strong>低功耗靜音模式</strong>）。</p>
         </div>
         <div class="step-card">
           <div class="step-num">4</div>
@@ -443,25 +443,25 @@
 
       <pre class="prompt-box" id="joinPromptText">請幫我加入「烤肉派對 - VTuber 社群自動機翻字幕組」，並在這台電腦自動部署一套完整的自動翻譯與上傳系統。
 
-【第一步：開始安裝前，請先詢問我以下 5 個設定選項】
+【第一步：開始安裝前，請先偵測本機系統（Mac / Windows / Linux），並詢問我以下設定選項】
 1. 預計貢獻的執行時段（請依系統自動標註推薦項目）：
    - **凌晨時段（例如 03:00–07:00）**（Mac 推薦）
    - **凌晨時段（例如 03:00–07:00）＋ 上班／上學外出時段（例如 09:00–18:00）**（Mac 推薦）
    - **上班／上學外出時段（例如 09:00–18:00）**（Windows 推薦）
    - **24/7 本地閒置算力全天候執行**
    - **自訂時段（XX:XX–XX:XX）**
-2. 偏好的排程方式：
-   - AI Agent Automations（內建排程）？
-   - Windows PowerShell + 工作排程器（Task Scheduler）？
-   - macOS launchd / Linux systemd 或 cron？
+2. 偏好的排程方式（請依系統自動標註推薦項目）：
+   - **AI Agent Automations（內建排程）**（Mac 推薦）
+   - **Windows PowerShell + 工作排程器（Task Scheduler，附桌面控制台與即時進度視窗）**（Windows 推薦）
+   - **macOS launchd / Linux systemd 或 cron**
 3. 翻譯引擎選擇：
-   - 100% 免費本地算力（本機 Whisper + 本地 Qwen 模型，0 線上 Token 消耗）？
-   - 還是使用線上模型／AI Agent（如 Gemini / GPT / Claude / Muse 等，翻譯品質更高但會消耗自身 Token）？
-   - 或是混合模式（高票／願望池用線上模型，其餘用本地 Qwen）？
-4. 我的上傳署名（例如：你的暱稱@烤肉派對志工）以及想負責的公司範圍（全部：神椿 / hololive / VSPO! / 彩虹社，或只選特定公司）。
-5. 翻譯時的電腦功耗模式：
-   - 電腦低功耗模式（降低風扇聲音和翻譯效率）（推薦）
-   - 正常功耗模式（全速翻譯）
+   - **100% 免費本地算力（本機 Whisper + 本地 Qwen 模型，0 線上 Token 消耗）**（推薦）
+   - **混合模式**：自己透過 Agent 或 PowerShell 控制台手動新增的優先插隊影片用線上模型精翻，其餘願望池／主推池自動任務用本地免費 Qwen
+   - **全線上模型／AI Agent**（如 Gemini / GPT / Claude / Muse 等，品質最高但會消耗自身 Token）
+4. 我的上傳署名（例如：`你的暱稱@烤肉派對志工`；負責公司預設為**全部公司：神椿 / hololive / VSPO! / 彩虹社**，此項為選填可多選，無須強迫詢問，若我主動指定才篩選）。
+5. **（僅限本機為 Windows 時才詢問此題，Mac 免問）** 翻譯時的電腦功耗模式：
+   - **電腦低功耗模式（降低風扇聲音和翻譯效率）（推薦）**
+   - **正常功耗模式（全速翻譯）**
 
 【第二步：依我的回答與本機硬體，自動安裝欠缺的工具與控制捷徑】
 - 自動檢查並安裝 `yt-dlp` 與 `ffmpeg`。
@@ -517,7 +517,7 @@
   - `srtContent`：完整雙語 SRT 內容
 - 上傳完成後自動清理暫存音訊與分段檔，並記錄本機 `state.json`。
 
-請現在先問我第一步的那 5 個問題，等我回覆後就幫我全自動建置、實測 1 支影片並啟動排程！</pre>
+請現在先依我的電腦系統詢問第一步的設定問題，等我回覆後就幫我全自動建置、實測 1 支影片並啟動排程！</pre>
     </div>
   </main>
 
