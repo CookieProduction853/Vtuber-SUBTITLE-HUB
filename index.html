@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>烤肉派對 — YouTube 社群字幕共享平台 &amp; VTuber 找肉目錄</title>
-  <meta name="description" content="烤肉派對 Chrome 擴充功能官網與即時同步的 VTuber 繁體中文字幕找肉目錄（神椿 / hololive / VSPO!）。打開 YouTube 自動掛載社群 SRT 字幕！" />
+  <meta name="description" content="烤肉派對 Chrome 擴充功能官網、即時 VTuber 找肉目錄、成員優先投票與公眾願望池（神椿 / hololive / VSPO! / 彩虹社）。" />
   <style>
     :root {
       --bg: #0b0d14;
@@ -38,12 +38,12 @@
     header {
       position: sticky; top: 0; z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(11, 13, 20, 0.78);
+      background: rgba(11, 13, 20, 0.82);
       border-bottom: 1px solid var(--border);
     }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
+      min-height: 64px; gap: 12px; flex-wrap: wrap; padding: 8px 0;
     }
     .brand {
       display: flex; align-items: center; gap: 10px;
@@ -53,41 +53,49 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
     }
-    .nav-links { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      cursor: pointer; transition: all .15s ease;
+    }
+    .nav-btn:hover { color: var(--text); background: var(--surface-2); }
+    .nav-btn.active {
+      color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
 
-    .hero { padding: 52px 0 32px; text-align: center; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero { padding: 44px 0 28px; text-align: center; }
     .hero h1 {
-      font-size: clamp(28px, 4.5vw, 46px);
-      font-weight: 900; line-height: 1.2; margin-bottom: 14px;
+      font-size: clamp(26px, 4.2vw, 44px);
+      font-weight: 900; line-height: 1.2; margin-bottom: 12px;
       background: linear-gradient(120deg, #ffffff 25%, #e9d5ff 65%, #fbcfe8 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p {
-      max-width: 680px; margin: 0 auto 24px;
-      color: var(--muted); font-size: 16px;
-    }
-    .hero-actions {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
-      margin-bottom: 28px;
-    }
+    .hero p { max-width: 680px; margin: 0 auto 22px; color: var(--muted); font-size: 15px; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 11px; font-weight: 700; font-size: 14px;
       transition: transform .15s ease, opacity .15s ease;
       cursor: pointer; border: none;
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
     .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-voted { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
 
     .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px; max-width: 820px; margin: 0 auto 10px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px; max-width: 860px; margin: 0 auto 10px;
     }
     .stat-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px 16px; text-align: center;
+      border-radius: var(--radius); padding: 14px 12px; text-align: center;
     }
     .stat-num { font-size: 24px; font-weight: 800; }
     .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -102,7 +110,7 @@
 
     .section-title {
       display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px; margin: 36px 0 16px;
+      flex-wrap: wrap; gap: 12px; margin: 28px 0 16px;
     }
     .section-title h2 { font-size: 22px; font-weight: 800; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -116,15 +124,13 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff; border-color: transparent;
     }
-    .toolbar {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .input, .select {
       background: var(--surface); color: var(--text);
       border: 1px solid var(--border); border-radius: 10px;
       padding: 10px 14px; font-size: 14px; outline: none;
     }
-    .input { flex: 1; min-width: 220px; }
+    .input { flex: 1; min-width: 200px; }
     .input:focus, .select:focus { border-color: var(--accent); }
 
     .grid {
@@ -138,8 +144,8 @@
       display: flex; flex-direction: column;
       transition: transform .18s ease, border-color .18s ease;
     }
-    .card:hover { transform: translateY(-3px); border-color: rgba(168, 85, 247, 0.5); }
-    .thumb-wrap { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+    .card:hover { transform: translateY(-2px); border-color: rgba(168, 85, 247, 0.5); }
+    .thumb-wrap { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; display: block; }
     .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .pill {
       position: absolute; top: 10px; left: 10px;
@@ -149,31 +155,87 @@
     .pill-神椿 { background: rgba(244, 63, 94, 0.9); }
     .pill-hololive { background: rgba(14, 165, 233, 0.9); }
     .pill-VSPO { background: rgba(139, 92, 246, 0.9); }
-    .pill-彩虹社 { background: rgba(245, 158, 11, 0.92); color: #111827; }
+    .pill-彩虹社 { background: rgba(245, 158, 11, 0.94); color: #111827; }
     .pill-其他 { background: rgba(16, 185, 129, 0.9); }
     .lang-badge {
       position: absolute; bottom: 8px; right: 8px;
-      background: rgba(0,0,0,0.8); color: #fff;
+      background: rgba(0,0,0,0.82); color: #fff;
       font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+    }
+    .done-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(34, 197, 94, 0.92); color: #052e16;
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
     }
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title {
       font-size: 15px; font-weight: 700; line-height: 1.45;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
+    .card-note { font-size: 12px; color: #c4b5fd; }
     .card-meta {
       margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center;
       font-size: 12px; color: var(--muted); gap: 8px; flex-wrap: wrap;
     }
+
+    /* Voting */
+    .quota-banner {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 20px; margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .vote-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+    .member-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .member-card.voted { border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.05); }
+    .member-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .member-name { font-size: 15px; font-weight: 800; }
+    .member-votes {
+      font-size: 13px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); color: #e9d5ff; white-space: nowrap;
+    }
+
+    /* Wishlist form */
+    .wish-form {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .wish-form .full { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .api-box {
+      margin-top: 24px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 18px; font-size: 13px; color: var(--muted);
+    }
+    .api-box code {
+      background: var(--surface-2); color: #e9d5ff; padding: 2px 6px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all;
+    }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 60;
+      background: #1f2937; color: #fff; padding: 12px 18px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15); font-size: 14px; font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4); opacity: 0; pointer-events: none;
+      transition: opacity .2s ease;
+    }
+    .toast.show { opacity: 1; }
+
     .empty {
       text-align: center; padding: 48px 20px; color: var(--muted);
       background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
     }
-
     .features {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px; margin: 48px 0;
+      gap: 16px; margin: 40px 0;
     }
     .feat {
       background: var(--surface); border: 1px solid var(--border);
@@ -195,88 +257,132 @@
         <span>🍖 烤肉派對</span>
         <span class="brand-badge">SRT 共享平台</span>
       </div>
-      <nav class="nav-links">
-        <a href="#catalog">即時找肉</a>
-        <a href="#features">插件特色</a>
-        <a href="#install">安裝方式</a>
-      </nav>
+      <div class="nav-tabs">
+        <button class="nav-btn active" data-view="catalog">📺 即時找肉</button>
+        <button class="nav-btn" data-view="vote">🗳️ 成員投票 (每社5票)</button>
+        <button class="nav-btn" data-view="wishlist">🌠 公眾願望池</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <h1>打開 YouTube，自動掛載社群雙語字幕</h1>
-      <p>
-        像 Steam Workshop 一樣的 YouTube 字幕共享擴充功能。免登入即可觀看社群與自動烤肉機上傳的「中上日下」繁體中文 SRT 字幕，即時同步 Cloudflare 平台最新上架！
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#catalog">🔍 瀏覽即時熟肉目錄</a>
-        <a class="btn btn-ghost" href="#install">🧩 安裝 Chrome 擴充功能</a>
-      </div>
-      <div class="stats" id="stats"></div>
-      <div class="updated-at" id="updatedAt"><span class="live-dot"></span>正在向 Cloudflare 即時同步...</div>
-    </section>
+    <!-- VIEW 1: CATALOG -->
+    <div id="view-catalog" class="view active">
+      <section class="hero">
+        <h1>打開 YouTube，自動掛載社群雙語字幕</h1>
+        <p>
+          像 Steam Workshop 一樣的 YouTube 字幕共享擴充功能。免登入即可觀看社群與自動烤肉機上傳的「中上日下」繁體中文 SRT 字幕，即時同步 Cloudflare 平台最新上架！
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="switchView('vote')">🗳️ 投票決定下一個先翻誰</button>
+          <button class="btn btn-ghost" onclick="switchView('wishlist')">🌠 去公眾願望池許願影片</button>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="updated-at" id="updatedAt"><span class="live-dot"></span>正在向 Cloudflare 即時同步...</div>
+      </section>
 
-    <section id="catalog">
+      <section>
+        <div class="section-title">
+          <h2>📺 平台即時已上載字幕目錄</h2>
+          <div class="tabs" id="companyTabs"></div>
+        </div>
+        <div class="toolbar">
+          <input class="input" id="searchInput" type="search" placeholder="搜尋影片標題、成員名稱、作者..." />
+          <select class="select" id="sortSelect">
+            <option value="updated">最新上架優先</option>
+            <option value="cues">字幕句數最多</option>
+            <option value="votes">最多點讚</option>
+          </select>
+          <button class="btn btn-ghost" id="refreshBtn" type="button">🔄 重新整理</button>
+        </div>
+        <div class="grid" id="videoGrid">
+          <div class="empty" style="grid-column:1/-1">載入 Cloudflare 平台字幕目錄中...</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title"><h2>✨ 插件特色與安裝方式</h2></div>
+        <div class="features">
+          <div class="feat">
+            <h3>⚡ 自動偵測與掛載</h3>
+            <p>開啟任何 YouTube 影片即自動向平台查詢社群 SRT 字幕，支援一般／劇院／全螢幕模式與時間軸微調。</p>
+          </div>
+          <div class="feat">
+            <h3>🗳️ 票選與願望池連動</h3>
+            <p>觀眾票選結果與願望池會即時寫入 Cloudflare API，讓所有自動烤肉機依大家最想看的順序優先翻譯！</p>
+          </div>
+          <div class="feat">
+            <h3>🧩 安裝 Chrome 插件</h3>
+            <p>安裝「烤肉派對 - 字幕共享平台」擴充功能後，直接點擊上方目錄卡片即可在 YouTube 自動顯示中上日下雙語字幕。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: MEMBER VOTING -->
+    <div id="view-vote" class="view">
       <div class="section-title">
-        <h2>📺 平台即時已上載字幕目錄</h2>
-        <div class="tabs" id="companyTabs"></div>
+        <h2>🗳️ 成員翻譯優先權投票</h2>
+        <div class="tabs" id="voteCompanyTabs"></div>
       </div>
 
-      <div class="toolbar">
-        <input class="input" id="searchInput" type="search" placeholder="搜尋影片標題、成員名稱、作者..." />
-        <select class="select" id="sortSelect">
-          <option value="updated">最新上架優先</option>
-          <option value="cues">字幕句數最多</option>
-          <option value="votes">最多點讚</option>
+      <div class="quota-banner">
+        <div>
+          <strong id="voteCompanyHeading">神椿</strong>：每個瀏覽器在每間公司皆擁有 <strong>5 票</strong>（可隨時點擊已投成員取消並改投）
+        </div>
+        <div id="voteRemainingBadge" style="font-weight:800;color:#c4b5fd;">剩餘 5 / 5 票</div>
+      </div>
+
+      <div class="vote-grid" id="memberVoteGrid">
+        <div class="empty" style="grid-column:1/-1">載入投票資料中...</div>
+      </div>
+
+      <div class="api-box">
+        🤖 <strong>給自動化烤肉機直接讀取的即時票數 API：</strong>
+        <a href="https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/member-votes" target="_blank" rel="noopener">
+          <code>GET https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/member-votes</code>
+        </a>
+      </div>
+    </div>
+
+    <!-- VIEW 3: PUBLIC WISHLIST -->
+    <div id="view-wishlist" class="view">
+      <div class="section-title">
+        <h2>🌠 公眾願望池（想看哪支直播？貼上來讓大家一起敲碗！）</h2>
+        <div class="tabs" id="wishFilterTabs">
+          <button class="tab active" data-wfilter="pending">待翻譯</button>
+          <button class="tab" data-wfilter="all">全部（含已熟肉）</button>
+        </div>
+      </div>
+
+      <form class="wish-form" id="wishForm">
+        <input class="input" id="wishUrl" type="text" required placeholder="貼上 YouTube 影片網址或 11 碼 ID（必填）" />
+        <select class="select" id="wishCompany">
+          <option value="神椿">神椿</option>
+          <option value="hololive">hololive</option>
+          <option value="VSPO!">VSPO!</option>
+          <option value="彩虹社">彩虹社</option>
+          <option value="其他">其他</option>
         </select>
-        <button class="btn btn-ghost" id="refreshBtn" type="button">🔄 重新整理</button>
+        <input class="input" id="wishTitle" type="text" placeholder="影片標題／成員名（選填，方便大家辨識）" />
+        <input class="input" id="wishNote" type="text" placeholder="推薦理由或備註（選填）" />
+        <div class="full">
+          <button class="btn btn-primary" type="submit" id="wishSubmitBtn">🌠 送出許願</button>
+          <span style="font-size:12px;color:var(--muted)">若該影片已在願望池中，送出會自動幫它 +1 敲碗！已翻完的影片會自動亮「✅ 已熟肉」。</span>
+        </div>
+      </form>
+
+      <div class="grid" id="wishlistGrid">
+        <div class="empty" style="grid-column:1/-1">載入公眾願望池中...</div>
       </div>
 
-      <div class="grid" id="videoGrid">
-        <div class="empty" style="grid-column:1/-1">載入 Cloudflare 平台字幕目錄中...</div>
+      <div class="api-box">
+        🤖 <strong>給自動化烤肉機直接讀取的待翻願望佇列 API（依敲碗票數由高至低，自動排除已熟肉）：</strong>
+        <a href="https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/wishlist?status=pending" target="_blank" rel="noopener">
+          <code>GET https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/wishlist?status=pending</code>
+        </a>
       </div>
-    </section>
-
-    <section id="features">
-      <div class="section-title">
-        <h2>✨ 烤肉派對 Chrome 插件特色</h2>
-      </div>
-      <div class="features">
-        <div class="feat">
-          <h3>⚡ 自動偵測與掛載</h3>
-          <p>開啟任何 YouTube 影片即自動向平台查詢社群 SRT 字幕，找到即掛載於播放器上，支援一般／劇院／全螢幕模式。</p>
-        </div>
-        <div class="feat">
-          <h3>🎛️ 播放器內微調面板</h3>
-          <p>右下角內建 SRT 切換鈕，可即時調整時間軸偏移（±0.1s / ±0.5s）、字體大小、位置與背景透明度。</p>
-        </div>
-        <div class="feat">
-          <h3>🤝 社群共享與即時上架</h3>
-          <p>觀眾免登入即可直接看肉；任何人上傳 `.srt` 至平台後，本頁即刻同步出現，方便大家一鍵找肉。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="install">
-      <div class="section-title">
-        <h2>🧩 如何安裝與使用</h2>
-      </div>
-      <div class="features">
-        <div class="feat">
-          <h3>1. 安裝擴充功能</h3>
-          <p>從 Chrome 線上應用程式商店安裝「烤肉派對 - 字幕共享平台」（或於 `chrome://extensions` 載入未封裝的 `extension/` 資料夾）。</p>
-        </div>
-        <div class="feat">
-          <h3>2. 點擊上方即時目錄</h3>
-          <p>依 **神椿 / hololive / VSPO!** 挑選想看的雜談或紀念直播，點擊卡片直接前往 YouTube。</p>
-        </div>
-        <div class="feat">
-          <h3>3. 享受中上日下雙語字幕</h3>
-          <p>播放器會自動載入對應繁體中文 SRT 字幕，無須手動下載或匯入！</p>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer>
@@ -286,9 +392,54 @@
     </div>
   </footer>
 
-  <script>
-    const API_URL = "https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/api/catalog?limit=500";
+  <div class="toast" id="toast"></div>
 
+  <script>
+    const API_BASE = "https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev";
+
+    function getBrowserId() {
+      let id = localStorage.getItem("srt_hub_browser_id");
+      if (!id || id.length < 8) {
+        id = (crypto.randomUUID ? crypto.randomUUID() : ("b_" + Math.random().toString(36).slice(2) + Date.now().toString(36)));
+        localStorage.setItem("srt_hub_browser_id", id);
+      }
+      return id;
+    }
+    const BROWSER_ID = getBrowserId();
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function fmtDate(ts) {
+      if (!ts) return "";
+      const d = new Date(ts * 1000);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // View switching
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+      document.getElementById(`view-${name}`).classList.add("active");
+      if (name === "vote") loadMemberVotes();
+      if (name === "wishlist") loadWishlist();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    // ===================== 1. CATALOG =====================
     const COMPANY_RULES = [
       {
         company: "hololive",
@@ -319,11 +470,10 @@
         keywords: [
           "にじさんじ", "nijisanji", "彩虹社", "月ノ美兎", "委員長", "サロメ", "壱百満天原",
           "葛葉", "叶", "クロノワ", "chronoir", "剣持刀也", "剣持", "不破湊", "ふわっち",
-          "加賀美ハヤト", "甲斐田晴", "rofm", "rof-mao", "リゼ", "ヘルエスタ", "アンジュ",
+          "加賀美ハヤト", "甲斐田晴", "rof-mao", "リゼ", "ヘルエスタ", "アンジュ",
           "戌亥とこ", "さんばか", "星川サラ", "笹木咲", "椎名唯華", "さくゆい",
-          "ローレン", "イブラヒム", "渡会雲雀", "壱百満天原サロメ", "社築", "花畑チャイカ",
-          "樋口楓", "静凛", "本間ひまわり", "リゼ・ヘルエスタ", "アンジュ・カトリーナ",
-          "アルス・アルマル", "天宮こころ", "健屋花那", "フレン", "イブ", "壱百満天原",
+          "ローレン", "イブラヒム", "渡会雲雀", "社築", "花畑チャイカ",
+          "樋口楓", "静凛", "本間ひまわり", "アルス・アルマル", "天宮こころ", "健屋花那",
           "石神のぞみ", "ソフィア", "鏑木ろこ", "小清水透", "五十嵐梨花", "獅子堂あかり", "倉持めると"
         ]
       },
@@ -341,9 +491,7 @@
     function detectCompany(item) {
       const text = `${item.title || ""}`.toLowerCase();
       for (const rule of COMPANY_RULES) {
-        if (rule.keywords.some((kw) => text.includes(kw.toLowerCase()))) {
-          return rule.company;
-        }
+        if (rule.keywords.some((kw) => text.includes(kw.toLowerCase()))) return rule.company;
       }
       return "其他";
     }
@@ -354,20 +502,8 @@
     let searchQuery = "";
     let sortMode = "updated";
 
-    function fmtDate(ts) {
-      if (!ts) return "";
-      const d = new Date(ts * 1000);
-      const pad = (n) => String(n).padStart(2, "0");
-      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    }
-
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
     function renderStats(updatedAt) {
-      const statsEl = document.getElementById("stats");
-      statsEl.innerHTML = `
+      document.getElementById("stats").innerHTML = `
         <div class="stat-card"><div class="stat-num">${ALL_ITEMS.length}</div><div class="stat-label">平台已收錄影片</div></div>
         <div class="stat-card"><div class="stat-num" style="color:var(--kamitsubaki)">${COMPANY_COUNTS["神椿"] || 0}</div><div class="stat-label">神椿工作室</div></div>
         <div class="stat-card"><div class="stat-num" style="color:var(--hololive)">${COMPANY_COUNTS["hololive"] || 0}</div><div class="stat-label">hololive</div></div>
@@ -406,18 +542,15 @@
         }
         return true;
       });
-
       list.sort((a, b) => {
         if (sortMode === "cues") return (b.cueCount || 0) - (a.cueCount || 0);
         if (sortMode === "votes") return (b.votesCount || 0) - (a.votesCount || 0);
         return (b.updatedAt || 0) - (a.updatedAt || 0);
       });
-
       if (list.length === 0) {
         grid.innerHTML = `<div class="empty" style="grid-column:1/-1">目前這個分類暫無符合條件的已上載字幕影片 🍖</div>`;
         return;
       }
-
       grid.innerHTML = list.map((it) => {
         const pillCls = it.company === "VSPO!" ? "pill-VSPO" : `pill-${it.company}`;
         return `
@@ -442,7 +575,7 @@
     async function loadCatalog() {
       const grid = document.getElementById("videoGrid");
       try {
-        const res = await fetch(API_URL, { cache: "no-store" });
+        const res = await fetch(`${API_BASE}/api/catalog?limit=500`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         COMPANY_COUNTS = { "神椿": 0, "hololive": 0, "VSPO!": 0, "彩虹社": 0, "其他": 0 };
@@ -455,19 +588,260 @@
         renderTabs();
         renderGrid();
       } catch (err) {
-        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">載入失敗：${esc(err.message)}，請稍後按重新整理</div>`;
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">載入失敗：${esc(err.message)}</div>`;
       }
     }
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderGrid();
-    });
-    document.getElementById("sortSelect").addEventListener("change", (e) => {
-      sortMode = e.target.value;
-      renderGrid();
-    });
+    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; renderGrid(); });
+    document.getElementById("sortSelect").addEventListener("change", (e) => { sortMode = e.target.value; renderGrid(); });
     document.getElementById("refreshBtn").addEventListener("click", loadCatalog);
+
+    // ===================== 2. MEMBER VOTING (5 votes / browser / company) =====================
+    const VOTE_ROSTER = {
+      "神椿": [
+        { key: "@RIM_virtual", name: "理芽 (RIM)" },
+        { key: "@virtual_kaf", name: "花譜 (KAF)" },
+        { key: "@isekaijoucho", name: "ヰ世界情緒 (Isekaijoucho)" },
+        { key: "@ASU_virtual", name: "明透 (ASU)" },
+        { key: "@harusaruhi", name: "春猿火 (Harusaruhi)" },
+        { key: "@KOKO__virtual", name: "幸祜 (KOKO)" },
+        { key: "@virtual_BEMA", name: "琶舞 (BEMA)" },
+        { key: "@CIEL_VanillaSky", name: "CIEL" },
+        { key: "@kakyoin_grp", name: "佳鏡院 (心世紀)" },
+        { key: "@orihime_grp", name: "御莉姫 (心世紀)" },
+        { key: "@garasumiya_grp", name: "硝子宮 (心世紀)" },
+        { key: "@mikoto_grp", name: "美古途 (罪十罰)" },
+        { key: "@yunagi_grp", name: "夕凪機 (罪十罰)" },
+        { key: "@hinageshi_grp", name: "氷夏至 (罪十罰)" }
+      ],
+      "hololive": [
+        { key: "@usadapekora", name: "兎田ぺこら (Pekora)" },
+        { key: "@HoushouMarine", name: "宝鐘マリン (Marine)" },
+        { key: "@SakuraMiko", name: "さくらみこ (Miko)" },
+        { key: "@HoshimachiSuisei", name: "星街すいせい (Suisei)" },
+        { key: "@OozoraSubaru", name: "大空スバル (Subaru)" },
+        { key: "@ShirakamiFubuki", name: "白上フブキ (Fubuki)" },
+        { key: "@InugamiKorone", name: "戌神ころね (Korone)" },
+        { key: "@NekomataOkayu", name: "猫又おかゆ (Okayu)" },
+        { key: "@tsunomakiwatame", name: "角巻わため (Watame)" },
+        { key: "@tokoyamitowa", name: "常闇トワ (Towa)" },
+        { key: "@YukihanaLamy", name: "雪花ラミィ (Lamy)" },
+        { key: "@HakuiKoyori", name: "博衣こより (Koyori)" },
+        { key: "@JuufuuteiRaden", name: "儒烏風亭らでん (Raden)" }
+      ],
+      "VSPO!": [
+        { key: "@KagaSumire", name: "花芽すみれ (Kaga Sumire)" },
+        { key: "@hinanotachiba7", name: "橘ひなの (Hinano)" },
+        { key: "@963Noah", name: "胡桃のあ (Noah)" },
+        { key: "@uruhaichinose", name: "一ノ瀬うるは (Uruha)" },
+        { key: "@AizawaEma", name: "藍沢エマ (Ema)" },
+        { key: "@shinomiyaruna", name: "紫宮るな (Runa)" },
+        { key: "@tosakimimi3369", name: "兎咲ミミ (Mimi)" },
+        { key: "@Met_Komori", name: "小森めと (Met)" }
+      ],
+      "彩虹社": [
+        { key: "@TsukinoMito", name: "月ノ美兎 (Tsukino Mito)" },
+        { key: "@HyakumantenbaraSalome", name: "壱百満天原サロメ (Salome)" },
+        { key: "@Kuzuha", name: "葛葉 (Kuzuha)" },
+        { key: "@Kanae", name: "叶 (Kanae)" },
+        { key: "@KenmochiToya", name: "剣持刀也 (Kenmochi Toya)" },
+        { key: "@FuwaMinato", name: "不破湊 (Fuwa Minato)" },
+        { key: "@LizeHelesta", name: "リゼ・ヘルエスタ (Lize)" },
+        { key: "@AngeKatrina", name: "アンジュ・カトリーナ (Ange)" },
+        { key: "@InuiToko", name: "戌亥とこ (Inui Toko)" },
+        { key: "@HoshikawaSara", name: "星川サラ (Hoshikawa Sara)" },
+        { key: "@SasakiSaku", name: "笹木咲 (Sasaki Saku)" },
+        { key: "@ShiinaYuika", name: "椎名唯華 (Shiina Yuika)" }
+      ]
+    };
+
+    let activeVoteCompany = "神椿";
+    let VOTE_DATA = { byCompany: {}, myVotes: [] };
+
+    function renderVoteTabs() {
+      const companies = Object.keys(VOTE_ROSTER);
+      const el = document.getElementById("voteCompanyTabs");
+      el.innerHTML = companies.map((c) => {
+        const used = (VOTE_DATA.myVotes || []).filter((v) => v.company === c).length;
+        return `<button class="tab ${activeVoteCompany === c ? "active" : ""}" data-vc="${c}">${c} (${used}/5)</button>`;
+      }).join("");
+      el.querySelectorAll(".tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeVoteCompany = b.dataset.vc;
+          renderVoteTabs();
+          renderVoteGrid();
+        });
+      });
+    }
+
+    function renderVoteGrid() {
+      const roster = VOTE_ROSTER[activeVoteCompany] || [];
+      const countsMap = {};
+      for (const row of (VOTE_DATA.byCompany[activeVoteCompany] || [])) {
+        countsMap[row.memberKey] = row.votes;
+      }
+      const mySet = new Set(
+        (VOTE_DATA.myVotes || []).filter((v) => v.company === activeVoteCompany).map((v) => v.memberKey)
+      );
+      const remaining = Math.max(0, 5 - mySet.size);
+      document.getElementById("voteCompanyHeading").textContent = activeVoteCompany;
+      document.getElementById("voteRemainingBadge").textContent = `剩餘 ${remaining} / 5 票`;
+
+      const sorted = [...roster].sort((a, b) => (countsMap[b.key] || 0) - (countsMap[a.key] || 0));
+      const grid = document.getElementById("memberVoteGrid");
+      grid.innerHTML = sorted.map((m) => {
+        const votes = countsMap[m.key] || 0;
+        const isVoted = mySet.has(m.key);
+        return `
+          <div class="member-card ${isVoted ? "voted" : ""}">
+            <div class="member-top">
+              <div class="member-name">${esc(m.name)}</div>
+              <div class="member-votes">🔥 ${votes} 票</div>
+            </div>
+            <div style="font-size:12px;color:var(--muted)">${esc(m.key)}</div>
+            <button class="btn ${isVoted ? "btn-voted" : "btn-ghost"}" data-key="${esc(m.key)}" data-name="${esc(m.name)}" ${!isVoted && remaining === 0 ? "disabled" : ""}>
+              ${isVoted ? "✅ 已投（點此取消）" : "🗳️ 投她一票"}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("button[data-key]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleMemberVote(activeVoteCompany, btn.dataset.key, btn.dataset.name));
+      });
+    }
+
+    async function loadMemberVotes() {
+      try {
+        const res = await fetch(`${API_BASE}/api/member-votes?browserId=${encodeURIComponent(BROWSER_ID)}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        VOTE_DATA = await res.json();
+        renderVoteTabs();
+        renderVoteGrid();
+      } catch (err) {
+        document.getElementById("memberVoteGrid").innerHTML = `<div class="empty" style="grid-column:1/-1">載入失敗：${esc(err.message)}</div>`;
+      }
+    }
+
+    async function toggleMemberVote(company, memberKey, memberName) {
+      try {
+        const res = await fetch(`${API_BASE}/api/member-votes`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ browserId: BROWSER_ID, company, memberKey, memberName })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        showToast(data.voted ? `已投票給 ${memberName}！（${company} 剩餘 ${data.remainingInCompany} 票）` : `已取消 ${memberName} 的投票`);
+        await loadMemberVotes();
+      } catch (err) {
+        showToast(`⚠️ ${err.message}`);
+      }
+    }
+
+    // ===================== 3. PUBLIC WISHLIST =====================
+    let wishFilter = "pending";
+    let WISH_ITEMS = [];
+
+    document.querySelectorAll("#wishFilterTabs .tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        wishFilter = btn.dataset.wfilter;
+        document.querySelectorAll("#wishFilterTabs .tab").forEach((b) => b.classList.toggle("active", b === btn));
+        loadWishlist();
+      });
+    });
+
+    function renderWishlist() {
+      const grid = document.getElementById("wishlistGrid");
+      if (!WISH_ITEMS.length) {
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">目前願望池空空的，快在上方貼上第一支想看的 YouTube 直播吧 🌠</div>`;
+        return;
+      }
+      grid.innerHTML = WISH_ITEMS.map((it) => {
+        const pillCls = it.company === "VSPO!" ? "pill-VSPO" : `pill-${it.company}`;
+        return `
+          <div class="card">
+            <a class="thumb-wrap" href="${esc(it.url)}" target="_blank" rel="noopener">
+              <img src="${esc(it.thumbnail)}" alt="${esc(it.title)}" loading="lazy" />
+              <span class="pill ${pillCls}">${esc(it.company)}</span>
+              ${it.isTranslated ? `<span class="done-badge">✅ 已熟肉</span>` : ""}
+            </a>
+            <div class="card-body">
+              <a class="card-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+              ${it.note ? `<div class="card-note">💬 ${esc(it.note)}</div>` : ""}
+              <div class="card-meta">
+                <span>${fmtDate(it.updatedAt)}</span>
+                <button class="btn ${it.hasVoted ? "btn-voted" : "btn-ghost"}" style="padding:6px 12px;font-size:12px" data-wid="${esc(it.videoId)}">
+                  🔥 ${it.votesCount} ${it.hasVoted ? "已敲碗" : "+1 敲碗"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("button[data-wid]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleWishVote(btn.dataset.wid));
+      });
+    }
+
+    async function loadWishlist() {
+      try {
+        const res = await fetch(`${API_BASE}/api/wishlist?browserId=${encodeURIComponent(BROWSER_ID)}&status=${wishFilter}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        WISH_ITEMS = data.items || [];
+        renderWishlist();
+      } catch (err) {
+        document.getElementById("wishlistGrid").innerHTML = `<div class="empty" style="grid-column:1/-1">載入失敗：${esc(err.message)}</div>`;
+      }
+    }
+
+    async function toggleWishVote(videoId) {
+      try {
+        const res = await fetch(`${API_BASE}/api/wishlist/${encodeURIComponent(videoId)}/vote`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ browserId: BROWSER_ID })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        showToast(data.voted ? `🔥 敲碗 +1！（目前 ${data.votesCount} 票）` : `已取消敲碗`);
+        await loadWishlist();
+      } catch (err) {
+        showToast(`⚠️ ${err.message}`);
+      }
+    }
+
+    document.getElementById("wishForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("wishSubmitBtn");
+      btn.disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/api/wishlist`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            browserId: BROWSER_ID,
+            urlOrId: document.getElementById("wishUrl").value,
+            company: document.getElementById("wishCompany").value,
+            title: document.getElementById("wishTitle").value,
+            note: document.getElementById("wishNote").value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        document.getElementById("wishUrl").value = "";
+        document.getElementById("wishTitle").value = "";
+        document.getElementById("wishNote").value = "";
+        showToast(data.created ? "🌠 許願成功！已排入公眾願望池" : `🔥 該片已在願望池中，已幫它 +1（目前 ${data.votesCount} 票）`);
+        await loadWishlist();
+      } catch (err) {
+        showToast(`⚠️ ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     loadCatalog();
   </script>
