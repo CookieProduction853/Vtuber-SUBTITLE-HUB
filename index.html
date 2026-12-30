@@ -821,13 +821,15 @@
 - 若選擇本地語音辨識（ASR）與本地翻譯：
   - **日文台優先採用 `Haas-ja-v1.5`（速度比 Whisper 快 2～3.7 倍、僅佔 ~0.9GB RAM、零開場幻覺、日文口語與生活詞彙更準）**：搭配 Silero VAD（`--max-speech-duration-s 18`）與輕量標點斷句整理（單段逾 30 字元時依 `。！？` 比例平滑切分時間軸）；英文／印尼文台（hololive EN, ID / 彩虹社 EN）與異常備援維持使用 Whisper。
   - **Apple Silicon Mac**：安裝 `speech.cpp`（Metal 加速）＋ `Haas-ja-v1.5-GGUF (Q8_0)` 放在永久路徑（如 `~/haas_asr/`），並建立專用 Python venv 安裝 `mlx-whisper`（`mlx-community/whisper-large-v3-turbo`，供 EN/ID 與自動回退備援）及 `mlx-lm`（16GB RAM 用 `mlx-community/Qwen3.5-9B-MLX-4bit`；24GB+ RAM 可用 `mlx-community/Qwen3-14B-4bit`）。
-  - **Windows / Linux（NVIDIA GPU 或 CPU）**：優先安裝 `speech.cpp`（CUDA / Vulkan / CPU 加速）＋ `Haas-ja-v1.5-GGUF (Q8_0)` 處理日文台（若本機環境不便編譯 `speech.cpp`，可改用官方 `Haas-ASR` ONNX/PyTorch 或直接以 `faster-whisper` 作為日文備援）；同時安裝 `faster-whisper`（`large-v3-turbo`，供 EN/ID 與自動回退備援）與 `Ollama`（自動拉取適合本機顯存／記憶體的 Qwen 模型，如 `qwen3:14b` 或 `qwen2.5:14b`）。
+  - **Windows / Linux（NVIDIA GPU 或 CPU，免安裝獨立版）**：
+    - **日文語音辨識**：優先下載獨立版 `speech.cpp`（CUDA / Vulkan / CPU 加速）＋ `Haas-ja-v1.5-GGUF (Q8_0)` 放專案資料夾內（若不便使用可自動 fallback 至 `faster-whisper`）；英文／印尼文台（EN/ID）與異常備援維持 `faster-whisper`（`large-v3-turbo`）。
+    - **本地翻譯（免裝 Ollama 軟體！）**：優先使用 **獨立免安裝 `llama.cpp`（直接下載官方預編譯 `llama-server`＋適合本機顯存的 Qwen GGUF 模型，如 `Qwen3-8B/14B-Q4_K_M.gguf` 或 `Qwen2.5-14B-Instruct-Q4_K_M.gguf`，全部放於專案資料夾內獨立運作，不需安裝 Ollama 桌面軟體、不留背景常駐服務，關窗即連帶結束並 100% 釋放顯存）**；僅在系統已裝好 Ollama 且我主動指定時才改用 Ollama。
 - 務必使用檔案鎖確保語音辨識（Haas-ja-v1.5 / Whisper）與本地 LLM 順序執行、絕不同時搶佔 GPU/RAM；**GPU 正在用本地 LLM 翻譯本條影片時，請在背景用純 CPU 預先掃描並下載下一條影片的 `.mp3`（Pipeline Prefetch，0 GPU 佔用）**，讓下一條片 0 秒等待直接進入辨識。
 - **低功耗靜音模式腳本支援（Windows 預設提供於控制台選單 `[7]` 隨時切換）**：
-  - **低功耗靜音模式**：Windows 翻譯進程設為 `BelowNormal`、限制執行緒（`OMP_NUM_THREADS=4`、`OLLAMA_NUM_PARALLEL=1`）、每段翻譯後 `sleep(1.5~2 秒)` 降噪散熱並自動切換省電電源計畫（結束時還原）。
+  - **低功耗靜音模式**：Windows 翻譯進程設為 `BelowNormal`、限制執行緒（`llama-server` 加 `-t 4`、`OMP_NUM_THREADS=4`）、每段翻譯後 `sleep(1.5~2 秒)` 降噪散熱並自動切換省電電源計畫（結束時還原）。
   - **正常功耗模式（預設）**：維持一般優先權與無停頓全速翻譯。
 - **若我選擇 Windows PowerShell + 工作排程器（Task Scheduler）**：
-  - **單一進度視窗＋關窗即急停**：自動排程或立即開始時，請開啟**唯一一個**可見的 PowerShell 進度視窗（所有 Python 子行程如 `yt-dlp`、`ffmpeg`、`ollama` 務必加上 `creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)`，絕不彈出多個黑框閃退）。進度視窗需即時印出：**正在翻譯的影片標題／頻道、目前階段（下載音訊 / Whisper 辨識 / Qwen 分段翻譯 `第 X/N 段 (XX%)` / 上傳平台）**；且只要我按右上角 **`X` 關掉該視窗**，就立即連帶結束該輪翻譯進程並**馬上釋放 GPU/CPU 性能佔用**，直到下一次排程時間才自動重新啟動（若為 **24/7 全天候模式**，關掉視窗後會立刻暫停釋放資源，並由工作排程器於每天 **凌晨 04:00 AM** 自動重新啟動繼續烤）！
+  - **單一進度視窗＋關窗即急停**：自動排程或立即開始時，請開啟**唯一一個**可見的 PowerShell 進度視窗（所有 Python 子行程如 `yt-dlp`、`ffmpeg`、`speech.cpp`、`llama-server` 務必加上 `creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)`，絕不彈出多個黑框閃退）。進度視窗需即時印出：**正在翻譯的影片標題／頻道、目前階段（下載音訊 / Haas-ja-v1.5 或 Whisper 辨識 / Qwen 分段翻譯 `第 X/N 段 (XX%)` / 上傳平台）**；且只要我按右上角 **`X` 關掉該視窗**，就立即連帶結束該輪翻譯與 `llama-server` 進程並**馬上釋放 GPU/CPU 性能佔用**，直到下一次排程時間才自動重新啟動（若為 **24/7 全天候模式**，關掉視窗後會立刻暫停釋放資源，並由工作排程器於每天 **凌晨 04:00 AM** 自動重新啟動繼續烤）！
   - 請在我的桌面自動建立 **`烤肉派對控制台.bat`**（**防閃退規範**：`.bat` 本身必須為純 ASCII、無 BOM、CRLF 換行，只負責呼叫 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<專案路徑>\control_panel.ps1"` 並在最後加 `pause`；所有中文互動選單都寫在 **UTF-8 with BOM** 編碼的 `control_panel.ps1` 裡，確保絕對不會閃退亂碼），開啟後提供選單：
     - `[1] 開關自動排程`（一鍵切換 Enable / Disable 該 Windows Scheduled Task）
     - `[2] 立即開始（直至明天排程結束）`（馬上開啟進度視窗開始連續執行，一路跑完到隔天原本設定的排程結束時間才停手）
