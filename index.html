@@ -386,9 +386,12 @@
 
       <div class="quota-banner">
         <div>
-          <strong id="voteCompanyHeading">神椿</strong>：全員<strong>保底 1 票</strong>（保證人人有份）；每個瀏覽器每公司擁有 <strong>5 票</strong>，自動化將按 <strong>50% 願望池 ＋ 50% 主推池（依下列得票 % 加權）</strong> 分配翻譯！
+          <strong id="voteCompanyHeading">神椿</strong>：全員<strong>保底 1 票</strong>（保證人人有份）；每個瀏覽器每公司擁有 <strong>5 票</strong>。點選完你的推後，可直接匯出設定檔交給 AI Agent 啟用「我推優先」！
         </div>
-        <div id="voteRemainingBadge" style="font-weight:800;color:#c4b5fd;">剩餘 5 / 5 票</div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="voteRemainingBadge" style="font-weight:800;color:#c4b5fd;">剩餘 5 / 5 票</span>
+          <button class="btn btn-primary" id="exportOshiBtn" type="button" style="padding:8px 14px;font-size:13px;">📦 匯出我推設定檔</button>
+        </div>
       </div>
 
       <div class="toolbar">
@@ -460,7 +463,7 @@
    - **全線上模型／AI Agent**（如 Gemini / GPT / Claude / Muse 等，品質最高但會消耗自身 Token）
 4. **翻片模式與上傳署名**：
    - **全隨機（預設）**：`60% 公眾願望池 ＋ 30% 全箱主推池（依官網投票 %、全員保底 1 票）＋ 10% 純隨機（全箱完全等機率抽人）`。
-   - **我推優先**：若我選此項，請緊接著進行 2 步「我推問卷」——① 先問我選哪個箱（可多選：神椿 / hololive / VSPO! / 彩虹社）→ ② 再從 `roster.json` 列出該箱成員讓我多選「我推」；配額固定為 **`80% 我推 ＋ 10% 公眾願望池 ＋ 10% 其他全箱成員`**。
+   - **我推優先**：若我選此項，請引導我前往 `https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/` 的 **「🗳️ 成員投票」** 頁面（有全體 158 位成員頭像與分期整理），點選我推的成員後按 **`📦 匯出我推設定檔`** 下載 `oshi_config.json` 並拖進對話框（或貼上內容）給你讀取；配額固定為 **`80% 我推 ＋ 10% 公眾願望池 ＋ 10% 其他全箱成員`**。
    - 上傳署名預設為匿名烤肉志工，可於回覆時自訂（例如：`你的暱稱@烤肉派對志工`）。
 5. **（僅限本機為 Windows 時才詢問此題，Mac 免問）** 翻譯時的電腦功耗模式：
    - **電腦低功耗模式（降低風扇聲音和翻譯效率）（推薦）**
@@ -964,6 +967,44 @@
       } finally {
         btn.disabled = false;
       }
+    });
+
+    document.getElementById("exportOshiBtn").addEventListener("click", () => {
+      const votes = VOTE_DATA.myVotes || [];
+      if (!votes.length) {
+        showToast("⚠️ 你還沒有點選任何成員喔！先點幾位你的推再匯出");
+        return;
+      }
+      const nameMap = {};
+      for (const [comp, groups] of Object.entries(VOTE_ROSTER)) {
+        for (const g of groups) {
+          for (const m of g.members) {
+            nameMap[`${comp}::${m.key}`] = m.name;
+          }
+        }
+      }
+      const oshis = votes.map((v) => ({
+        company: v.company,
+        memberKey: v.memberKey,
+        memberName: nameMap[`${v.company}::${v.memberKey}`] || v.memberKey,
+        url: `https://www.youtube.com/${v.memberKey}/streams`
+      }));
+      const cfg = {
+        mode: "oshi_priority",
+        allocation: { oshi: 0.80, wishlist: 0.10, others: 0.10 },
+        browserId: BROWSER_ID,
+        exportedAt: new Date().toISOString(),
+        oshis
+      };
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "oshi_config.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
+      showToast(`📦 已匯出 oshi_config.json（共 ${oshis.length} 位我推），直接丟給 AI Agent 即可！`);
     });
 
     document.getElementById("copyJoinPromptBtn").addEventListener("click", async () => {
