@@ -702,6 +702,8 @@
           "湊あくあ", "紫咲シオン", "百鬼あやめ", "癒月ちょこ", "大神ミオ", "不知火フレア",
           "白銀ノエル", "天音かなた", "姫森ルーナ", "桃鈴ねね", "獅白ぼたん", "尾丸ポルカ",
           "ラプラス", "鷹嶺ルイ", "沙花叉クロヱ", "風真いろは", "holo",
+          "ときのそら", "ロボ子", "azki", "アキロゼ", "アキちょこ", "赤井はあと", "はあちゃま",
+          "夏色まつり", "まちゅ", "ゼタ", "輪堂千速", "水宮枢", "虎金妃笑虎", "calliolive", "holoen", "holoid",
           "calliope", "kiara", "ina'nis", "irys", "kronii", "baelz", "shiori", "bijou", "nerissa", "fuwamoco",
           "bloodflame", "gigi murin", "cecilia immergreen", "raora",
           "risu", "moona", "iofi", "ollie", "anya melfissa", "reine", "vestia zeta", "kaela", "kobo kanaeru"
@@ -743,12 +745,90 @@
       }
     ];
 
-    function detectCompany(item) {
-      const text = `${item.title || ""}`.toLowerCase();
+    const COMPANY_CACHE_KEY = "srt_hub_company_cache_v1";
+    let ROSTER_HANDLE_MAP = null;
+
+    function loadCompanyCache() {
+      try { return JSON.parse(localStorage.getItem(COMPANY_CACHE_KEY) || "{}"); } catch { return {}; }
+    }
+    function saveCompanyCache(cache) {
+      try { localStorage.setItem(COMPANY_CACHE_KEY, JSON.stringify(cache)); } catch {}
+    }
+
+    async function ensureRosterHandleMap() {
+      if (ROSTER_HANDLE_MAP) return ROSTER_HANDLE_MAP;
+      ROSTER_HANDLE_MAP = {};
+      try {
+        await ensureRosterLoaded();
+        for (const [comp, groups] of Object.entries(VOTE_ROSTER)) {
+          for (const g of groups) {
+            for (const m of g.members || []) {
+              if (m.key) ROSTER_HANDLE_MAP[m.key.toLowerCase()] = comp;
+            }
+          }
+        }
+      } catch {}
+      return ROSTER_HANDLE_MAP;
+    }
+
+    function detectCompanyFromText(text, handle = "") {
+      if (handle && ROSTER_HANDLE_MAP) {
+        const h = handle.toLowerCase();
+        if (ROSTER_HANDLE_MAP[h]) return ROSTER_HANDLE_MAP[h];
+      }
+      const lower = String(text || "").toLowerCase();
       for (const rule of COMPANY_RULES) {
-        if (rule.keywords.some((kw) => text.includes(kw.toLowerCase()))) return rule.company;
+        if (rule.keywords.some((kw) => lower.includes(kw.toLowerCase()))) return rule.company;
       }
       return "其他";
+    }
+
+    function detectCompany(item, cache = null) {
+      const direct = detectCompanyFromText(item.title || "");
+      if (direct !== "其他") return direct;
+      if (cache && item.videoId && cache[item.videoId]) return cache[item.videoId];
+      return "其他";
+    }
+
+    function recountCompanies() {
+      COMPANY_COUNTS = { "神椿": 0, "hololive": 0, "VSPO!": 0, "彩虹社": 0, "其他": 0 };
+      for (const it of ALL_ITEMS) {
+        COMPANY_COUNTS[it.company] = (COMPANY_COUNTS[it.company] || 0) + 1;
+      }
+    }
+
+    async function resolveUnknownViaOEmbed(updatedAt) {
+      const unknowns = ALL_ITEMS.filter((it) => it.company === "其他" && it.videoId);
+      if (!unknowns.length) return;
+      await ensureRosterHandleMap();
+      const cache = loadCompanyCache();
+      let changed = false;
+      await Promise.allSettled(
+        unknowns.map(async (it) => {
+          try {
+            const url = `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${encodeURIComponent(it.videoId)}&format=json`;
+            const res = await fetch(url);
+            if (!res.ok) return;
+            const meta = await res.json();
+            const handleMatch = String(meta.author_url || "").match(/(@[^/?#]+)/);
+            const handle = handleMatch ? handleMatch[1] : "";
+            const combined = `${meta.author_name || ""} ${meta.title || ""} ${handle}`;
+            const detected = detectCompanyFromText(combined, handle);
+            if (detected !== "其他") {
+              it.company = detected;
+              cache[it.videoId] = detected;
+              changed = true;
+            }
+          } catch {}
+        })
+      );
+      if (changed) {
+        saveCompanyCache(cache);
+        recountCompanies();
+        renderStats(updatedAt);
+        renderTabs();
+        renderGrid();
+      }
     }
 
     let ALL_ITEMS = [];
@@ -833,15 +913,17 @@
         const res = await fetch(`${API_BASE}/api/catalog?limit=500`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        COMPANY_COUNTS = { "神椿": 0, "hololive": 0, "VSPO!": 0, "彩虹社": 0, "其他": 0 };
-        ALL_ITEMS = (data.items || []).map((it) => {
-          const company = detectCompany(it);
-          COMPANY_COUNTS[company] = (COMPANY_COUNTS[company] || 0) + 1;
-          return { ...it, company };
-        });
-        renderStats(data.updatedAt || Math.floor(Date.now() / 1000));
+        const cache = loadCompanyCache();
+        ALL_ITEMS = (data.items || []).map((it) => ({
+          ...it,
+          company: detectCompany(it, cache)
+        }));
+        const ts = data.updatedAt || Math.floor(Date.now() / 1000);
+        recountCompanies();
+        renderStats(ts);
         renderTabs();
         renderGrid();
+        resolveUnknownViaOEmbed(ts);
       } catch (err) {
         grid.innerHTML = `<div class="empty" style="grid-column:1/-1">載入失敗：${esc(err.message)}</div>`;
       }
