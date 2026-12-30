@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>烤肉派對 — YouTube 社群字幕共享平台 &amp; VTuber 找肉目錄</title>
+  <link rel="icon" type="image/jpeg" href="./icon.jpg" />
+  <meta property="og:title" content="烤肉派對 — YouTube 社群字幕共享平台 & VTuber 找肉目錄" />
+  <meta property="og:image" content="https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/icon.jpg" />
   <meta name="description" content="烤肉派對 Chrome 擴充功能官網、即時 VTuber 找肉目錄、成員優先投票與公眾願望池（神椿 / hololive / VSPO! / 彩虹社）。" />
   <style>
     :root {
@@ -48,6 +51,16 @@
     .brand {
       display: flex; align-items: center; gap: 10px;
       font-weight: 800; font-size: 18px; letter-spacing: 0.4px;
+    }
+    .brand-logo {
+      width: 34px; height: 34px; border-radius: 9px; object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.18); background: #fff;
+    }
+    .hero-logo {
+      width: 112px; height: 112px; border-radius: 24px; object-fit: cover;
+      margin: 0 auto 16px; display: block;
+      box-shadow: 0 12px 32px rgba(168, 85, 247, 0.28);
+      border: 2px solid rgba(255,255,255,0.15); background: #fff;
     }
     .brand-badge {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -293,7 +306,8 @@
   <header>
     <div class="container nav">
       <div class="brand">
-        <span>🍖 烤肉派對</span>
+        <img class="brand-logo" src="./icon.jpg" alt="烤肉派對" />
+        <span>烤肉派對</span>
         <span class="brand-badge">SRT 共享平台</span>
       </div>
       <div class="nav-tabs">
@@ -308,14 +322,17 @@
     <!-- VIEW 1: CATALOG -->
     <div id="view-catalog" class="view active">
       <section class="hero">
+        <img class="hero-logo" src="./icon.jpg" alt="烤肉派對 - 字幕共享平台" />
         <h1>打開 YouTube，自動掛載社群雙語字幕</h1>
         <p>
           像 Steam Workshop 一樣的 YouTube 字幕共享擴充功能。免登入即可觀看社群與自動烤肉機上傳的「中上日下」繁體中文 SRT 字幕，即時同步 Cloudflare 平台最新上架！
         </p>
         <div class="hero-actions">
-          <button class="btn btn-primary" onclick="switchView('vote')">🗳️ 投票決定下一個先翻誰</button>
+          <a class="btn btn-primary" href="./downloads/kamitsubaki-srt-hub-v1.1.0.zip" download="烤肉派對-字幕共享平台-v1.1.0.zip">⬇️ 下載 Chrome 插件測試版 (v1.1.0 ZIP)</a>
+          <button class="btn btn-ghost" onclick="switchView('vote')">🗳️ 成員投票</button>
           <button class="btn btn-ghost" onclick="switchView('join')">🤝 加入自動機翻字幕組</button>
         </div>
+        <div style="font-size:12px;color:var(--muted);margin:-14px 0 22px;">Chrome 線上應用程式商店審核中，過審後將更新為商店一鍵安裝</div>
         <div class="stats" id="stats"></div>
         <div class="updated-at" id="updatedAt"><span class="live-dot"></span>正在向 Cloudflare 即時同步...</div>
       </section>
@@ -370,8 +387,8 @@
             <p>觀眾票選結果與願望池會即時寫入 Cloudflare API，讓所有自動烤肉機依大家最想看的順序優先翻譯！</p>
           </div>
           <div class="feat">
-            <h3>🧩 安裝 Chrome 插件</h3>
-            <p>安裝「烤肉派對 - 字幕共享平台」擴充功能後，直接點擊上方目錄卡片即可在 YouTube 自動顯示中上日下雙語字幕。</p>
+            <h3>🧩 安裝 Chrome 插件（v1.1.0 測試版）</h3>
+            <p>下載上方 <a href="./downloads/kamitsubaki-srt-hub-v1.1.0.zip" download="烤肉派對-字幕共享平台-v1.1.0.zip" style="color:#c4b5fd;text-decoration:underline;">v1.1.0 ZIP</a> 並解壓縮 → Chrome 開啟 <code>chrome://extensions</code> → 開啟右上角「開發人員模式」→ 點「載入未封裝項目」選擇解壓後的資料夾即可！（商店過審後將換成一鍵安裝）</p>
           </div>
         </div>
       </section>
