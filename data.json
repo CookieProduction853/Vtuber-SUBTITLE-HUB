@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30 09:03:22 CST",
+  "generatedAt": "2026-12-30 09:25:39 CST",
   "apiBaseUrl": "https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev",
-  "totalVideos": 3,
+  "totalVideos": 4,
   "companyCounts": {
-    "神椿": 3,
+    "神椿": 4,
     "hololive": 0,
     "VSPO!": 0
   },
@@ -61,6 +61,24 @@
       "cueCount": 559,
       "votesCount": 0,
       "updatedAt": 1798569745
+    },
+    {
+      "videoId": "SG9x06R8FuE",
+      "url": "https://www.youtube.com/watch?v=SG9x06R8FuE",
+      "thumbnail": "https://i.ytimg.com/vi/SG9x06R8FuE/hqdefault.jpg",
+      "videoTitle": "【 MS限定 #STRANGERS忘年会2026 】もう年末か~~ 年越す前に語り明かすｿﾞ",
+      "channel": "理芽 副頻 (STRANGE GIRL CLUB)",
+      "company": "神椿",
+      "uploadDate": "20261229",
+      "viewCount": 0,
+      "duration": 0,
+      "subtitleCount": 1,
+      "subtitleTitle": "機翻 -【 MS限定 #STRANGERS忘年会2026 】もう年末か~~ 年越す前に語り明かすｿﾞ理芽sub ch.「STRA",
+      "authorName": "COOKIE",
+      "language": "zh-TW",
+      "cueCount": 2739,
+      "votesCount": 0,
+      "updatedAt": 1798537262
     }
   ]
 }
