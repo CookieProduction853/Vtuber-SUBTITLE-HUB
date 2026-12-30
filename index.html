@@ -464,13 +464,14 @@
   - Windows / Linux（NVIDIA GPU 或 CPU）：安裝 `faster-whisper`（`large-v3-turbo`）與 `Ollama`（自動拉取適合本機顯存／記憶體的 Qwen 模型，如 `qwen3:14b` 或 `qwen2.5:14b`）。
 - 務必使用檔案鎖確保 Whisper 與本地 LLM 順序執行、絕不同時搶佔 GPU/RAM。
 - **若我選擇 Windows PowerShell + 工作排程器（Task Scheduler）**：
-  - 所有 Python 的 `subprocess.run`（如呼叫 `yt-dlp`、`ffmpeg`、`ollama`）在 Windows 上務必加上 `creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)`，PowerShell 啟動背景工作時加上 `-WindowStyle Hidden`（或於同一視窗顯示進度），**避免執行時不斷彈出多個黑框閃退**。
+  - **單一進度視窗＋關窗即急停**：自動排程或立即開始時，請開啟**唯一一個**可見的 PowerShell 進度視窗（所有 Python 子行程如 `yt-dlp`、`ffmpeg`、`ollama` 務必加上 `creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)`，絕不彈出多個黑框閃退）。進度視窗需即時印出：**正在翻譯的影片標題／頻道、目前階段（下載音訊 / Whisper 辨識 / Qwen 分段翻譯 `第 X/N 段 (XX%)` / 上傳平台）**；且只要我按右上角 **`X` 關掉該視窗**，就立即連帶結束該輪翻譯進程並**馬上釋放 GPU/CPU 性能佔用**，直到下一次排程時間才自動重新啟動！
   - 請在我的桌面自動建立 **`烤肉派對控制台.bat`**（**防閃退規範**：`.bat` 本身必須為純 ASCII、無 BOM、CRLF 換行，只負責呼叫 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<專案路徑>\control_panel.ps1"` 並在最後加 `pause`；所有中文互動選單都寫在 **UTF-8 with BOM** 編碼的 `control_panel.ps1` 裡，確保絕對不會閃退亂碼），開啟後提供選單：
     - `[1] 開關自動排程`（一鍵切換 Enable / Disable 該 Windows Scheduled Task）
-    - `[2] 立即開始（直至明天排程結束）`（馬上開始連續執行，並自動一路跑完到隔天原本設定的排程結束時間才停手）
+    - `[2] 立即開始（直至明天排程結束）`（馬上開啟進度視窗開始連續執行，一路跑完到隔天原本設定的排程結束時間才停手）
     - `[3] 今日暫停（Skip Today）`（寫入今天日期至 `skip_today.txt`，排程腳本啟動時若偵測到今天日期符合就自動跳過，明天自動恢復）
     - `[4] 切換 24/7 全天候模式（⚠️ WARNING）`（開啟前必須顯示醒目 WARNING 警告：24/7 模式會持續佔用本機 GPU/CPU 算力與電力、可能影響日常使用或遊戲，要求輸入 `Y` 二次確認後才切換為全天候循環，再次選擇可切回原定時段）
     - `[5] 查看排程狀態與最新執行日誌`
+    - `[6] （本機）優先翻譯以下影片`（貼上 YouTube 連結或 ID 即寫入本機 `priority_queue.txt`，本機執行時永遠**最優先插隊**翻譯此清單內的影片，翻完再恢復 50% 願望池＋50% 主推池）
 
 【第三步：自動對接平台 API（自動同步名單 ＋ 50% 願望池 ＋ 50% 主推池）】
 - 平台 API 基底網址：`https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev`
