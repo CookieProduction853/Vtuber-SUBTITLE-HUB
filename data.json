@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-30 09:03:22 CST",
+  "apiBaseUrl": "https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev",
+  "totalVideos": 3,
+  "companyCounts": {
+    "神椿": 3,
+    "hololive": 0,
+    "VSPO!": 0
+  },
+  "items": [
+    {
+      "videoId": "krEOVXnQ9ow",
+      "url": "https://www.youtube.com/watch?v=krEOVXnQ9ow",
+      "thumbnail": "https://i.ytimg.com/vi/krEOVXnQ9ow/hqdefault.jpg",
+      "videoTitle": "【初・個人配信】はじめまして、琶舞です。",
+      "channel": "琶舞 (BEMA)",
+      "company": "神椿",
+      "uploadDate": "20251230",
+      "viewCount": 20000,
+      "duration": 3760,
+      "subtitleCount": 1,
+      "subtitleTitle": "【機翻】【初・個人配信】はじめまして、琶舞です。",
+      "authorName": "cookie@神椿自動烤肉機",
+      "language": "zh-TW",
+      "cueCount": 1029,
+      "votesCount": 0,
+      "updatedAt": 1798578008
+    },
+    {
+      "videoId": "t0Vnk1IFiGE",
+      "url": "https://www.youtube.com/watch?v=t0Vnk1IFiGE",
+      "thumbnail": "https://i.ytimg.com/vi/t0Vnk1IFiGE/hqdefault.jpg",
+      "videoTitle": "ヰ世界情緒 - デビュー7周年記念生配信",
+      "channel": "ヰ世界情緒 (Isekaijoucho)",
+      "company": "神椿",
+      "uploadDate": "20261216",
+      "viewCount": 102000,
+      "duration": 8765,
+      "subtitleCount": 1,
+      "subtitleTitle": "【機翻】ヰ世界情緒 - デビュー7周年記念生配信",
+      "authorName": "cookie@神椿自動烤肉機",
+      "language": "zh-TW",
+      "cueCount": 1969,
+      "votesCount": 0,
+      "updatedAt": 1798571249
+    },
+    {
+      "videoId": "fETLwTxxeb0",
+      "url": "https://www.youtube.com/watch?v=fETLwTxxeb0",
+      "thumbnail": "https://i.ytimg.com/vi/fETLwTxxeb0/hqdefault.jpg",
+      "videoTitle": "✧ 心世紀RADIO ✧ #ココロこみゅにてぃ 【08】",
+      "channel": "佳鏡院 (KAKYOIN)",
+      "company": "神椿",
+      "uploadDate": "20261209",
+      "viewCount": 3500,
+      "duration": 1837,
+      "subtitleCount": 1,
+      "subtitleTitle": "【機翻】✧ 心世紀RADIO ✧ #ココロこみゅにてぃ 【08】",
+      "authorName": "cookie@神椿自動烤肉機",
+      "language": "zh-TW",
+      "cueCount": 559,
+      "votesCount": 0,
+      "updatedAt": 1798569745
+    }
+  ]
+}
