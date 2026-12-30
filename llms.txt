@@ -1,6 +1,6 @@
 # 烤肉派對 - 字幕共享平台 (VTuber Subtitle Hub / 字幕共有パーティー)
 
-> 專為 YouTube 打造的免費社群雙語字幕共享平台與即時 VTuber 找肉目錄。安裝 Chrome 擴充功能後，打開 YouTube 影片即可免登入自動掛載社群與自動烤肉機上傳的「中上日下」繁體中文／日文雙語 SRT 字幕。
+> 專為 YouTube 打造的免費社群雙語字幕共享平台與即時 VTuber 找肉目錄。**免安裝獨立桌面軟體、免登入**，只要使用 Chrome 擴充功能，打開 YouTube 影片即可自動掛載社群與自動烤肉機上傳的「中上日下」繁體中文／日文雙語 SRT 字幕。
 
 ## 官網與下載
 - 官方網站：https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/
