@@ -464,6 +464,7 @@
   - Windows / Linux（NVIDIA GPU 或 CPU）：安裝 `faster-whisper`（`large-v3-turbo`）與 `Ollama`（自動拉取適合本機顯存／記憶體的 Qwen 模型，如 `qwen3:14b` 或 `qwen2.5:14b`）。
 - 務必使用檔案鎖確保 Whisper 與本地 LLM 順序執行、絕不同時搶佔 GPU/RAM。
 - **若我選擇 Windows PowerShell + 工作排程器（Task Scheduler）**：
+  - 所有 Python 的 `subprocess.run`（如呼叫 `yt-dlp`、`ffmpeg`、`ollama`）在 Windows 上務必加上 `creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)`，PowerShell 啟動背景工作時加上 `-WindowStyle Hidden`（或於同一視窗顯示進度），**避免執行時不斷彈出多個黑框閃退**。
   - 請在我的桌面自動建立 **`烤肉派對控制台.bat`**（**防閃退規範**：`.bat` 本身必須為純 ASCII、無 BOM、CRLF 換行，只負責呼叫 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<專案路徑>\control_panel.ps1"` 並在最後加 `pause`；所有中文互動選單都寫在 **UTF-8 with BOM** 編碼的 `control_panel.ps1` 裡，確保絕對不會閃退亂碼），開啟後提供選單：
     - `[1] 開關自動排程`（一鍵切換 Enable / Disable 該 Windows Scheduled Task）
     - `[2] 立即開始（直至明天排程結束）`（馬上開始連續執行，並自動一路跑完到隔天原本設定的排程結束時間才停手）
