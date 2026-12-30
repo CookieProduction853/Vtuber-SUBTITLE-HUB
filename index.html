@@ -186,21 +186,51 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
     .vote-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 14px;
     }
+    .group-block { margin-bottom: 28px; }
+    .group-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .group-title { font-size: 16px; font-weight: 800; color: #e9d5ff; }
+    .group-count { font-size: 12px; color: var(--muted); }
     .member-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px;
+      border-radius: var(--radius); padding: 14px;
       display: flex; flex-direction: column; gap: 10px;
     }
-    .member-card.voted { border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.05); }
-    .member-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .member-name { font-size: 15px; font-weight: 800; }
+    .member-card.voted { border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.06); }
+    .member-head { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.12); background: var(--surface-2);
+    }
+    .member-info { min-width: 0; flex: 1; }
+    .member-name { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .member-handle { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .member-stats-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
     .member-votes {
-      font-size: 13px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
       background: var(--surface-2); color: #e9d5ff; white-space: nowrap;
     }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px; margin: 18px 0 24px;
+    }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; position: relative;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px; font-size: 13px; font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+      margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 15px; margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--muted); }
 
     /* Wishlist form */
     .wish-form {
@@ -344,8 +374,12 @@
         <div id="voteRemainingBadge" style="font-weight:800;color:#c4b5fd;">剩餘 5 / 5 票</div>
       </div>
 
-      <div class="vote-grid" id="memberVoteGrid">
-        <div class="empty" style="grid-column:1/-1">載入投票資料中...</div>
+      <div class="toolbar">
+        <input class="input" id="voteSearchInput" type="search" placeholder="快速搜尋成員名字、期數或團體（例如：3期生、心世紀、ROF-MAO、理芽...）" />
+      </div>
+
+      <div id="memberVoteGroups">
+        <div class="empty">載入成員名單與投票資料中...</div>
       </div>
 
       <div class="api-box">
@@ -398,23 +432,35 @@
     <!-- VIEW 4: JOIN VOLUNTEER AUTO-SUB TEAM -->
     <div id="view-join" class="view">
       <div class="section-title">
-        <h2>🤝 加入「烤肉派對」自動機翻字幕組</h2>
+        <h2>🤝 加入機翻字幕組的方法（免寫程式，3 分鐘上線）</h2>
         <button class="btn btn-primary" id="copyJoinPromptBtn" type="button">📋 一鍵複製 AI Agent 自動部署 Prompt</button>
       </div>
 
-      <div class="features" style="margin: 16px 0 22px;">
-        <div class="feat">
-          <h3>⚖️ 50% 願望池 ＋ 50% 主推池</h3>
-          <p>系統會自動平衡：一半額度優先消化公眾願望池高票影片，一半依成員投票頁的得票 <code>%</code>（全員保底 1 票）加權抽選雜談直播。</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>安裝任一款 AI Agent</h3>
+          <p>推薦使用 <strong>Google Antigravity</strong>（免費／Pro 皆可，內建排程 Automations），或 Claude Code、Cursor、Codex、Gemini CLI。打開後新建一個空白資料夾（例如 <code>auto-sub-bot</code>）。</p>
         </div>
-        <div class="feat">
-          <h3>🤖 丟進 AI Agent 全自動安裝</h3>
-          <p>支援 Antigravity / Claude Code / Codex / Cursor 等 AI Agent。貼上後會先詢問你的算力時段、排程方式與翻譯引擎（本地免費 Qwen 或線上模型）。</p>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>複製並貼上下方 Prompt</h3>
+          <p>點擊右上方 <strong>「📋 一鍵複製」</strong>，直接貼給你的 AI Agent 送出。不需要自己裝 Python、Whisper 或寫任何腳本！</p>
         </div>
-        <div class="feat">
-          <h3>🛡️ 全球志工防撞片機制</h3>
-          <p>每支片開工前都會先問 Cloudflare 平台 API，只要已有繁中字幕立刻跳過；翻完一上傳就即時出現在官網，願望池也會自動標成「✅ 已熟肉」。</p>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>回答 Agent 的 4 個設定問題</h3>
+          <p>Agent 會先問你：<strong>執行時段</strong>（24/7 或凌晨自訂）、<strong>排程方式</strong>（Agent Automations / PowerShell / launchd）、<strong>翻譯引擎</strong>（本地免費 Qwen 或線上 Token 模型）與 <strong>署名</strong>。</p>
         </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>自動開烤並同步至官網</h3>
+          <p>設定完成後會自動依 <strong>50% 公眾願望池 ＋ 50% 主推池（依投票 %）</strong> 抓取未翻直播，翻完自動上傳 Cloudflare 並即時出現在本官網！</p>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top: 8px;">
+        <h2 style="font-size: 18px;">📄 AI Agent 自動部署 Prompt（貼上即用）</h2>
       </div>
 
       <pre class="prompt-box" id="joinPromptText">請幫我加入「烤肉派對 - VTuber 社群自動機翻字幕組」，並在這台電腦自動部署一套完整的自動翻譯與上傳系統。
@@ -685,74 +731,26 @@
     document.getElementById("sortSelect").addEventListener("change", (e) => { sortMode = e.target.value; renderGrid(); });
     document.getElementById("refreshBtn").addEventListener("click", loadCatalog);
 
-    // ===================== 2. MEMBER VOTING (5 votes / browser / company) =====================
-    const VOTE_ROSTER = {
-      "神椿": [
-        { key: "@RIM_virtual", name: "理芽 (RIM)" },
-        { key: "@virtual_kaf", name: "花譜 (KAF)" },
-        { key: "@isekaijoucho", name: "ヰ世界情緒 (Isekaijoucho)" },
-        { key: "@ASU_virtual", name: "明透 (ASU)" },
-        { key: "@harusaruhi", name: "春猿火 (Harusaruhi)" },
-        { key: "@KOKO__virtual", name: "幸祜 (KOKO)" },
-        { key: "@virtual_BEMA", name: "琶舞 (BEMA)" },
-        { key: "@CIEL_VanillaSky", name: "CIEL" },
-        { key: "@kakyoin_grp", name: "佳鏡院 (心世紀)" },
-        { key: "@orihime_grp", name: "御莉姫 (心世紀)" },
-        { key: "@garasumiya_grp", name: "硝子宮 (心世紀)" },
-        { key: "@mikoto_grp", name: "美古途 (罪十罰)" },
-        { key: "@yunagi_grp", name: "夕凪機 (罪十罰)" },
-        { key: "@hinageshi_grp", name: "氷夏至 (罪十罰)" }
-      ],
-      "hololive": [
-        { key: "@usadapekora", name: "兎田ぺこら (Pekora)" },
-        { key: "@HoushouMarine", name: "宝鐘マリン (Marine)" },
-        { key: "@SakuraMiko", name: "さくらみこ (Miko)" },
-        { key: "@HoshimachiSuisei", name: "星街すいせい (Suisei)" },
-        { key: "@OozoraSubaru", name: "大空スバル (Subaru)" },
-        { key: "@ShirakamiFubuki", name: "白上フブキ (Fubuki)" },
-        { key: "@InugamiKorone", name: "戌神ころね (Korone)" },
-        { key: "@NekomataOkayu", name: "猫又おかゆ (Okayu)" },
-        { key: "@tsunomakiwatame", name: "角巻わため (Watame)" },
-        { key: "@tokoyamitowa", name: "常闇トワ (Towa)" },
-        { key: "@YukihanaLamy", name: "雪花ラミィ (Lamy)" },
-        { key: "@HakuiKoyori", name: "博衣こより (Koyori)" },
-        { key: "@JuufuuteiRaden", name: "儒烏風亭らでん (Raden)" }
-      ],
-      "VSPO!": [
-        { key: "@KagaSumire", name: "花芽すみれ (Kaga Sumire)" },
-        { key: "@hinanotachiba7", name: "橘ひなの (Hinano)" },
-        { key: "@963Noah", name: "胡桃のあ (Noah)" },
-        { key: "@uruhaichinose", name: "一ノ瀬うるは (Uruha)" },
-        { key: "@AizawaEma", name: "藍沢エマ (Ema)" },
-        { key: "@shinomiyaruna", name: "紫宮るな (Runa)" },
-        { key: "@tosakimimi3369", name: "兎咲ミミ (Mimi)" },
-        { key: "@Met_Komori", name: "小森めと (Met)" }
-      ],
-      "彩虹社": [
-        { key: "@TsukinoMito", name: "月ノ美兎 (Tsukino Mito)" },
-        { key: "@HyakumantenbaraSalome", name: "壱百満天原サロメ (Salome)" },
-        { key: "@Kuzuha", name: "葛葉 (Kuzuha)" },
-        { key: "@Kanae", name: "叶 (Kanae)" },
-        { key: "@KenmochiToya", name: "剣持刀也 (Kenmochi Toya)" },
-        { key: "@FuwaMinato", name: "不破湊 (Fuwa Minato)" },
-        { key: "@LizeHelesta", name: "リゼ・ヘルエスタ (Lize)" },
-        { key: "@AngeKatrina", name: "アンジュ・カトリーナ (Ange)" },
-        { key: "@InuiToko", name: "戌亥とこ (Inui Toko)" },
-        { key: "@HoshikawaSara", name: "星川サラ (Hoshikawa Sara)" },
-        { key: "@SasakiSaku", name: "笹木咲 (Sasaki Saku)" },
-        { key: "@ShiinaYuika", name: "椎名唯華 (Shiina Yuika)" }
-      ]
-    };
-
+    // ===================== 2. MEMBER VOTING (5 votes / browser / company, grouped with avatars) =====================
+    let VOTE_ROSTER = {};
     let activeVoteCompany = "神椿";
+    let voteSearchQuery = "";
     let VOTE_DATA = { byCompany: {}, myVotes: [] };
+
+    async function ensureRosterLoaded() {
+      if (Object.keys(VOTE_ROSTER).length > 0) return;
+      const res = await fetch("./roster.json?v=2", { cache: "no-store" });
+      if (!res.ok) throw new Error(`無法載入成員名單 (${res.status})`);
+      VOTE_ROSTER = await res.json();
+    }
 
     function renderVoteTabs() {
       const companies = Object.keys(VOTE_ROSTER);
       const el = document.getElementById("voteCompanyTabs");
       el.innerHTML = companies.map((c) => {
         const used = (VOTE_DATA.myVotes || []).filter((v) => v.company === c).length;
-        return `<button class="tab ${activeVoteCompany === c ? "active" : ""}" data-vc="${c}">${c} (${used}/5)</button>`;
+        const totalM = (VOTE_ROSTER[c] || []).reduce((s, g) => s + g.members.length, 0);
+        return `<button class="tab ${activeVoteCompany === c ? "active" : ""}" data-vc="${c}">${c} · ${totalM}人 (${used}/5)</button>`;
       }).join("");
       el.querySelectorAll(".tab").forEach((b) => {
         b.addEventListener("click", () => {
@@ -764,7 +762,7 @@
     }
 
     function renderVoteGrid() {
-      const roster = VOTE_ROSTER[activeVoteCompany] || [];
+      const groups = VOTE_ROSTER[activeVoteCompany] || [];
       const countsMap = {};
       for (const row of (VOTE_DATA.byCompany[activeVoteCompany] || [])) {
         countsMap[row.memberKey] = row.votes;
@@ -776,43 +774,78 @@
       document.getElementById("voteCompanyHeading").textContent = activeVoteCompany;
       document.getElementById("voteRemainingBadge").textContent = `剩餘 ${remaining} / 5 票`;
 
-      const sorted = [...roster].sort((a, b) => (countsMap[b.key] || 0) - (countsMap[a.key] || 0));
-      const totalEffective = sorted.reduce((acc, m) => acc + 1 + (countsMap[m.key] || 0), 0) || 1;
-      const grid = document.getElementById("memberVoteGrid");
-      grid.innerHTML = sorted.map((m) => {
-        const userVotes = countsMap[m.key] || 0;
-        const effVotes = 1 + userVotes;
-        const pct = ((effVotes / totalEffective) * 100).toFixed(1);
-        const isVoted = mySet.has(m.key);
-        return `
-          <div class="member-card ${isVoted ? "voted" : ""}">
-            <div class="member-top">
-              <div class="member-name">${esc(m.name)}</div>
-              <div class="member-votes">🔥 ${effVotes} 票 (${pct}%)</div>
+      const allMembers = groups.flatMap((g) => g.members);
+      const totalEffective = allMembers.reduce((acc, m) => acc + 1 + (countsMap[m.key] || 0), 0) || 1;
+      const q = voteSearchQuery.trim().toLowerCase();
+
+      const container = document.getElementById("memberVoteGroups");
+      let html = "";
+      for (const g of groups) {
+        const filtered = g.members.filter((m) => {
+          if (!q) return true;
+          return `${g.group} ${m.name} ${m.key}`.toLowerCase().includes(q);
+        });
+        if (!filtered.length) continue;
+        const sorted = [...filtered].sort((a, b) => (countsMap[b.key] || 0) - (countsMap[a.key] || 0));
+        html += `
+          <div class="group-block">
+            <div class="group-header">
+              <div class="group-title">${esc(g.group)}</div>
+              <div class="group-count">${sorted.length} 位成員</div>
             </div>
-            <div style="font-size:12px;color:var(--muted)">${esc(m.key)} · 保底 1 ＋ 觀眾 ${userVotes}</div>
-            <div class="pct-bar-wrap"><div class="pct-bar" style="width:${Math.min(100, Number(pct) * 2.5)}%"></div></div>
-            <button class="btn ${isVoted ? "btn-voted" : "btn-ghost"}" data-key="${esc(m.key)}" data-name="${esc(m.name)}" ${!isVoted && remaining === 0 ? "disabled" : ""}>
-              ${isVoted ? "✅ 已投（點此取消）" : "🗳️ 投她一票"}
-            </button>
+            <div class="vote-grid">
+              ${sorted.map((m) => {
+                const userVotes = countsMap[m.key] || 0;
+                const effVotes = 1 + userVotes;
+                const pct = ((effVotes / totalEffective) * 100).toFixed(1);
+                const isVoted = mySet.has(m.key);
+                const av = m.avatar || "";
+                return `
+                  <div class="member-card ${isVoted ? "voted" : ""}">
+                    <div class="member-head">
+                      <img class="avatar" src="${esc(av)}" alt="${esc(m.name)}" loading="lazy" onerror="this.style.visibility='hidden'" />
+                      <div class="member-info">
+                        <div class="member-name">${esc(m.name)}</div>
+                        <div class="member-handle">${esc(m.key)}</div>
+                      </div>
+                    </div>
+                    <div class="member-stats-row">
+                      <span>保底 1 ＋ 觀眾 ${userVotes}</span>
+                      <span class="member-votes">🔥 ${effVotes} 票 (${pct}%)</span>
+                    </div>
+                    <div class="pct-bar-wrap"><div class="pct-bar" style="width:${Math.min(100, Number(pct) * 4)}%"></div></div>
+                    <button class="btn ${isVoted ? "btn-voted" : "btn-ghost"}" style="padding:8px 12px;font-size:13px" data-key="${esc(m.key)}" data-name="${esc(m.name)}" ${!isVoted && remaining === 0 ? "disabled" : ""}>
+                      ${isVoted ? "✅ 已投（點此取消）" : "🗳️ 投她一票"}
+                    </button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
           </div>
         `;
-      }).join("");
+      }
 
-      grid.querySelectorAll("button[data-key]").forEach((btn) => {
+      container.innerHTML = html || `<div class="empty">找不到符合「${esc(voteSearchQuery)}」的成員</div>`;
+      container.querySelectorAll("button[data-key]").forEach((btn) => {
         btn.addEventListener("click", () => toggleMemberVote(activeVoteCompany, btn.dataset.key, btn.dataset.name));
       });
     }
 
+    document.getElementById("voteSearchInput").addEventListener("input", (e) => {
+      voteSearchQuery = e.target.value;
+      renderVoteGrid();
+    });
+
     async function loadMemberVotes() {
       try {
+        await ensureRosterLoaded();
         const res = await fetch(`${API_BASE}/api/member-votes?browserId=${encodeURIComponent(BROWSER_ID)}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         VOTE_DATA = await res.json();
         renderVoteTabs();
         renderVoteGrid();
       } catch (err) {
-        document.getElementById("memberVoteGrid").innerHTML = `<div class="empty" style="grid-column:1/-1">載入失敗：${esc(err.message)}</div>`;
+        document.getElementById("memberVoteGroups").innerHTML = `<div class="empty">載入失敗：${esc(err.message)}</div>`;
       }
     }
 
