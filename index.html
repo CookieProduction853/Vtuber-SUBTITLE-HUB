@@ -705,26 +705,67 @@
         <h2>🤝 加入機翻字幕組的方法（免寫程式，3 分鐘上線）</h2>
       </div>
 
+      <!-- Inline Step 1: Google Login & Personal API Token -->
+      <section class="panel-card" style="margin-bottom: 18px;">
+        <h3>🔑 步驟 1：先用 Google 登入領取你的個人 API Token</h3>
+        <p class="panel-sub">
+          開始部署自動烤肉機前，請先登入 Google 領取專屬的 <code>srt_...</code> API Token，稍後貼給 AI Agent 就能自動驗證並上傳字幕至烤肉派對（若已於「📤 志工上傳 / API Token」頁登入，狀態會自動同步）。
+        </p>
+
+        <div id="joinGoogleLoginWrap" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;">
+          <div id="joinGoogleSignInBtn"></div>
+          <div class="panel-sub">點擊上方按鈕使用 Google 帳號登入，即可免費領取專屬 API Token。</div>
+        </div>
+
+        <div id="joinLoggedInWrap" style="display:none;flex-direction:column;gap:12px;">
+          <div class="user-chip">
+            <div class="user-chip-left">
+              <img id="joinAuthAvatar" src="" alt="" style="display:none;" />
+              <div style="min-width:0;">
+                <div id="joinAuthUserName" style="font-weight:800;font-size:14px;"></div>
+                <div id="joinAuthUserEmail" style="font-size:12px;color:var(--muted);"></div>
+              </div>
+            </div>
+            <button class="btn btn-ghost" id="btnJoinWebLogout" type="button" style="padding:6px 12px;font-size:12px;">登出</button>
+          </div>
+
+          <div id="joinActiveTokenInfo" class="token-meta-box">讀取 API Token 狀態中...</div>
+
+          <div id="joinNewTokenBox" class="token-reveal" style="display:none;">
+            <div style="font-size:13px;font-weight:800;color:#86efac;">✅ 已產生你的專屬 API Token（僅顯示一次，請複製並貼給 AI Agent！）</div>
+            <div class="token-code" id="joinNewTokenValue"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btnJoinCopyNewToken" type="button" style="padding:8px 14px;font-size:13px;">📋 一鍵複製 Token</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnJoinIssueToken" type="button">🔑 產生／重設個人 API Token</button>
+            <button class="btn btn-danger" id="btnJoinRevokeToken" type="button" style="display:none;">🚫 吊銷目前 Token</button>
+          </div>
+        </div>
+      </section>
+
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">1</div>
-          <h3>安裝任一款 AI Agent</h3>
-          <p>推薦使用 <strong>Google Antigravity</strong>（免費／Pro 皆可，內建排程 Automations），或 Claude Code、Cursor、Codex、Gemini CLI。打開後新建一個空白資料夾（例如 <code>auto-sub-bot</code>）。</p>
+          <h3>Google 登入領取 API Token</h3>
+          <p>先在上方用 <strong>Google 帳號登入</strong>，一鍵產生並複製你的個人 <code>srt_...</code> API Token（用來驗證志工身份、防止惡意洗版）。</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3>複製並貼上下方 Prompt</h3>
-          <p>點擊下方 Prompt 區塊右上方的 <strong>「📋 一鍵複製」</strong>，直接貼給你的 AI Agent 送出。不需要自己裝 Python、Whisper 或寫任何腳本！</p>
+          <h3>開啟 AI Agent 並貼上 Prompt</h3>
+          <p>推薦使用 <strong>Google Antigravity</strong>（免費／Pro 皆可，內建排程 Automations），或 Claude Code、Cursor、Codex、Gemini CLI。新建空白資料夾後複製下方 Prompt 送出，免寫任何程式！</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3>回答 Agent 的 4 個簡單問題</h3>
-          <p>Agent 會依你的系統（Mac / Windows）只問 4 題：<strong>預計算力貢獻時段</strong>、<strong>排程方式</strong>、<strong>翻譯引擎</strong>與<strong>翻片模式（全隨機／我推優先）</strong>。</p>
+          <h3>回答 5 個問題並交出 Token</h3>
+          <p>Agent 會依你的系統（Mac / Windows）詢問：<strong>個人 <code>srt_...</code> API Token</strong>、<strong>算力貢獻時段</strong>、<strong>排程方式</strong>、<strong>翻譯引擎</strong>與<strong>翻片模式（全隨機／我推優先）</strong>，直接把步驟 1 複製的 Token 貼給 AI Agent 即可。</p>
         </div>
         <div class="step-card">
           <div class="step-num">4</div>
           <h3>自動開烤並同步至官網</h3>
-          <p>支援 <strong>全隨機（60% 願望池＋30% 主推池＋10% 純隨機）</strong> 或 <strong>我推優先（80% 我推＋10% 公眾＋10% 其他）</strong>，翻完自動上傳 Cloudflare 並即時出現在本官網！</p>
+          <p>支援 <strong>全隨機（60% 願望池＋30% 主推池＋10% 純隨機）</strong> 或 <strong>我推優先（80% 我推＋10% 公眾＋10% 其他）</strong>，翻完自動帶你的 Token 上傳 Cloudflare 並即時出現在本官網！</p>
         </div>
       </div>
 
@@ -735,25 +776,27 @@
 
       <pre class="prompt-box" id="joinPromptText">請幫我加入「烤肉派對 - VTuber 社群自動機翻字幕組」，並在這台電腦自動部署一套完整的自動翻譯與上傳系統。
 
-【第一步：開始安裝前，請先偵測本機系統（Mac / Windows / Linux），並詢問我以下 4 個設定選項】
-1. **預計算力貢獻時段**（請依系統自動標註推薦與提示）：
+【第一步：開始安裝前，請先偵測本機系統（Mac / Windows / Linux），並詢問我以下 5 個設定選項】
+1. **志工個人 API Token（上傳必填）**：
+   - 請先向我索取我的個人 **`srt_...` API Token**，存入本機設定檔供上傳驗證使用（切勿公開或上傳至 GitHub）。
+   - 如果我尚未領取，請引導我前往官網 `https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/` 的 **「🤝 加入自動機翻字幕組」**（步驟 1）或 **「📤 志工上傳 / API Token」** 分頁，用 Google 帳號登入一鍵產生並複製貼給你。
+2. **預計算力貢獻時段**（請依系統自動標註推薦與提示）：
    - **上班／上學外出時段（例如 09:00–16:30）**（Windows 推薦）
    - **凌晨時段（例如 03:00–07:00）**（Mac 推薦；若為 Windows 請標註：**不推薦，因 GPU 風扇會較大聲**）
    - **凌晨時段（例如 03:00–07:00）＋ 上班／上學外出時段（例如 09:00–16:30）**（Mac 推薦）
    - **24/7 本地閒置算力全天候執行**
    - **自訂時段（XX:XX–XX:XX）**
-2. 偏好的排程方式（請依系統自動標註推薦項目）：
+3. **偏好的排程方式**（請依系統自動標註推薦項目）：
    - **AI Agent Automations（內建排程）**（Mac 推薦）
    - **Windows PowerShell + 工作排程器（Task Scheduler，附桌面控制台與即時進度視窗）**（Windows 推薦）
    - **macOS launchd / Linux systemd 或 cron**
-3. 翻譯引擎選擇：
+4. **翻譯引擎選擇**：
    - **100% 免費本地算力（本機 Whisper + 本地 Qwen 模型，0 線上 Token 消耗）**（推薦）
    - **混合模式**：自己透過 Agent 或 PowerShell 控制台手動新增的優先插隊影片用線上模型精翻，其餘願望池／主推池自動任務用本地免費 Qwen
    - **全線上模型／AI Agent**（如 Gemini / GPT / Claude / Muse 等，品質最高但會消耗自身 Token）
-4. **翻片模式、上傳署名與志工 API Token**：
+5. **翻片模式與上傳署名**：
    - **全隨機（預設）**：`60% 公眾願望池 ＋ 30% 全箱主推池（依官網投票 %、全員保底 1 票）＋ 10% 純隨機（全箱完全等機率抽人）`。
    - **我推優先**：若我選此項，請引導我前往 `https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/` 的 **「🗳️ 成員投票」** 頁面（有全體 158 位成員頭像與分期整理），點選我推的成員後按 **`📦 匯出我推設定檔`** 下載 `oshi_config.json` 並拖進對話框（或貼上內容）給你讀取；配額固定為 **`80% 我推 ＋ 10% 公眾願望池 ＋ 10% 其他全箱成員`**。
-   - **志工 API Token（上傳必填）**：請引導我前往官網 **`📤 志工上傳 / API Token`** 分頁，使用 Google 登入一鍵產生個人專屬的 `srt_...` API Token 並貼給你存入本機設定檔（切勿公開或上傳至 GitHub）。
    - 上傳署名預設為 Google 名稱或自訂烤肉志工暱稱（例如：`你的暱稱@烤肉派對志工`）。
 
 【第二步：依我的回答與本機硬體，自動安裝欠缺的工具與控制捷徑】
@@ -869,7 +912,7 @@
       document.getElementById(`view-${name}`).classList.add("active");
       if (name === "vote") loadMemberVotes();
       if (name === "wishlist") loadWishlist();
-      if (name === "upload") initUploadPortal();
+      if (name === "upload" || name === "join") initUploadPortal();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -1430,8 +1473,11 @@
     }
 
     function renderGoogleButton() {
-      const container = document.getElementById("googleSignInBtn");
-      if (!container || webSessionToken) return;
+      const containers = [
+        document.getElementById("googleSignInBtn"),
+        document.getElementById("joinGoogleSignInBtn")
+      ].filter(Boolean);
+      if (!containers.length || webSessionToken) return;
       if (window.google && window.google.accounts && window.google.accounts.id) {
         if (!gisRendered) {
           window.google.accounts.id.initialize({
@@ -1440,13 +1486,15 @@
           });
           gisRendered = true;
         }
-        container.innerHTML = "";
-        window.google.accounts.id.renderButton(container, {
-          theme: "filled_black",
-          size: "large",
-          shape: "pill",
-          text: "signin_with",
-          locale: "zh-TW"
+        containers.forEach((container) => {
+          container.innerHTML = "";
+          window.google.accounts.id.renderButton(container, {
+            theme: "filled_black",
+            size: "large",
+            shape: "pill",
+            text: "signin_with",
+            locale: "zh-TW"
+          });
         });
       } else {
         setTimeout(renderGoogleButton, 400);
@@ -1485,35 +1533,46 @@
       localStorage.removeItem(SESSION_TOKEN_KEY);
       localStorage.removeItem(SESSION_USER_KEY);
       document.getElementById("newTokenBox").style.display = "none";
+      const jBox = document.getElementById("joinNewTokenBox");
+      if (jBox) jBox.style.display = "none";
       renderAuthPortalState();
     }
 
     function renderAuthPortalState() {
-      const loginWrap = document.getElementById("googleLoginWrap");
-      const loggedInWrap = document.getElementById("loggedInWrap");
+      const loginWraps = [document.getElementById("googleLoginWrap"), document.getElementById("joinGoogleLoginWrap")].filter(Boolean);
+      const loggedInWraps = [document.getElementById("loggedInWrap"), document.getElementById("joinLoggedInWrap")].filter(Boolean);
       const mySubSection = document.getElementById("mySubtitlesSection");
       const tokenInput = document.getElementById("upApiToken");
 
       if (webSessionToken && webSessionUser) {
-        loginWrap.style.display = "none";
-        loggedInWrap.style.display = "flex";
+        loginWraps.forEach((w) => { w.style.display = "none"; });
+        loggedInWraps.forEach((w) => { w.style.display = "flex"; });
         mySubSection.style.display = "flex";
-        document.getElementById("authUserName").textContent = webSessionUser.name || "Google 志工";
-        document.getElementById("authUserEmail").textContent = webSessionUser.email || "";
-        const av = document.getElementById("authAvatar");
-        if (webSessionUser.picture) {
-          av.src = webSessionUser.picture;
-          av.style.display = "block";
-        } else {
-          av.style.display = "none";
-        }
+        ["authUserName", "joinAuthUserName"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = webSessionUser.name || "Google 志工";
+        });
+        ["authUserEmail", "joinAuthUserEmail"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = webSessionUser.email || "";
+        });
+        ["authAvatar", "joinAuthAvatar"].forEach((id) => {
+          const av = document.getElementById(id);
+          if (!av) return;
+          if (webSessionUser.picture) {
+            av.src = webSessionUser.picture;
+            av.style.display = "block";
+          } else {
+            av.style.display = "none";
+          }
+        });
         if (!document.getElementById("upAuthor").value.trim()) {
           document.getElementById("upAuthor").value = webSessionUser.name || "";
         }
         tokenInput.placeholder = "已用左側 Google 登入（可留空直接上傳，或貼上其他 srt_... Token）";
       } else {
-        loginWrap.style.display = "flex";
-        loggedInWrap.style.display = "none";
+        loginWraps.forEach((w) => { w.style.display = "flex"; });
+        loggedInWraps.forEach((w) => { w.style.display = "none"; });
         mySubSection.style.display = "none";
         tokenInput.placeholder = "srt_xxxxxxxxxxxxxxxx...（請先在左側登入領取）";
         renderGoogleButton();
@@ -1522,8 +1581,8 @@
 
     async function loadActiveTokenInfo() {
       if (!webSessionToken) return;
-      const box = document.getElementById("activeTokenInfo");
-      const revokeBtn = document.getElementById("btnRevokeToken");
+      const boxes = [document.getElementById("activeTokenInfo"), document.getElementById("joinActiveTokenInfo")].filter(Boolean);
+      const revokeBtns = [document.getElementById("btnRevokeToken"), document.getElementById("btnJoinRevokeToken")].filter(Boolean);
       try {
         const res = await fetch(`${API_BASE}/api/tokens`, {
           headers: { Authorization: `Bearer ${webSessionToken}` }
@@ -1537,19 +1596,21 @@
         const t = data.activeToken;
         if (t) {
           currentActiveTokenId = t.id;
-          revokeBtn.style.display = "inline-flex";
-          box.innerHTML = `
+          revokeBtns.forEach((b) => { b.style.display = "inline-flex"; });
+          const html = `
             <div>🔑 <strong>目前有效 Token：</strong><code>${esc(t.tokenPrefix)}••••••••••••</code></div>
             <div style="margin-top:4px;font-size:12px;">建立於 ${fmtDate(t.createdAt)}${t.lastUsedAt ? ` · 最近使用：${fmtDate(t.lastUsedAt)}` : " · 尚未使用"}</div>
             <div style="margin-top:4px;font-size:12px;color:#fbbf24;">（基於安全考量系統只存雜湊值；若忘記原 Token，按下方「產生／重設」即可換新）</div>
           `;
+          boxes.forEach((box) => { box.innerHTML = html; });
         } else {
           currentActiveTokenId = null;
-          revokeBtn.style.display = "none";
-          box.innerHTML = `尚未產生個人 API Token，點擊下方按鈕即可立即產生一把 <code>srt_...</code> 專屬 Token！`;
+          revokeBtns.forEach((b) => { b.style.display = "none"; });
+          const html = `尚未產生個人 API Token，點擊下方按鈕即可立即產生一把 <code>srt_...</code> 專屬 Token！`;
+          boxes.forEach((box) => { box.innerHTML = html; });
         }
       } catch (err) {
-        box.textContent = `載入 Token 狀態失敗：${err.message}`;
+        boxes.forEach((box) => { box.textContent = `載入 Token 狀態失敗：${err.message}`; });
       }
     }
 
@@ -1611,12 +1672,14 @@
       }
     }
 
-    document.getElementById("btnWebLogout").addEventListener("click", () => {
+    function handleWebLogout() {
       clearWebSession();
       showToast("已登出 Google 帳號");
-    });
+    }
+    document.getElementById("btnWebLogout").addEventListener("click", handleWebLogout);
+    document.getElementById("btnJoinWebLogout").addEventListener("click", handleWebLogout);
 
-    document.getElementById("btnIssueToken").addEventListener("click", async () => {
+    async function handleIssueToken() {
       if (!webSessionToken) {
         showToast("⚠️ 請先使用 Google 登入");
         return;
@@ -1624,8 +1687,8 @@
       if (currentActiveTokenId && !confirm("重新產生會讓舊的 API Token 立即失效，確定要換新嗎？")) {
         return;
       }
-      const btn = document.getElementById("btnIssueToken");
-      btn.disabled = true;
+      const btns = [document.getElementById("btnIssueToken"), document.getElementById("btnJoinIssueToken")].filter(Boolean);
+      btns.forEach((b) => { b.disabled = true; });
       try {
         const res = await fetch(`${API_BASE}/api/tokens`, {
           method: "POST",
@@ -1637,18 +1700,26 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        document.getElementById("newTokenValue").textContent = data.token;
-        document.getElementById("newTokenBox").style.display = "flex";
+        ["newTokenValue", "joinNewTokenValue"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = data.token;
+        });
+        ["newTokenBox", "joinNewTokenBox"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = "flex";
+        });
         showToast("🔑 已成功產生個人 API Token！");
         await loadActiveTokenInfo();
       } catch (err) {
         showToast(`⚠️ 產生 Token 失敗：${err.message}`);
       } finally {
-        btn.disabled = false;
+        btns.forEach((b) => { b.disabled = false; });
       }
-    });
+    }
+    document.getElementById("btnIssueToken").addEventListener("click", handleIssueToken);
+    document.getElementById("btnJoinIssueToken").addEventListener("click", handleIssueToken);
 
-    document.getElementById("btnRevokeToken").addEventListener("click", async () => {
+    async function handleRevokeToken() {
       if (!webSessionToken || !currentActiveTokenId) return;
       if (!confirm("確定要吊銷目前的 API Token 嗎？使用這把 Token 的烤肉機將會停止上傳。")) return;
       try {
@@ -1657,15 +1728,20 @@
           headers: { Authorization: `Bearer ${webSessionToken}` }
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        document.getElementById("newTokenBox").style.display = "none";
+        ["newTokenBox", "joinNewTokenBox"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = "none";
+        });
         showToast("🚫 已吊銷 API Token");
         await loadActiveTokenInfo();
       } catch (err) {
         showToast(`⚠️ 吊銷失敗：${err.message}`);
       }
-    });
+    }
+    document.getElementById("btnRevokeToken").addEventListener("click", handleRevokeToken);
+    document.getElementById("btnJoinRevokeToken").addEventListener("click", handleRevokeToken);
 
-    document.getElementById("btnCopyNewToken").addEventListener("click", async () => {
+    async function handleCopyNewToken() {
       const val = document.getElementById("newTokenValue").textContent.trim();
       if (!val) return;
       try {
@@ -1674,7 +1750,9 @@
       } catch {
         showToast("⚠️ 複製失敗，請手動選取複製");
       }
-    });
+    }
+    document.getElementById("btnCopyNewToken").addEventListener("click", handleCopyNewToken);
+    document.getElementById("btnJoinCopyNewToken").addEventListener("click", handleCopyNewToken);
 
     document.getElementById("btnFillTokenToForm").addEventListener("click", () => {
       const val = document.getElementById("newTokenValue").textContent.trim();
