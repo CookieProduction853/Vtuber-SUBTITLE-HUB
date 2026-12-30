@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>烤肉派對 — YouTube 社群字幕共享平台 &amp; VTuber 找肉目錄</title>
+  <meta name="description" content="烤肉派對 Chrome 擴充功能官網與每日更新的 VTuber 繁體中文字幕找肉目錄（神椿 / hololive / VSPO!）。打開 YouTube 自動掛載社群 SRT 字幕！" />
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --surface: #141824;
+      --surface-2: #1c2233;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #a855f7;
+      --accent-2: #ec4899;
+      --kamitsubaki: #f43f5e;
+      --hololive: #38bdf8;
+      --vspo: #a78bfa;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(168, 85, 247, 0.16), transparent 40%),
+                  radial-gradient(circle at 85% 10%, rgba(236, 72, 153, 0.12), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 18px; letter-spacing: 0.4px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 56px 0 36px; text-align: center; }
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 900; line-height: 1.2; margin-bottom: 14px;
+      background: linear-gradient(120deg, #ffffff 25%, #e9d5ff 65%, #fbcfe8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px; margin: 0 auto 26px;
+      color: var(--muted); font-size: 16px;
+    }
+    .hero-actions {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 32px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      transition: transform .15s ease, opacity .15s ease;
+      cursor: pointer; border: none;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    /* Stats bar */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; max-width: 780px; margin: 0 auto 12px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px; text-align: center;
+    }
+    .stat-num { font-size: 24px; font-weight: 800; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .updated-at { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+    /* Catalog controls */
+    .section-title {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin: 36px 0 16px;
+    }
+    .section-title h2 { font-size: 22px; font-weight: 800; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); cursor: pointer; transition: all .15s ease;
+    }
+    .tab:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+    .tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; border-color: transparent;
+    }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
+    }
+    .input, .select {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; font-size: 14px; outline: none;
+    }
+    .input { flex: 1; min-width: 220px; }
+    .input:focus, .select:focus { border-color: var(--accent); }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(168, 85, 247, 0.5); }
+    .thumb-wrap { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pill {
+      position: absolute; top: 10px; left: 10px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      color: #fff; backdrop-filter: blur(6px);
+    }
+    .pill-神椿 { background: rgba(244, 63, 94, 0.88); }
+    .pill-hololive { background: rgba(14, 165, 233, 0.88); }
+    .pill-VSPO { background: rgba(139, 92, 246, 0.88); }
+    .duration-badge {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(0,0,0,0.8); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+    }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-title {
+      font-size: 15px; font-weight: 700; line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-sub { font-size: 12px; color: #c4b5fd; }
+    .card-meta {
+      margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--muted); gap: 8px; flex-wrap: wrap;
+    }
+    .empty {
+      text-align: center; padding: 48px 20px; color: var(--muted);
+      background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
+    }
+
+    /* Features / Install Guide */
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin: 48px 0;
+    }
+    .feat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .feat h3 { font-size: 16px; margin-bottom: 6px; }
+    .feat p { font-size: 13px; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px; text-align: center;
+      font-size: 13px; color: var(--muted); margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span>🍖 烤肉派對</span>
+        <span class="brand-badge">SRT 共享平台</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#catalog">找肉目錄</a>
+        <a href="#features">插件特色</a>
+        <a href="#install">安裝方式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>打開 YouTube，自動掛載社群雙語字幕</h1>
+      <p>
+        像 Steam Workshop 一樣的 YouTube 字幕共享擴充功能。免登入即可觀看社群與自動烤肉機上傳的「中上日下」繁體中文 SRT 字幕，支援神椿、hololive 與 VSPO! 雜談直播。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#catalog">🔍 瀏覽已熟肉目錄</a>
+        <a class="btn btn-ghost" href="#install">🧩 安裝 Chrome 擴充功能</a>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="updated-at" id="updatedAt"></div>
+    </section>
+
+    <section id="catalog">
+      <div class="section-title">
+        <h2>📺 平台已上載字幕目錄</h2>
+        <div class="tabs" id="companyTabs"></div>
+      </div>
+
+      <div class="toolbar">
+        <input class="input" id="searchInput" type="search" placeholder="搜尋影片標題、成員名稱、作者..." />
+        <select class="select" id="channelSelect">
+          <option value="">全部成員頻道</option>
+        </select>
+        <select class="select" id="sortSelect">
+          <option value="updated">最新上架優先</option>
+          <option value="views">YouTube 觀看數最高</option>
+          <option value="cues">字幕句數最多</option>
+        </select>
+      </div>
+
+      <div class="grid" id="videoGrid"></div>
+    </section>
+
+    <section id="features">
+      <div class="section-title">
+        <h2>✨ 烤肉派對 Chrome 插件特色</h2>
+      </div>
+      <div class="features">
+        <div class="feat">
+          <h3>⚡ 自動偵測與掛載</h3>
+          <p>開啟任何 YouTube 影片即自動向平台查詢社群 SRT 字幕，找到即掛載於播放器上，支援一般／劇院／全螢幕模式。</p>
+        </div>
+        <div class="feat">
+          <h3>🎛️ 播放器內微調面板</h3>
+          <p>右下角內建 SRT 切換鈕，可即時調整時間軸偏移（±0.1s / ±0.5s）、字體大小、位置與背景透明度。</p>
+        </div>
+        <div class="feat">
+          <h3>🤝 社群共享與點讚</h3>
+          <p>觀眾免登入即可直接看肉；打軸師可透過 Google 登入或匿名上傳共享 `.srt`，讓大家一起推坑。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-title">
+        <h2>🧩 如何安裝與使用</h2>
+      </div>
+      <div class="features">
+        <div class="feat">
+          <h3>1. 安裝擴充功能</h3>
+          <p>從 Chrome 線上應用程式商店安裝「烤肉派對 - 字幕共享平台」（或下載本專案 `extension/` 資料夾於 `chrome://extensions` 啟用開發人員模式載入）。</p>
+        </div>
+        <div class="feat">
+          <h3>2. 點擊上方找肉目錄</h3>
+          <p>直接從上方目錄挑選有興趣的神椿、hololive 或 VSPO! 直播，點擊卡片進入 YouTube。</p>
+        </div>
+        <div class="feat">
+          <h3>3. 享受中上日下雙語字幕</h3>
+          <p>播放器會自動載入對應繁體中文 SRT 字幕，無須手動下載或匯入！</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      烤肉派對 - SRT 字幕共享平台 · 目錄每日自動同步平台最新上架字幕 ·
+      <a href="https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/privacy" target="_blank" rel="noopener">隱私權政策</a>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = {"generatedAt": "2026-12-30 09:03:22 CST", "apiBaseUrl": "https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev", "totalVideos": 3, "companyCounts": {"神椿": 3, "hololive": 0, "VSPO!": 0}, "items": [{"videoId": "krEOVXnQ9ow", "url": "https://www.youtube.com/watch?v=krEOVXnQ9ow", "thumbnail": "https://i.ytimg.com/vi/krEOVXnQ9ow/hqdefault.jpg", "videoTitle": "【初・個人配信】はじめまして、琶舞です。", "channel": "琶舞 (BEMA)", "company": "神椿", "uploadDate": "20251230", "viewCount": 20000, "duration": 3760, "subtitleCount": 1, "subtitleTitle": "【機翻】【初・個人配信】はじめまして、琶舞です。", "authorName": "cookie@神椿自動烤肉機", "language": "zh-TW", "cueCount": 1029, "votesCount": 0, "updatedAt": 1798578008}, {"videoId": "t0Vnk1IFiGE", "url": "https://www.youtube.com/watch?v=t0Vnk1IFiGE", "thumbnail": "https://i.ytimg.com/vi/t0Vnk1IFiGE/hqdefault.jpg", "videoTitle": "ヰ世界情緒 - デビュー7周年記念生配信", "channel": "ヰ世界情緒 (Isekaijoucho)", "company": "神椿", "uploadDate": "20261216", "viewCount": 102000, "duration": 8765, "subtitleCount": 1, "subtitleTitle": "【機翻】ヰ世界情緒 - デビュー7周年記念生配信", "authorName": "cookie@神椿自動烤肉機", "language": "zh-TW", "cueCount": 1969, "votesCount": 0, "updatedAt": 1798571249}, {"videoId": "fETLwTxxeb0", "url": "https://www.youtube.com/watch?v=fETLwTxxeb0", "thumbnail": "https://i.ytimg.com/vi/fETLwTxxeb0/hqdefault.jpg", "videoTitle": "✧ 心世紀RADIO ✧ #ココロこみゅにてぃ 【08】", "channel": "佳鏡院 (KAKYOIN)", "company": "神椿", "uploadDate": "20261209", "viewCount": 3500, "duration": 1837, "subtitleCount": 1, "subtitleTitle": "【機翻】✧ 心世紀RADIO ✧ #ココロこみゅにてぃ 【08】", "authorName": "cookie@神椿自動烤肉機", "language": "zh-TW", "cueCount": 559, "votesCount": 0, "updatedAt": 1798569745}]};
+
+    let activeCompany = "全部";
+    let searchQuery = "";
+    let activeChannel = "";
+    let sortMode = "updated";
+
+    function fmtDuration(sec) {
+      if (!sec) return "";
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+    }
+
+    function fmtViews(v) {
+      if (!v) return "";
+      if (v >= 10000) return `${(v / 10000).toFixed(1)}萬觀看`;
+      return `${v.toLocaleString()}觀看`;
+    }
+
+    function fmtDate(ts) {
+      if (!ts) return "";
+      const d = new Date(ts * 1000);
+      return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderStats() {
+      const counts = DATA.companyCounts || {};
+      const statsEl = document.getElementById("stats");
+      statsEl.innerHTML = `
+        <div class="stat-card"><div class="stat-num">${DATA.totalVideos || 0}</div><div class="stat-label">平台已收錄影片</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--kamitsubaki)">${counts["神椿"] || 0}</div><div class="stat-label">神椿工作室</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--hololive)">${counts["hololive"] || 0}</div><div class="stat-label">hololive</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--vspo)">${counts["VSPO!"] || 0}</div><div class="stat-label">VSPO!</div></div>
+      `;
+      document.getElementById("updatedAt").textContent = `最後同步時間：${DATA.generatedAt || "-"}`;
+    }
+
+    function renderTabs() {
+      const companies = ["全部", "神椿", "hololive", "VSPO!"];
+      const tabsEl = document.getElementById("companyTabs");
+      tabsEl.innerHTML = companies.map((c) => {
+        const cnt = c === "全部" ? (DATA.totalVideos || 0) : ((DATA.companyCounts || {})[c] || 0);
+        return `<button class="tab ${activeCompany === c ? "active" : ""}" data-company="${c}">${c} (${cnt})</button>`;
+      }).join("");
+      tabsEl.querySelectorAll(".tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCompany = btn.dataset.company;
+          activeChannel = "";
+          renderTabs();
+          renderChannelOptions();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderChannelOptions() {
+      const sel = document.getElementById("channelSelect");
+      const list = (DATA.items || []).filter((x) => activeCompany === "全部" || x.company === activeCompany);
+      const channels = [...new Set(list.map((x) => x.channel).filter(Boolean))].sort();
+      sel.innerHTML = `<option value="">全部成員頻道 (${channels.length})</option>` +
+        channels.map((ch) => `<option value="${esc(ch)}" ${ch === activeChannel ? "selected" : ""}>${esc(ch)}</option>`).join("");
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("videoGrid");
+      const q = searchQuery.trim().toLowerCase();
+      let list = (DATA.items || []).filter((x) => {
+        if (activeCompany !== "全部" && x.company !== activeCompany) return false;
+        if (activeChannel && x.channel !== activeChannel) return false;
+        if (q) {
+          const hay = `${x.videoTitle} ${x.subtitleTitle} ${x.channel} ${x.authorName} ${x.company}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "views") return (b.viewCount || 0) - (a.viewCount || 0);
+        if (sortMode === "cues") return (b.cueCount || 0) - (a.cueCount || 0);
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">目前這個分類暫無符合條件的已上載字幕影片 🍖</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((it) => {
+        const pillCls = it.company === "VSPO!" ? "pill-VSPO" : `pill-${it.company}`;
+        const dur = fmtDuration(it.duration);
+        const views = fmtViews(it.viewCount);
+        return `
+          <a class="card" href="${esc(it.url)}" target="_blank" rel="noopener">
+            <div class="thumb-wrap">
+              <img src="${esc(it.thumbnail)}" alt="${esc(it.videoTitle)}" loading="lazy" />
+              <span class="pill ${pillCls}">${esc(it.company)}</span>
+              ${dur ? `<span class="duration-badge">${dur}</span>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="card-title">${esc(it.subtitleTitle || it.videoTitle)}</div>
+              <div class="card-sub">${esc(it.channel)}</div>
+              <div class="card-meta">
+                <span>✍️ ${esc(it.authorName || "社群打軸師")}</span>
+                <span>💬 ${it.cueCount} 句${views ? " · " + views : ""} · ${fmtDate(it.updatedAt)}</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+    document.getElementById("channelSelect").addEventListener("change", (e) => {
+      activeChannel = e.target.value;
+      renderGrid();
+    });
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      renderGrid();
+    });
+
+    renderStats();
+    renderTabs();
+    renderChannelOptions();
+    renderGrid();
+  </script>
+</body>
+</html>
