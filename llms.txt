@@ -4,7 +4,7 @@
 
 ## 官網與下載
 - 官方網站：https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/
-- Chrome 擴充功能測試版 (v1.1.0 ZIP)：https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/downloads/kamitsubaki-srt-hub-v1.1.0.zip （Chrome Web Store 審核中，過審後將提供商店一鍵安裝）
+- Chrome 擴充功能測試版 (v1.2.0 ZIP)：https://cookieproduction853.github.io/Vtuber-SUBTITLE-HUB/downloads/kamitsubaki-srt-hub-v1.2.0.zip （Chrome Web Store 審核中，過審後將提供商店一鍵安裝）
 - 隱私權政策：https://yt-srt-hub-api.kamitsubaki-wiki.workers.dev/privacy
 
 ## 核心功能
