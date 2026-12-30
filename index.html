@@ -589,7 +589,10 @@
           "響咲リオナ", "リオナ", "一条莉々華", "音乃瀬奏", "火威青", "轟はじめ",
           "湊あくあ", "紫咲シオン", "百鬼あやめ", "癒月ちょこ", "大神ミオ", "不知火フレア",
           "白銀ノエル", "天音かなた", "姫森ルーナ", "桃鈴ねね", "獅白ぼたん", "尾丸ポルカ",
-          "ラプラス", "鷹嶺ルイ", "沙花叉クロヱ", "風真いろは", "holo"
+          "ラプラス", "鷹嶺ルイ", "沙花叉クロヱ", "風真いろは", "holo",
+          "calliope", "kiara", "ina'nis", "irys", "kronii", "baelz", "shiori", "bijou", "nerissa", "fuwamoco",
+          "bloodflame", "gigi murin", "cecilia immergreen", "raora",
+          "risu", "moona", "iofi", "ollie", "anya melfissa", "reine", "vestia zeta", "kaela", "kobo kanaeru"
         ]
       },
       {
@@ -610,7 +613,11 @@
           "戌亥とこ", "さんばか", "星川サラ", "笹木咲", "椎名唯華", "さくゆい",
           "ローレン", "イブラヒム", "渡会雲雀", "社築", "花畑チャイカ",
           "樋口楓", "静凛", "本間ひまわり", "アルス・アルマル", "天宮こころ", "健屋花那",
-          "石神のぞみ", "ソフィア", "鏑木ろこ", "小清水透", "五十嵐梨花", "獅子堂あかり", "倉持めると"
+          "石神のぞみ", "ソフィア", "鏑木ろこ", "小清水透", "五十嵐梨花", "獅子堂あかり", "倉持めると",
+          "elira", "finana", "petra gurin", "enna alouette", "millie parfait",
+          "vox akuma", "luca kaneshiro", "shu yamino", "alban knox", "sonny brisko", "uki violeta",
+          "maria marionette", "scarle yonaguni", "aia amare", "ren zotto", "doppio", "meloco",
+          "ver vermillion", "yu q. wilson", "vantacrow", "vezalius"
         ]
       },
       {
@@ -740,7 +747,7 @@
 
     async function ensureRosterLoaded() {
       if (Object.keys(VOTE_ROSTER).length > 0) return;
-      const res = await fetch("./roster.json?v=2", { cache: "no-store" });
+      const res = await fetch("./roster.json?v=3", { cache: "no-store" });
       if (!res.ok) throw new Error(`無法載入成員名單 (${res.status})`);
       VOTE_ROSTER = await res.json();
     }
