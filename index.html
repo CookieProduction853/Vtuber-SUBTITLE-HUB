@@ -282,6 +282,21 @@
       color: #fde68a; font-size: 11.5px; font-weight: 700;
       width: fit-content; max-width: 100%;
     }
+    .live-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.95), rgba(190, 18, 60, 0.95));
+      color: #fff1f2;
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.45);
+    }
+    .live-banner {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 6px; padding: 4px 9px; border-radius: 8px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      color: #fda4af; font-size: 11.5px; font-weight: 700;
+      width: fit-content; max-width: 100%;
+    }
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title {
       font-size: 15px; font-weight: 700; line-height: 1.45;
@@ -1331,16 +1346,19 @@
       }
       grid.innerHTML = WISH_ITEMS.map((it) => {
         const pillCls = it.company === "VSPO!" ? "pill-VSPO" : `pill-${it.company}`;
+        const isLiveWaiting = !it.isTranslated && it.inProgress && (
+          it.claimStage === "live_waiting" || it.claimStage === "is_live" || it.claimStage === "is_upcoming"
+        );
         return `
           <div class="card">
             <a class="thumb-wrap" href="${esc(it.url)}" target="_blank" rel="noopener">
               <img src="${esc(it.thumbnail)}" alt="${esc(it.title)}" loading="lazy" />
               <span class="pill ${pillCls}">${esc(it.company)}${it.priorityTier === 2 ? " · 低優先" : ""}</span>
-              ${it.isTranslated ? `<span class="done-badge">✅ 已熟肉</span>` : (it.inProgress ? `<span class="progress-badge">🔥 烤肉進行中</span>` : "")}
+              ${it.isTranslated ? `<span class="done-badge">✅ 已熟肉</span>` : (isLiveWaiting ? `<span class="live-badge">🔴 直播尚未結束</span>` : (it.inProgress ? `<span class="progress-badge">🔥 烤肉進行中</span>` : ""))}
             </a>
             <div class="card-body">
               <a class="card-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-              ${!it.isTranslated && it.inProgress ? `<div class="claim-banner">🔥 烤肉進行中 · by ${esc(it.claimedBy || "烤肉志工")}</div>` : ""}
+              ${isLiveWaiting ? `<div class="live-banner">🔴 直播尚未結束 · 待轉存檔後自動開烤</div>` : (!it.isTranslated && it.inProgress ? `<div class="claim-banner">🔥 烤肉進行中 · by ${esc(it.claimedBy || "烤肉志工")}</div>` : "")}
               ${it.note ? `<div class="card-note">💬 ${esc(it.note)}</div>` : ""}
               <div class="card-meta">
                 <span>${fmtDate(it.updatedAt)}</span>
