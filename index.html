@@ -297,6 +297,19 @@
       color: #fda4af; font-size: 11.5px; font-weight: 700;
       width: fit-content; max-width: 100%;
     }
+    .unavailable-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(100, 116, 139, 0.94); color: #f8fafc;
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    }
+    .unavailable-banner {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 6px; padding: 4px 9px; border-radius: 8px;
+      background: rgba(100, 116, 139, 0.18);
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      color: #cbd5e1; font-size: 11.5px; font-weight: 700;
+      width: fit-content; max-width: 100%;
+    }
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title {
       font-size: 15px; font-weight: 700; line-height: 1.45;
@@ -525,12 +538,13 @@
           <h2>🌠 公眾願望池（貼上 YouTube 連結即可許願，系統自動分類）</h2>
           <div class="tabs" id="wishFilterTabs">
             <button class="tab active" data-wfilter="pending">待翻譯</button>
+            <button class="tab" data-wfilter="unavailable">🚫 無法翻譯</button>
             <button class="tab" data-wfilter="all">全部（含已熟肉）</button>
           </div>
         </div>
 
         <form class="toolbar" id="wishForm" style="margin-bottom:16px;">
-          <input class="input" id="wishUrl" type="text" required placeholder="貼上單支 YouTube 影片網址或 11 碼 ID（不支援播放清單 Playlist；非 VTuber 影片將自動降低優先度）" />
+          <input class="input" id="wishUrl" type="text" required placeholder="貼上單支 YouTube 影片網址或 11 碼 ID（不支援播放清單、會員限定或私人影片；非 VTuber 影片將自動降低優先度）" />
           <button class="btn btn-primary" type="submit" id="wishSubmitBtn">🌠 送出許願</button>
         </form>
 
@@ -870,6 +884,7 @@
    - 呼叫 `GET /api/wishlist?status=pending&amp;excludeClaimed=1`（已自動排除平台已有字幕及目前已有其他志工正在翻譯中的影片，且已依「VTuber 優先 (`priorityTier: 1`) ＞ 非 VTuber 低優先 (`priorityTier: 2`)」及敲碗票數由高至低排列）。
    - 為避免多台志工電腦同時撞到同一支片，優先從待翻願望的「`priorityTier === 1` 前 5 名高票影片」中依票數加權隨機挑選 1 支（僅在無 VTuber 願望時才處理 `priorityTier === 2`）；**若影片片長超過 5 小時（18,000 秒）則自動降低優先度，優先處理 ≤ 5 小時的願望影片**。
    - **直播中／未開播自動 `+1 日` 冷卻重試**：下載前先用 `yt-dlp --dump-json` 檢查 `is_live`／`live_status`，若顯示正在直播中（`is_live`）或尚未開播（`is_upcoming`），**不要卡著下載、也不要永久拉黑**，請記錄本機 **+24 小時（+1 日）冷卻時間** 並先跳過換下一支片，隔天直播結束轉存檔（VOD）後再自動重新嘗試！
+   - **私人／已下架／會員限定自動移入「無法翻譯」**：若 `yt-dlp` 偵測到願望池影片為會員限定（Join this channel / members-only）或私人／已下架影片，請立即呼叫 **`POST /api/wishlist/&lt;videoId&gt;/unavailable`**（帶 `Authorization: Bearer &lt;我的 srt_... API Token&gt;` 與 JSON `{"reason": "會員限定，無法公開自動翻譯"}` 或 `{"reason": "私人影片或已下架，無法公開存取"}`）自動將其移入官網「🚫 無法翻譯」分類，避免其他志工重複白跑！
 3. **全箱主推池（全隨機佔 30%）／ 純隨機與其他成員池（全隨機佔 10% 等機率 ／ 我推優先佔 10%）**：
    - 讀取 `roster.json` 取得最新成員清單，並呼叫 `GET /api/member-votes` 取得各公司成員即時票數。
    - 計算每位成員權重：`effective_votes = 1 + votes`（全員保底 1 票，確保人人有份），再依 `effective_votes / 總票數` 的百分比機率加權隨機抽取目標成員。
@@ -1341,30 +1356,45 @@
     function renderWishlist() {
       const grid = document.getElementById("wishlistGrid");
       if (!WISH_ITEMS.length) {
-        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">目前願望池空空的，快在上方貼上第一支想看的 YouTube 直播吧 🌠</div>`;
+        const emptyText = wishFilter === "unavailable"
+          ? "目前沒有歸類為「無法翻譯」的影片 ✨"
+          : "目前願望池空空的，快在上方貼上第一支想看的 YouTube 直播吧 🌠";
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">${emptyText}</div>`;
         return;
       }
       grid.innerHTML = WISH_ITEMS.map((it) => {
         const pillCls = it.company === "VSPO!" ? "pill-VSPO" : `pill-${it.company}`;
-        const isLiveWaiting = !it.isTranslated && it.inProgress && (
+        const isLiveWaiting = !it.isTranslated && !it.isUnavailable && it.inProgress && (
           it.claimStage === "live_waiting" || it.claimStage === "is_live" || it.claimStage === "is_upcoming"
         );
+        const statusBadge = it.isTranslated
+          ? `<span class="done-badge">✅ 已熟肉</span>`
+          : (it.isUnavailable
+            ? `<span class="unavailable-badge">🚫 無法翻譯</span>`
+            : (isLiveWaiting
+              ? `<span class="live-badge">🔴 直播尚未結束</span>`
+              : (it.inProgress ? `<span class="progress-badge">🔥 烤肉進行中</span>` : "")));
+        const actionBtn = it.isUnavailable
+          ? `<span class="btn btn-ghost" style="padding:6px 12px;font-size:12px;opacity:0.65;cursor:default;">🚫 無法翻譯</span>`
+          : `<button class="btn ${it.hasVoted ? "btn-voted" : "btn-ghost"}" style="padding:6px 12px;font-size:12px" data-wid="${esc(it.videoId)}">🔥 ${it.votesCount} ${it.hasVoted ? "已敲碗" : "+1 敲碗"}</button>`;
         return `
           <div class="card">
             <a class="thumb-wrap" href="${esc(it.url)}" target="_blank" rel="noopener">
               <img src="${esc(it.thumbnail)}" alt="${esc(it.title)}" loading="lazy" />
               <span class="pill ${pillCls}">${esc(it.company)}${it.priorityTier === 2 ? " · 低優先" : ""}</span>
-              ${it.isTranslated ? `<span class="done-badge">✅ 已熟肉</span>` : (isLiveWaiting ? `<span class="live-badge">🔴 直播尚未結束</span>` : (it.inProgress ? `<span class="progress-badge">🔥 烤肉進行中</span>` : ""))}
+              ${statusBadge}
             </a>
             <div class="card-body">
               <a class="card-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-              ${isLiveWaiting ? `<div class="live-banner">🔴 直播尚未結束 · 待轉存檔後自動開烤</div>` : (!it.isTranslated && it.inProgress ? `<div class="claim-banner">🔥 烤肉進行中 · by ${esc(it.claimedBy || "烤肉志工")}</div>` : "")}
+              ${it.isUnavailable
+                ? `<div class="unavailable-banner">🚫 ${esc(it.unavailableReason || "私人影片或會員限定，無法公開翻譯")}</div>`
+                : (isLiveWaiting
+                  ? `<div class="live-banner">🔴 直播尚未結束 · 待轉存檔後自動開烤</div>`
+                  : (!it.isTranslated && it.inProgress ? `<div class="claim-banner">🔥 烤肉進行中 · by ${esc(it.claimedBy || "烤肉志工")}</div>` : ""))}
               ${it.note ? `<div class="card-note">💬 ${esc(it.note)}</div>` : ""}
               <div class="card-meta">
                 <span>${fmtDate(it.updatedAt)}</span>
-                <button class="btn ${it.hasVoted ? "btn-voted" : "btn-ghost"}" style="padding:6px 12px;font-size:12px" data-wid="${esc(it.videoId)}">
-                  🔥 ${it.votesCount} ${it.hasVoted ? "已敲碗" : "+1 敲碗"}
-                </button>
+                ${actionBtn}
               </div>
             </div>
           </div>
